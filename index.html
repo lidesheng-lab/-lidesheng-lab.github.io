@@ -3,278 +3,246 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>李德胜 LI DESHENG — 裁片 / Pattern Pieces</title>
+<title>李德胜 LI DESHENG — 数字面料 / Digital Fabric</title>
 <meta name="description" content="李德胜个人作品集：服装设计、实物秀场、AI 虚拟模特、AI 时尚影像与数字艺术。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Noto+Sans+SC:wght@300;400;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600&family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@400;600&display=swap" rel="stylesheet">
 <style>
 /*
-VOICE  : 打版师的工作台 —— 精确、安静、有手感。
-IDEA   : 一张裁床：作品被裁成服装裁片，可拆解、可拖动、可缝合。
-PICTURE: 首页用一张作品裁成 7 块真实纸样（后片/前片/袖/领/袋），拼合即还原整图。
-COLOUR : 切割垫墨绿 #153628 满版；粉笔黄 #f1d95a 做标记线；象牙白 #efeee4 文字；珠针红 #e5432b 点缀。
-TYPE   : Archivo 极窄粗体（wdth 62）做大字，Noto Sans SC 做中文。
+VOICE  : 白色摄影棚的安静与手感 —— 像 CLO3D 里刚模拟出的一块布。
+IDEA   : 作品是面料：挂在杆上随风飘、可以抓住拉扯；往下滚动，布滑落，换下一件。
+PICTURE: 首页一块实时物理模拟的布（WebGL），印着作品，背后是巨大的姓名。
+COLOUR : 摄影棚灰白 #efeeea / 墨黑 #151514 / 缝线红 #b5301f 只做点缀。
+TYPE   : Instrument Serif（大标题）+ Inter Tight + Noto Sans SC / Noto Serif SC。
 */
-:root{--mat:#153628;--mat2:#10291f;--ink:#efeee4;--dim:rgba(239,238,228,.62);--line:rgba(239,238,228,.22);--chalk:#f1d95a;--pin:#e5432b;
---cn:"Noto Sans SC",system-ui,sans-serif;--sans:"Archivo","Noto Sans SC",system-ui,sans-serif;
---out:cubic-bezier(.16,1,.3,1);--ease:cubic-bezier(.77,0,.18,1);--pad:max(5vw,16px);--cm:37.8px}
-@media(min-width:900px){:root{--pad:max(5vw,64px)}}
+:root{--bg:#efeeea;--bg2:#e6e5e0;--ink:#151514;--dim:#6d6c67;--line:rgba(21,21,20,.14);--red:#b5301f;
+--serif:"Instrument Serif","Noto Serif SC",Georgia,serif;--sans:"Inter Tight","Noto Sans SC",system-ui,sans-serif;--cn:"Noto Sans SC",system-ui,sans-serif;--cns:"Noto Serif SC",serif;
+--out:cubic-bezier(.16,1,.3,1);--ease:cubic-bezier(.77,0,.18,1);--pad:max(4.5vw,16px)}
 *{box-sizing:border-box;min-width:0;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:70px}
-body{color:var(--ink);font:16px/1.6 var(--cn);overflow-x:clip;-webkit-font-smoothing:antialiased;background-color:var(--mat);
-background-image:linear-gradient(rgba(239,238,228,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(239,238,228,.12) 1px,transparent 1px),
-linear-gradient(rgba(239,238,228,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(239,238,228,.045) 1px,transparent 1px);
-background-size:calc(var(--cm)*5) calc(var(--cm)*5),calc(var(--cm)*5) calc(var(--cm)*5),var(--cm) var(--cm),var(--cm) var(--cm)}
+html{scroll-padding-top:70px;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font:16px/1.65 var(--cn);overflow-x:clip;-webkit-font-smoothing:antialiased}
 body.loading,body.lock{overflow:hidden}
 img,video{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-::selection{background:var(--chalk);color:var(--mat)}
-:focus-visible{outline:2px solid var(--chalk);outline-offset:3px}
+::selection{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
 .has-cursor,.has-cursor *{cursor:none!important}
-.has-cursor .pc{cursor:none!important}
-.en{font:500 12.5px/1.4 var(--sans);font-stretch:100%;color:var(--dim);letter-spacing:.02em}
-.cond{font-family:var(--sans);font-stretch:62%;font-weight:800;text-transform:uppercase;letter-spacing:-.01em}
+.en{font:400 13px/1.45 var(--sans);color:var(--dim)}
 
 /* loader */
-#loader{position:fixed;inset:0;z-index:300;background:var(--mat2);display:grid;place-items:center;transition:clip-path 1.1s var(--ease);clip-path:inset(0 0 0 0)}
-#loader.out{clip-path:inset(0 0 100% 0)}
-.tape{width:min(640px,80vw)}
-.tape b{display:block;font:800 clamp(70px,14vw,180px)/.9 var(--sans);font-stretch:62%;font-variant-numeric:tabular-nums}
-.tape b small{font-size:.32em;font-weight:500;margin-left:.2em;color:var(--dim)}
-.tape .rule{position:relative;height:34px;margin-top:18px;border-top:2px solid var(--ink);
- background:repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px 10%),repeating-linear-gradient(90deg,var(--dim) 0 1px,transparent 1px 2%);background-size:100% 22px,100% 10px;background-repeat:no-repeat}
-.tape .rule i{position:absolute;left:0;top:-2px;height:4px;background:var(--chalk);width:0}
+#loader{position:fixed;inset:0;z-index:300;background:var(--bg);display:grid;place-items:center;transition:opacity .9s,visibility .9s}
+#loader.out{opacity:0;visibility:hidden;pointer-events:none}
+#loader .thr{width:min(420px,70vw);text-align:center}
+#loader b{font:italic 400 clamp(64px,12vw,140px)/1 var(--serif)}
+#loader svg{width:100%;height:24px;margin-top:10px;overflow:visible}
+#loader path{fill:none;stroke:var(--ink);stroke-width:1.2;stroke-dasharray:6 5}
+#loader .needle{transition:transform .2s}
+#loader p{font-size:13px;color:var(--dim);margin-top:8px}
 
-/* cursor */
-#cur{position:fixed;left:0;top:0;z-index:280;pointer-events:none}
-#cur .h,#cur .v{position:fixed;background:rgba(241,217,90,.28);pointer-events:none}
-#cur .h{left:0;right:0;height:1px}#cur .v{top:0;bottom:0;width:1px}
-#cur .dot{position:fixed;width:22px;height:22px;margin:-11px 0 0 -11px;border:1.5px solid var(--chalk);border-radius:50%;transition:width .4s var(--out),height .4s var(--out),margin .4s var(--out),background .3s}
-#cur .lab{position:fixed;font:600 11px/1 var(--sans);color:var(--chalk);white-space:nowrap;transform:translate(16px,14px);font-variant-numeric:tabular-nums}
-#cur.big .dot{width:70px;height:70px;margin:-35px 0 0 -35px;background:rgba(241,217,90,.12)}
+/* cursor：差值混合，在深浅背景上都可见 */
+#cur{position:fixed;left:0;top:0;z-index:280;pointer-events:none;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#fff;mix-blend-mode:difference;transition:width .45s var(--out),height .45s var(--out),margin .45s var(--out);display:grid;place-items:center}
+#cur span{font:500 11px/1 var(--cn);color:#000;opacity:0;transition:opacity .3s;white-space:nowrap}
+#cur.big{width:74px;height:74px;margin:-37px 0 0 -37px}#cur.big span{opacity:1}
 @media (hover:none){#cur{display:none}}
 
-/* seam progress */
-#seam{position:fixed;left:clamp(14px,1.8vw,30px);top:90px;bottom:40px;width:2px;z-index:60;background:repeating-linear-gradient(var(--line) 0 8px,transparent 8px 14px)}
-#seam i{position:absolute;left:0;top:0;width:2px;height:0;background:repeating-linear-gradient(var(--chalk) 0 8px,transparent 8px 14px)}
-#seam svg{position:absolute;left:-9px;width:20px;height:40px;transform:translateY(-34px)}
-@media(max-width:900px){#seam{display:none}}
-
 /* header */
-header{position:fixed;inset:0 0 auto;z-index:120;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px var(--pad);transition:background .5s}
-header.solid{background:rgba(16,41,31,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line)}
-.logo{display:flex;align-items:baseline;gap:10px;font:800 22px/1 var(--sans);font-stretch:62%;text-transform:uppercase}
-.logo small{font:400 13px var(--cn);color:var(--dim)}
+header{position:fixed;inset:0 0 auto;z-index:120;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px var(--pad);transition:background .5s,box-shadow .5s}
+header.solid{background:rgba(239,238,234,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line)}
+.logo{font:italic 400 26px/1 var(--serif)}
+.logo small{font:400 13px var(--cn);color:var(--dim);margin-left:10px}
 nav{display:flex;gap:clamp(16px,3vw,40px);font-size:15px}
 nav a{position:relative;padding:10px 0}
-nav a::after{content:"";position:absolute;left:0;right:0;bottom:5px;height:0;border-bottom:1.5px dashed var(--chalk);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--out)}
-nav a:hover::after,nav a.on::after{transform:scaleX(1)}
+nav a::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:right;transition:transform .5s var(--out)}
+nav a:hover::after,nav a.on::after{transform:scaleX(1);transform-origin:left}
 #sound{display:flex;align-items:center;gap:8px;font-size:13px;min-height:44px;color:var(--dim)}
 #sound i{display:flex;gap:2px;align-items:flex-end;height:13px}#sound i b{width:2px;height:3px;background:currentColor}
-#sound.on{color:var(--chalk)}#sound.on i b{animation:eq .9s ease-in-out infinite alternate}#sound.on i b:nth-child(2){animation-delay:-.3s}#sound.on i b:nth-child(3){animation-delay:-.6s}
+#sound.on{color:var(--ink)}#sound.on i b{animation:eq .9s ease-in-out infinite alternate}#sound.on i b:nth-child(2){animation-delay:-.3s}#sound.on i b:nth-child(3){animation-delay:-.6s}
 @keyframes eq{from{height:3px}to{height:13px}}
 @media(max-width:700px){.logo small,#sound span{display:none}nav{gap:14px;font-size:14px}}
 
-/* ruler on hero top */
-.ruler{position:absolute;left:0;right:0;top:66px;height:26px;border-bottom:1px solid var(--line);overflow:hidden;pointer-events:none;
- background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px var(--cm)),repeating-linear-gradient(90deg,transparent 0 calc(var(--cm)/2),rgba(239,238,228,.12) calc(var(--cm)/2) calc(var(--cm)/2 + 1px),transparent calc(var(--cm)/2 + 1px) var(--cm));
- background-size:100% 12px,100% 6px;background-position:0 100%,0 100%;background-repeat:repeat-x}
-.ruler span{position:absolute;top:2px;font:500 10px/1 var(--sans);color:var(--dim);transform:translateX(-50%)}
-
-/* hero */
-.hero{position:relative;min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,70px);align-items:center;padding:120px var(--pad) 50px;
- background-image:repeating-linear-gradient(45deg,transparent 0 calc(var(--cm)*7),rgba(239,238,228,.05) calc(var(--cm)*7) calc(var(--cm)*7 + 1px));overflow:hidden}
-.h-txt{position:relative;z-index:3}
-.h-txt h1{font:800 clamp(80px,10.5vw,210px)/.8 var(--sans);font-stretch:62%;text-transform:uppercase;letter-spacing:-.015em}
-.h-txt h1 span{display:block;overflow:hidden}
-.h-txt h1 span i{display:block;font-style:normal;transform:translateY(105%);transition:transform 1.2s var(--out)}
-.h-txt h1 span+span i{transition-delay:.12s}
-.ready .h-txt h1 span i{transform:none}
-.h-meta{margin-top:30px;display:grid;gap:6px;opacity:0;transition:opacity 1s .5s}
-.ready .h-meta{opacity:1}
-.h-meta b{font:700 clamp(22px,2.2vw,30px)/1.2 var(--cn);letter-spacing:.1em}
-.h-meta p{color:var(--dim);font-size:15px}
-.ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:34px;opacity:0;transition:opacity 1s .8s}
-.ready .ctrl{opacity:1}
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border:1.5px solid var(--ink);font:600 15px var(--cn);transition:background .35s,color .35s}
-.btn:hover,.btn.on{background:var(--ink);color:var(--mat)}
-.btn.chalk{border-color:var(--chalk);color:var(--chalk)}.btn.chalk:hover{background:var(--chalk);color:var(--mat)}
-.sw{display:flex;gap:8px}
-.sw button{width:44px;height:44px;border:1.5px solid var(--line);overflow:hidden;padding:3px;transition:border-color .3s}
-.sw button img{width:100%;height:100%;object-fit:cover}
-.sw button.on{border-color:var(--chalk)}
-.hint{width:100%;font-size:13px;color:var(--dim)}
-
-/* stage + pattern pieces */
-.stage{position:relative;width:100%;max-width:640px;justify-self:center;aspect-ratio:3/4;max-height:80svh;z-index:2}
-.stage::before{content:"";position:absolute;inset:-14px;border:1px dashed rgba(241,217,90,.35);pointer-events:none;opacity:0;transition:opacity .8s}
-.stage.sewn::before{opacity:1}
-.stage .tagline{position:absolute;left:-14px;bottom:-40px;font:500 12px var(--sans);color:var(--chalk);opacity:0;transition:opacity .8s}
-.stage.sewn .tagline{opacity:1}
-.pc{position:absolute;touch-action:none;transition:left 1.1s var(--out),top 1.1s var(--out),transform 1.1s var(--out),filter .4s;will-change:left,top,transform;filter:drop-shadow(0 10px 14px rgba(0,0,0,.35))}
-.pc.drag{transition:filter .3s;filter:drop-shadow(0 26px 28px rgba(0,0,0,.5));z-index:20!important}
-.pc .fab{position:absolute;inset:0;background-repeat:no-repeat;background-color:#2a4a3c}
-.pc svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
-.pc .cut{fill:none;stroke:var(--ink);stroke-width:1.4;vector-effect:non-scaling-stroke}
-.pc .st{fill:none;stroke:var(--chalk);stroke-width:1.2;stroke-dasharray:5 4;vector-effect:non-scaling-stroke;transition:opacity .6s}
-.pc .gr{stroke:var(--chalk);stroke-width:1.2;vector-effect:non-scaling-stroke;transition:opacity .6s}
-.pc .lb{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;white-space:nowrap;pointer-events:none;transition:opacity .6s;
- font:700 12px/1.3 var(--cn);color:var(--mat);background:var(--chalk);padding:4px 7px}
-.pc .lb small{display:block;font:600 10px var(--sans);opacity:.75}
-.stage.sewn .pc .lb,.stage.sewn .pc .gr{opacity:0}
-.stage.sewn .pc .cut{stroke:rgba(239,238,228,.35)}
-.stage.sewn .pc .st{opacity:.55}
-.stage.sewn .pc{filter:none}
-@media(max-width:860px){.hero{grid-template-columns:1fr;padding-top:118px}.stage{max-width:440px;margin:30px auto 40px}.h-txt h1{font-size:clamp(64px,19vw,150px)}}
+/* hero: 摄影棚 + 布 */
+.hero{position:relative;height:100svh;min-height:560px}
+.stick{position:relative;height:100%;overflow:hidden;background:radial-gradient(ellipse 70% 60% at 50% 38%,#f9f8f5 0%,#efeeea 55%,#e2e1dc 100%)}
+.stick::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(transparent,rgba(0,0,0,.035));pointer-events:none}
+.bigname{position:absolute;left:0;right:0;top:50%;transform:translateY(-58%);text-align:center;font:italic 400 clamp(110px,21vw,400px)/.8 var(--serif);letter-spacing:-.035em;color:#dcdad4;white-space:nowrap;pointer-events:none;user-select:none}
+.bigname span{display:block;opacity:0;transform:translateY(30px);transition:opacity 1.4s var(--out),transform 1.4s var(--out)}
+.ready .bigname span{opacity:1;transform:none}
+#shadow,#cloth,#fx{position:absolute;inset:0;width:100%;height:100%;display:block}
+#shadow{filter:blur(6px);opacity:.9}
+#cloth{touch-action:pan-y}
+.hud{position:absolute;left:var(--pad);right:var(--pad);bottom:28px;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:end;gap:20px;font-size:14px;pointer-events:none;opacity:0;transition:opacity 1s .6s}
+.ready .hud{opacity:1}
+.hud>*{pointer-events:auto}
+.who b{display:block;font:500 clamp(22px,2.2vw,30px)/1.2 var(--cns);letter-spacing:.12em}
+.now{text-align:center}
+.now .k{font:italic 400 22px var(--serif)}
+.now b{display:block;font:500 15px var(--cn)}
+.dots{display:flex;justify-content:center;gap:8px;margin-top:10px}
+.dots button{width:30px;height:24px;position:relative}
+.dots button::after{content:"";position:absolute;left:4px;right:4px;top:11px;height:2px;background:var(--line);transition:background .4s}
+.dots button.on::after{background:var(--line)}
+.dots button i{position:absolute;left:4px;right:4px;top:11px;height:2px;background:var(--ink);transform:scaleX(0);transform-origin:left;z-index:1}
+.dots button.on i{transform:scaleX(var(--p,0))}
+.dots button.done i{transform:scaleX(1)}
+.hint{text-align:right;color:var(--dim);font-size:13px}
+.hint b{color:var(--ink);font-weight:500}
+@media(max-width:760px){.who .en{display:none}.hud{grid-template-columns:1fr;text-align:left;bottom:18px;gap:8px}.now,.hint{text-align:left}.dots{justify-content:flex-start}.bigname{top:42%}}
 
 /* section heads */
-.band{position:relative;padding:clamp(90px,10vw,150px) var(--pad)}
-.band+.band{border-top:1.5px dashed var(--line)}
-.head{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(16px,3vw,40px);align-items:end;margin-bottom:clamp(36px,5vw,64px)}
-.head .no{font:800 clamp(54px,7vw,110px)/.8 var(--sans);font-stretch:62%;color:transparent;-webkit-text-stroke:1.5px var(--chalk)}
-.head h2{font:800 clamp(44px,6.4vw,104px)/.85 var(--sans);font-stretch:62%;text-transform:uppercase}
-.head h2 small{display:block;font:400 clamp(15px,1.4vw,18px)/1.4 var(--cn);text-transform:none;letter-spacing:.24em;color:var(--dim);margin-top:12px}
-.head p{max-width:300px;color:var(--dim);font-size:14px;text-align:right}
-@media(max-width:760px){.head{grid-template-columns:auto minmax(0,1fr)}.head p{grid-column:1/-1;text-align:left}}
-.rv{opacity:0;transform:translateY(40px);transition:opacity 1s var(--out),transform 1s var(--out)}
+.band{position:relative;padding:clamp(56px,6vw,96px) var(--pad)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:clamp(24px,3vw,44px)}
+.head h2{font:italic 400 clamp(44px,5.6vw,92px)/.9 var(--serif);letter-spacing:-.02em}
+.head h2 small{display:block;font:400 clamp(14px,1.2vw,16px)/1.4 var(--cns);font-style:normal;letter-spacing:.3em;color:var(--dim);margin-top:10px}
+.head p{max-width:330px;color:var(--dim);font-size:14.5px}
+.rv{opacity:0;transform:translateY(40px);transition:opacity 1.1s var(--out),transform 1.1s var(--out)}
 .rv.in{opacity:1;transform:none}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 22px;border-radius:99px;border:1px solid var(--ink);font:500 15px var(--cn);transition:background .4s,color .4s}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn i{font-style:normal;transition:transform .5s var(--out)}.btn:hover i{transform:translateX(4px)}
 
-/* cut gallery */
-.cuts{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(18px,2.4vw,40px) clamp(14px,2vw,32px);align-items:start}
-.ct{position:relative;grid-column:span 3}
-.ct.w4{grid-column:span 4}.ct.w5{grid-column:span 5}.ct.off{margin-top:clamp(30px,6vw,110px)}
-.ct button{display:block;width:100%;text-align:left;position:relative}
-.ct .shape{position:relative;aspect-ratio:3/4;transition:clip-path .9s var(--out);background:#24463a}
-.ct img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 1.2s var(--out)}
-.ct:hover img{transform:scale(1)}
-.ct svg.ol{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;transition:opacity .5s}
-.ct svg.ol polygon{fill:none;stroke:var(--chalk);stroke-width:1.3;stroke-dasharray:5 4;vector-effect:non-scaling-stroke}
-.ct:hover svg.ol{opacity:0}
-.dim{position:absolute;left:0;right:0;top:-18px;height:10px;border-left:1px solid var(--chalk);border-right:1px solid var(--chalk);opacity:0;transition:opacity .4s}
-.dim::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:1px solid var(--chalk)}
-.dim span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--mat);padding:0 6px;font:600 11px var(--sans);color:var(--chalk);white-space:nowrap}
-.ct:hover .dim{opacity:1}
-.ct figcaption{display:flex;justify-content:space-between;gap:12px;margin-top:12px}
-.ct figcaption b{font:500 15px/1.4 var(--cn)}
-.ct figcaption .k{font:700 12px var(--sans);color:var(--chalk);white-space:nowrap}
-.all-cta{display:flex;justify-content:center;align-items:center;gap:20px;flex-wrap:wrap;margin-top:clamp(50px,6vw,90px)}
+/* 衣架：精选 */
+.rail{position:relative;padding-top:26px;margin-bottom:clamp(30px,3.6vw,56px)}
+.rail::before{content:"";position:absolute;left:calc(-1*var(--pad));right:calc(-1*var(--pad));top:20px;height:6px;border-radius:6px;background:linear-gradient(#fafafa,#b9b8b3 55%,#8e8d88);box-shadow:0 6px 10px -4px rgba(0,0,0,.25)}
+.rack{position:relative;display:flex;gap:clamp(14px,1.6vw,24px);align-items:flex-start;overflow-x:auto;scrollbar-width:none;padding:30px var(--pad) 14px;margin:-30px calc(-1*var(--pad)) 0;cursor:grab;user-select:none}
+.rack::-webkit-scrollbar{display:none}
+.rack.dragging{cursor:grabbing}
+.hang{flex:none;width:clamp(150px,12vw,210px);position:relative;transform-origin:50% -14px;will-change:transform}
+.hang.w{width:clamp(190px,15vw,262px)}
+.hang .hook{display:block;width:30px;height:30px;margin:-24px auto 0;overflow:visible}
+.hang .hook path{fill:none;stroke:#6f6e69;stroke-width:2.2;stroke-linecap:round}
+.hang .pic{display:block;width:100%;position:relative;background:#dddbd5;box-shadow:0 22px 30px -18px rgba(0,0,0,.35);margin-top:-4px}
+.hang .pic::before{content:"";position:absolute;left:50%;top:-2px;width:34%;height:10px;transform:translateX(-50%);background:linear-gradient(#ccc,#8f8e89);border-radius:2px;z-index:2}
+.hang img{width:100%;aspect-ratio:3/4;object-fit:cover;pointer-events:none}
+.rail-hint{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:4px}
+.rail-hint span{font-size:13px;color:var(--dim)}
+.hang .tag{display:flex;gap:8px;margin-top:8px;font-size:13px;line-height:1.35}
+.hang .tag i{font:italic 400 17px/1 var(--serif);color:var(--red)}
+.hang .tag b{font-weight:500;display:block}
+.all-cta{display:flex;align-items:center;justify-content:center;gap:20px;flex-wrap:wrap}
 .all-cta span{color:var(--dim);font-size:14px}
-@media(max-width:900px){.ct,.ct.w4,.ct.w5{grid-column:span 6}.ct.off{margin-top:40px}}
+@media(max-width:900px){.rack{scroll-snap-type:x mandatory}.hang,.hang.w{width:44vw;scroll-snap-align:start}}
 
-/* films */
-.fgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,1.8vw,26px)}
-.fc{position:relative;display:block;width:100%;text-align:left;aspect-ratio:16/10;background:#24463a;clip-path:inset(0)}
-.fc:first-child{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
-.fc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--out)}
-.fc:hover img{transform:scale(1.05)}
-.fc::after{content:"";position:absolute;inset:10px;border:1.2px dashed rgba(241,217,90,.7);pointer-events:none;opacity:0;transition:opacity .4s}
-.fc:hover::after{opacity:1}
-.fc .tag{position:absolute;left:0;top:18px;background:var(--chalk);color:var(--mat);font:700 12px/1 var(--sans);padding:7px 10px 7px 12px;display:flex;gap:10px}
-.fc .tag::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--mat);align-self:center}
-.fc .meta{position:absolute;inset:auto 0 0;padding:40px 16px 14px;background:linear-gradient(transparent,rgba(10,26,20,.85))}
-.fc .meta b{display:block;font:500 16px/1.35 var(--cn)}
-.fc:first-child .meta b{font-size:clamp(20px,2vw,28px)}
-.more{margin-top:30px;display:flex;justify-content:center}
-.flist{display:grid;grid-template-rows:0fr;transition:grid-template-rows .8s var(--out)}
-.flist.open{grid-template-rows:1fr;margin-top:26px}
-.flist>div{overflow:hidden}
-.fr{display:grid;grid-template-columns:64px minmax(0,1fr) minmax(0,1fr) 64px;gap:16px;align-items:center;width:100%;text-align:left;padding:16px 0;border-top:1.5px dashed var(--line);transition:color .3s,background .3s}
-.fr:hover{color:var(--chalk)}
-.fr .k{font:700 12px var(--sans);color:var(--chalk)}
-.fr b{font:500 17px var(--cn)}
-.fr time{text-align:right;font:600 14px var(--sans);font-variant-numeric:tabular-nums}
-@media(max-width:760px){.fgrid{grid-template-columns:1fr 1fr}.fc:first-child{grid-column:span 2;grid-row:auto;aspect-ratio:16/10}.fc:not(:first-child) .meta b{font-size:14px}.fc:not(:first-child) .en{display:none}.fr{grid-template-columns:48px minmax(0,1fr) 56px}.fr .en{display:none}}
+/* films：放映间 */
+.films{background:#141413;color:#efeeea}
+.films .head p,.films .en{color:#9d9b95}
+.films .head h2 small{color:#a8a6a0}
+.cinema{position:relative}
+.scr{position:relative;height:min(52vh,42vw);min-height:280px;background:radial-gradient(ellipse 55% 60% at 50% 46%,rgba(255,248,232,.09),transparent 70%)}
+.scr canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#scrC{touch-action:pan-y}
+.scr video{position:absolute;left:5%;top:6%;width:90%;height:84%;object-fit:contain;display:none;background:#000}
+.scr.flat video{display:block}.scr.flat canvas{display:none}
+.scap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center;margin:4px 0 18px;padding-top:12px;border-top:1px solid rgba(239,238,234,.16)}
+.scap .k{font:italic 400 30px/1 var(--serif);color:#efeeea}
+.scap b{display:block;font:500 clamp(17px,1.6vw,21px)/1.35 var(--cn)}
+.btn.lt{border-color:#efeeea;color:#efeeea}.btn.lt:hover{background:#efeeea;color:#141413}
+.fstrip{display:flex;overflow-x:auto;scrollbar-width:none;background:#0b0b0a;margin:0 calc(-1*var(--pad));padding:0 var(--pad);user-select:none}
+.fstrip::-webkit-scrollbar{display:none}
+.fstrip button{flex:none;width:clamp(150px,13vw,210px);padding:20px 6px;position:relative;text-align:left;background:#0b0b0a;color:#cfcdc7}
+.fstrip button::before,.fstrip button::after{content:"";position:absolute;left:0;right:0;height:9px;background:repeating-linear-gradient(90deg,transparent 0 7px,#34332f 7px 17px,transparent 17px 24px)}
+.fstrip button::before{top:8px}.fstrip button::after{bottom:8px}
+.fstrip .im{position:relative;aspect-ratio:16/10;background:#222;overflow:hidden;outline:2px solid transparent;outline-offset:-2px;transition:outline-color .3s}
+.fstrip img{width:100%;height:100%;object-fit:cover;opacity:.5;transition:opacity .4s,transform .8s var(--out);pointer-events:none}
+.fstrip button:hover img{opacity:.9}
+.fstrip button.on img{opacity:1}.fstrip button.on .im{outline-color:var(--red)}
+.fstrip .t{display:flex;justify-content:space-between;gap:8px;margin-top:8px;font-size:12.5px;line-height:1.35}
+.fstrip .t i{font:italic 400 15px var(--serif);color:var(--red);margin-right:6px}
+.fstrip .t time{font:500 11.5px var(--sans);color:#8e8c86}
+.strip-n{margin-top:10px;font-size:13px;color:#8e8c86}
+@media(max-width:760px){.scr{height:62vw}.scap{grid-template-columns:1fr auto}.scap .k{display:none}}
 
-/* tech pack */
-.tp{border:1.5px solid var(--ink);background:rgba(16,41,31,.55)}
-.tp-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;border-bottom:1.5px solid var(--ink)}
-.tp-top>div{padding:12px 16px;border-left:1px solid var(--line)}.tp-top>div:first-child{border-left:0}
-.tp-top b{font:800 clamp(22px,2.4vw,34px)/1 var(--sans);font-stretch:62%;text-transform:uppercase}
-.tp-top small,.tf small{display:block;font:600 11px var(--sans);color:var(--chalk);margin-bottom:4px}
-.tp-body{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr)}
-.sketch{position:relative;border-right:1.5px solid var(--ink);padding:16px}
-.sketch .fr2{position:relative;aspect-ratio:4/5;background:#24463a;overflow:hidden}
-.sketch img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05)}
-.sketch .ann{position:absolute;font:600 11px var(--sans);color:var(--chalk);display:flex;align-items:center;gap:6px}
-.sketch .ann::before{content:"";width:34px;border-top:1px solid var(--chalk)}
-.tf{padding:16px 18px;border-bottom:1px solid var(--line)}
-.tf:last-child{border-bottom:0}
-.tf .v{font:400 16px/1.6 var(--cn)}
-.tf .lead{font:400 clamp(19px,1.8vw,24px)/1.5 var(--cn)}
-.aw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:2px -18px -16px}
-.aw div{padding:14px 18px 18px;border-top:1px solid var(--line);border-left:1px solid var(--line)}
-.aw div:first-child{border-left:0}
-.aw b{display:block;font:700 15.5px/1.45 var(--cn);margin:4px 0}
-.aw i{font:700 italic 13px var(--sans);color:var(--pin);font-style:normal}
-details summary{list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:48px;cursor:pointer;font:500 15px var(--cn)}
-details summary::-webkit-details-marker{display:none}
-details summary i{font-style:normal;color:var(--chalk);font-size:20px;transition:transform .4s var(--out)}
+/* about: 吊牌 */
+.about{display:block}
+.tc{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(30px,4vw,64px);align-items:start}
+.tc .press{margin-top:0}.tc .press .ph{margin-top:0}
+.portrait{position:relative;aspect-ratio:4/5;background:#d9d7d1;overflow:hidden}
+.portrait img{width:100%;height:100%;object-fit:cover;filter:grayscale(1)}
+.tagcard{position:relative;background:#fbfaf7;padding:52px clamp(22px,3vw,44px) 22px;border-radius:14px 14px 4px 4px;box-shadow:0 30px 60px -30px rgba(0,0,0,.28);transform-origin:50% -60px}
+.tagcard::before{content:"";position:absolute;left:50%;top:22px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--bg);box-shadow:inset 0 1px 3px rgba(0,0,0,.3)}
+.tagcard .str{position:absolute;left:50%;bottom:calc(100% - 30px);width:2px;height:80px;margin-left:-1px;background:var(--red);border-radius:2px}
+.lead{font:400 clamp(19px,1.8vw,25px)/1.5 var(--cns)}
+.dets{margin-top:8px}
+#about{padding-bottom:clamp(40px,4vw,64px)}
+#about .head{margin-bottom:clamp(24px,3vw,40px)}
+.roles{margin-top:18px;color:var(--dim);font-size:14.5px}
+.hl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:22px 0 4px;border-top:1px solid var(--line)}
+.hl div{padding:18px 16px 18px 0}
+.hl div+div{padding-left:16px;border-left:1px solid var(--line)}
+.hl i{font:italic 400 20px var(--serif);color:var(--red)}
+.hl b{display:block;font:500 15.5px/1.45 var(--cn);margin:6px 0}
+.press{margin:6px 0 22px}
+.press .ph{font:500 13px var(--cn);color:var(--dim);margin:18px 0 6px}
+.pl{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:12px 0;border-top:1px solid var(--line);font-size:15px;transition:color .3s,padding .4s var(--out)}
+.pl:hover{color:var(--red);padding-left:8px}
+.pl .en{white-space:nowrap;color:inherit;opacity:.75}
+.yt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.yt button{position:relative;display:block;text-align:left;font-size:13.5px;line-height:1.4}
+.yt .im{position:relative;aspect-ratio:16/9;overflow:hidden;background:#d9d7d1;margin-bottom:8px}
+.yt img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--out)}
+.yt button:hover img{transform:scale(1.05)}
+.yt .im::after{content:"▶";position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:rgba(251,250,247,.92);display:grid;place-items:center;font-size:13px;color:var(--ink)}
+a.hlink{display:block;transition:color .3s}a.hlink:hover b{color:var(--red)}
+a.hlink .en::after{content:" ↗"}
+.doi{color:var(--red);margin-left:8px;white-space:nowrap}.doi:hover{text-decoration:underline}
+#lb iframe{width:min(1100px,92vw);aspect-ratio:16/9;max-height:calc(100svh - 160px);border:0;background:#000}
+#lbo{font-size:13px;color:var(--dim)}#lbo:hover{color:var(--ink)}
+@media(max-width:600px){.yt{grid-template-columns:1fr}}
+details{border-top:1px solid var(--line)}
+summary{list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:48px;font:500 16px var(--cn);cursor:pointer}
+summary::-webkit-details-marker{display:none}
+summary i{font-style:normal;font-size:20px;transition:transform .4s var(--out)}
 details[open] summary i{transform:rotate(45deg)}
-.dl p{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;padding:7px 0;font-size:14.5px}
-.dl p>span:first-child{font:700 13px var(--sans);color:var(--chalk)}
-.dl em{display:block;font-style:normal;font-size:12.5px;color:var(--dim)}
-@media(max-width:860px){.tp-top{grid-template-columns:1fr 1fr}.tp-top>div:nth-child(3){border-left:0}.tp-top>div:nth-child(n+3){border-top:1px solid var(--line)}.tp-body{grid-template-columns:1fr}.sketch{border-right:0;border-bottom:1.5px solid var(--ink)}.sketch .fr2{max-width:260px}.aw{grid-template-columns:1fr}.aw div{border-left:0}}
+.dl{padding-bottom:18px}
+.dl p{display:grid;grid-template-columns:58px minmax(0,1fr);gap:12px;padding:7px 0;font-size:14.5px}
+.dl p>span:first-child{font:italic 400 17px var(--serif);color:var(--dim)}
+.dl em{display:block;font-style:normal;font-size:13px;color:var(--dim)}
+@media(max-width:860px){.tc{grid-template-columns:1fr}.hl{grid-template-columns:1fr}.hl div+div{padding-left:0;border-left:0;border-top:1px solid var(--line)}}
 
-/* care label contact */
-.contact{min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:clamp(30px,5vw,80px);align-items:center;padding:clamp(100px,10vw,150px) var(--pad) 40px;border-top:1.5px dashed var(--line);perspective:1200px}
-.contact h2{font:800 clamp(56px,7.6vw,150px)/.84 var(--sans);font-stretch:62%;text-transform:uppercase}
-.contact h2+p{font:400 clamp(18px,1.8vw,24px)/1.5 var(--cn);margin-top:24px}
-.contact .svc{margin-top:18px;color:var(--dim);font-size:15px}
-.label{position:relative;justify-self:center;width:min(460px,100%);background:#ecebdf;color:var(--mat);padding:46px 34px 30px;transform-style:preserve-3d;transition:transform .6s var(--out);box-shadow:0 30px 60px -20px rgba(0,0,0,.55);
- background-image:repeating-linear-gradient(0deg,rgba(21,54,40,.035) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(21,54,40,.03) 0 1px,transparent 1px 3px)}
-.label::before{content:"";position:absolute;left:0;right:0;top:0;height:22px;background:#dddccd;border-bottom:1.5px dashed rgba(21,54,40,.45)}
-.label::after{content:"";position:absolute;left:14px;right:14px;bottom:10px;border-top:1.5px dashed rgba(21,54,40,.35)}
-.label .pin{position:absolute;top:4px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff8b75,var(--pin) 55%,#8c1d0f)}
-.label h3{font:800 clamp(40px,5vw,62px)/.85 var(--sans);font-stretch:62%;text-transform:uppercase;text-align:center}
-.label .cn{text-align:center;font:700 16px var(--cn);letter-spacing:.5em;margin:10px 0 22px;padding-left:.5em}
-.label dl{display:grid;grid-template-columns:auto minmax(0,1fr);border-top:1.5px solid var(--mat)}
-.label dt,.label dd{padding:11px 0;border-bottom:1px solid rgba(21,54,40,.25)}
-.label dt{font:700 11px var(--sans);padding-right:16px;align-self:center}
-.label dd{font:500 16px var(--cn);overflow-wrap:anywhere}
-.label dd a,.label dd button{min-height:30px;text-align:left;font:inherit;color:inherit;border-bottom:1px solid transparent}
-.label dd a:hover,.label dd button:hover{border-bottom-color:var(--mat)}
-.care{display:flex;justify-content:center;gap:16px;margin:22px 0 8px}
-.care svg{width:30px;height:30px;stroke:var(--mat);fill:none;stroke-width:2}
-.label .no{text-align:center;font:600 11px var(--sans);opacity:.7}
-.foot{grid-column:1/-1;display:flex;justify-content:space-between;gap:16px;font-size:13px;color:var(--dim);padding-top:30px}
-@media(max-width:860px){.contact{grid-template-columns:1fr}}
+/* contact：紧凑 */
+.contact{display:grid;grid-template-columns:clamp(96px,8vw,128px) minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,48px);align-items:end;padding:clamp(40px,4.5vw,64px) var(--pad) 22px;border-top:1px solid var(--line)}
+.me{align-self:end}
+.me img{width:100%;aspect-ratio:4/5;object-fit:cover;filter:grayscale(1);background:#d9d7d1}
+.me figcaption{margin-top:8px;font-size:12.5px;color:var(--dim)}
+.contact h2{font:italic 400 clamp(34px,3.8vw,58px)/.95 var(--serif);letter-spacing:-.02em}
+.contact h2+p{margin-top:14px;font-size:14.5px;color:var(--dim)}
+.clist{display:grid}
+.clist div{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;align-items:baseline;padding:6px 0;border-top:1px solid var(--line)}
+.clist small{font-size:12.5px;color:var(--dim)}
+.clist a,.clist button{font:italic 400 clamp(19px,1.6vw,23px)/1.25 var(--serif);text-align:left;min-height:40px;overflow-wrap:anywhere;transition:color .3s}
+.clist a:hover,.clist button:hover{color:var(--red)}
+.foot{grid-column:1/-1;display:flex;justify-content:space-between;gap:16px;padding-top:16px;margin-top:6px;border-top:1px solid var(--line);font-size:12.5px;color:var(--dim)}
+@media(max-width:860px){.contact{grid-template-columns:96px minmax(0,1fr);gap:22px 18px}.contact h2{font-size:clamp(28px,8.4vw,44px)}.clist{grid-column:1/-1}.clist a,.clist button{font-size:20px}}
 
-/* all works panel */
-#all{position:fixed;inset:0;z-index:150;background-color:var(--mat2);background-image:inherit;overflow-y:auto;overscroll-behavior:contain;clip-path:inset(0 0 100% 0);visibility:hidden;transition:clip-path .9s var(--ease),visibility 0s .9s}
-#all{background-image:linear-gradient(rgba(239,238,228,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(239,238,228,.08) 1px,transparent 1px);background-size:var(--cm) var(--cm)}
-#all.on{clip-path:inset(0 0 0 0);visibility:visible;transition:clip-path .9s var(--ease)}
-.all-top{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px var(--pad);background:var(--mat2);border-bottom:1.5px dashed var(--line)}
-.all-top h3{font:800 clamp(30px,3.4vw,48px)/1 var(--sans);font-stretch:62%;text-transform:uppercase}
-.filters{display:flex;gap:10px;padding:18px var(--pad);overflow-x:auto;scrollbar-width:none}
-.chip{flex:none;min-height:42px;padding:0 16px 0 22px;position:relative;background:var(--ink);color:var(--mat);font:600 14px var(--cn);display:inline-flex;align-items:center;gap:8px;clip-path:polygon(10px 0,100% 0,100% 100%,10px 100%,0 50%);opacity:.55;transition:opacity .3s,background .3s}
-.chip::before{content:"";position:absolute;left:11px;top:50%;width:5px;height:5px;margin-top:-2.5px;border-radius:50%;background:var(--mat)}
-.chip sup{font:700 11px var(--sans);top:0}
-.chip:hover{opacity:.85}.chip.on{opacity:1;background:var(--chalk)}
-.grid{columns:4 230px;column-gap:16px;padding:6px var(--pad) 80px}
-.card{break-inside:avoid;margin-bottom:16px;opacity:0;transform:translateY(24px);transition:opacity .7s var(--out),transform .7s var(--out)}
+/* all works */
+#all{position:fixed;inset:0;z-index:150;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;transform:translateY(100%);visibility:hidden;transition:transform .9s var(--ease),visibility 0s .9s}
+#all.on{transform:none;visibility:visible;transition:transform .9s var(--ease)}
+.all-top{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px var(--pad);background:rgba(239,238,234,.94);backdrop-filter:blur(10px)}
+.all-top h3{font:italic 400 clamp(32px,3.4vw,50px)/1 var(--serif)}
+.filters{display:flex;gap:8px;padding:6px var(--pad) 22px;overflow-x:auto;scrollbar-width:none}
+.chip{flex:none;min-height:42px;padding:0 16px;border:1px solid var(--line);border-radius:99px;font-size:14px;display:inline-flex;align-items:center;gap:8px;transition:background .3s,color .3s,border-color .3s}
+.chip sup{font:500 11px var(--sans);opacity:.6;top:0}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{columns:4 230px;column-gap:16px;padding:0 var(--pad) 80px}
+.card{break-inside:avoid;margin-bottom:18px;opacity:0;transform:translateY(24px);transition:opacity .7s var(--out),transform .7s var(--out)}
 .card.in{opacity:1;transform:none}.card.hide{display:none}
-.card button{display:block;width:100%;text-align:left;position:relative;background:#24463a}
-.card button::after{content:"";position:absolute;inset:8px;border:1.2px dashed rgba(241,217,90,.75);opacity:0;transition:opacity .3s;pointer-events:none}
-.card:hover button::after{opacity:1}
-.card img{width:100%;height:auto;min-height:100px}
-.card figcaption{padding:8px 2px 0;font-size:13.5px}
+.card button{display:block;width:100%;text-align:left;background:#dddbd5;overflow:hidden}
+.card img{width:100%;height:auto;min-height:100px;transition:transform 1s var(--out)}
+.card:hover img{transform:scale(1.04)}
+.card figcaption{padding-top:8px;font-size:13.5px}
 
 /* lightbox */
-#lb{position:fixed;inset:0;z-index:200;background:rgba(12,30,23,.97);display:grid;grid-template-rows:auto 1fr auto;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+#lb{position:fixed;inset:0;z-index:200;background:rgba(239,238,234,.98);display:grid;grid-template-rows:auto 1fr auto;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
 #lb.on{opacity:1;visibility:visible}
 #lb .top,#lb .bot{display:flex;justify-content:space-between;align-items:center;padding:16px var(--pad);gap:16px}
 #lb .stage2{position:relative;display:grid;place-items:center;overflow:hidden;padding:0 76px}
-#lb img,#lb video{max-height:calc(100svh - 150px);max-width:100%;object-fit:contain;transition:opacity .35s,clip-path .8s var(--out);clip-path:inset(0)}
-#lb [hidden]{display:none}
-#lb video{width:100%;min-width:0}
-#lb img.sw{opacity:0;clip-path:inset(0 0 0 100%)}
-#lb .nav{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border:1.5px solid var(--ink);display:grid;place-items:center;font-size:18px;transition:background .3s,color .3s}
-#lb .nav:hover{background:var(--ink);color:var(--mat)}
+#lb img,#lb video{max-height:calc(100svh - 150px);max-width:100%;object-fit:contain;transition:opacity .35s,transform .6s var(--out);box-shadow:0 30px 60px -30px rgba(0,0,0,.35)}
+#lb img.sw{opacity:0;transform:translateY(14px)}
+#lb .nav{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border:1px solid var(--ink);border-radius:50%;display:grid;place-items:center;font-size:18px;transition:background .3s,color .3s}
+#lb .nav:hover{background:var(--ink);color:var(--bg)}
 #lb .pv{left:max(2vw,10px)}#lb .nx{right:max(2vw,10px)}
-#lb .cnt{font:800 24px var(--sans);font-stretch:62%;color:var(--chalk)}
-#lb .x{min-height:44px}
+#lb .cnt{font:italic 400 24px var(--serif)}
 #lb .lt b{font:500 16px var(--cn);display:block}
 #lb.vid .nav,#lb.vid .cnt{display:none}
 @media(max-width:600px){#lb .stage2{padding:0 8px}#lb .nav{top:auto;bottom:-4px;transform:none;width:46px;height:46px}}
@@ -282,9 +250,10 @@ details[open] summary i{transform:rotate(45deg)}
 </style>
 </head>
 <body class="loading">
-<div id="loader"><div class="tape"><b><span id="lnum">0</span><small>cm</small></b><div class="rule"><i id="lbar"></i></div></div></div>
-<div id="cur"><div class="h"></div><div class="v"></div><div class="dot"></div><div class="lab" id="curl"></div></div>
-<div id="seam" aria-hidden="true"><i id="seamf"></i><svg viewBox="0 0 20 40"><path d="M10 0 L10 30" stroke="#efeee4" stroke-width="1.6"/><ellipse cx="10" cy="5" rx="2" ry="3.2" fill="none" stroke="#efeee4" stroke-width="1.2"/><path d="M10 30 L10 38" stroke="#f1d95a" stroke-width="1.6"/></svg></div>
+<div id="loader"><div class="thr"><b id="lnum">0%</b>
+  <svg viewBox="0 0 400 24" preserveAspectRatio="none"><path d="M0 12 H400"/><g class="needle" id="needle"><path d="M0 2 V22" style="stroke-dasharray:none;stroke-width:1.6"/></g></svg>
+  <p>正在织布 · Weaving</p></div></div>
+<div id="cur"><span id="curt"></span></div>
 
 <header id="hdr">
   <a href="#top" class="logo">Li Desheng<small>李德胜</small></a>
@@ -294,92 +263,87 @@ details[open] summary i{transform:rotate(45deg)}
 
 <main>
 <section class="hero" id="top">
-  <div class="ruler" id="ruler" aria-hidden="true"></div>
-  <div class="h-txt">
-    <h1 aria-label="Li Desheng"><span><i>Li</i></span><span><i>Desheng</i></span></h1>
-    <div class="h-meta"><b>李德胜</b><p>时装设计师 · 数字艺术创作者 <span class="en">Fashion Designer & Digital Artist</span></p></div>
-    <div class="ctrl">
-      <button class="btn chalk" id="toggle">拆解裁片</button>
-      <div class="sw" id="sw" aria-label="换一件作品来裁"></div>
-      <p class="hint">右边这张作品被裁成 7 块服装纸样。拖动裁片自由拼合，或点按钮拆解 / 缝合；小图可换一件作品来裁。</p>
+  <div class="stick" id="stick">
+    <div class="bigname" aria-hidden="true"><span>Li Desheng</span></div>
+    <canvas id="shadow" aria-hidden="true"></canvas>
+    <canvas id="cloth" aria-label="可以拉扯的数字面料，上面印着作品"></canvas>
+    <canvas id="fx" aria-hidden="true" style="pointer-events:none"></canvas>
+    <div class="hud">
+      <div class="who"><b>李德胜</b><span class="en">时装设计师 · 数字艺术创作者 — Fashion Designer & Digital Artist</span></div>
+      <div class="now"><span class="k" id="nowK">01 / 04</span><b id="nowT"></b><div class="dots" id="dots"></div></div>
+      <p class="hint" id="hint"><b>按住布料拖拽</b> 拉扯、揉皱<br><b>用力往下拽</b> 布落下，换下一件</p>
     </div>
   </div>
-  <div class="stage" id="stage"><span class="tagline" id="stTag"></span></div>
 </section>
 
 <section class="band" id="work">
-  <div class="head"><span class="no">01</span><h2>Selected Work<small>精选作品</small></h2><p>每件作品先以裁片形状出现，光标停留即展开全貌。点击进入全屏浏览。</p></div>
-  <div class="cuts" id="cuts"></div>
-  <div class="all-cta"><span id="allCount"></span><button class="btn chalk" data-open="all">查看全部作品 →</button></div>
+  <div class="head">
+    <h2>Selected Work<small>精选作品</small></h2>
+    <p>作品挂在衣架上 —— 光标掠过会让它们摆动，点击查看大图。</p>
+  </div>
+  <div id="rails"></div>
+  <div class="rail-hint"><span>左右拖动衣架浏览 · <span id="allCount"></span></span><button class="btn" data-open="all">查看全部作品 <i>→</i></button></div>
 </section>
 
-<section class="band" id="films">
-  <div class="head"><span class="no">02</span><h2>Films<small>AI 影像与商业合作</small></h2><p>点击封面播放。</p></div>
-  <div class="fgrid" id="fgrid"></div>
-  <div class="flist" id="flist"><div id="flistIn"></div></div>
-  <div class="more"><button class="btn" id="moreF" aria-expanded="false"><span>更多影片</span> <span id="moreN"></span></button></div>
+<section class="band films" id="films">
+  <div class="head">
+    <h2>Films<small>放映间 · AI 影像与商业合作</small></h2>
+    <p>影片投在一块布做的银幕上 —— 按住银幕可以拉动它。光标划过下方胶片即换片，点按钮有声全屏播放。</p>
+  </div>
+  <div class="cinema">
+    <div class="scr" id="scr"><canvas id="scrC" aria-label="投影影片的布质银幕"></canvas><canvas id="scrF" aria-hidden="true" style="pointer-events:none"></canvas><video id="scrV" muted loop playsinline crossorigin="anonymous" preload="none"></video></div>
+    <div class="scap"><span class="k" id="sK">01</span><span><b id="sT"></b><span class="en" id="sE"></span></span><button class="btn lt" id="sPlay">有声全屏播放 ▶</button></div>
+  </div>
+  <div class="fstrip" id="fstrip"></div>
+  <p class="strip-n" id="stripN"></p>
 </section>
 
 <section class="band" id="about">
-  <div class="head"><span class="no">03</span><h2>Tech Pack<small>关于我 · 设计师工艺单</small></h2><span></span></div>
-  <div class="tp rv">
-    <div class="tp-top">
-      <div><small>DESIGNER 设计师</small><b>Li Desheng 李德胜</b></div>
-      <div><small>FIELD 方向</small>解构服装 · 数字时尚</div>
-      <div><small>BASE 所在</small>釜山 · 广州</div>
-      <div><small>SHEET 编号</small>LDS-2026</div>
-    </div>
-    <div class="tp-body">
-      <div class="sketch"><div class="fr2"><img data-src="archive-avatar-bw.jpg" alt="李德胜肖像"></div>
-        <span class="ann" style="left:16px;bottom:-2px">FIG. 01 · 设计师</span></div>
-      <div>
-        <div class="tf"><small>CONCEPT 理念</small><p class="lead">以设计实践为核心，持续进行系列服装创作、数字时尚实验与教学研究，探索实体与虚拟之间的服装表达。</p></div>
-        <div class="tf"><small>ROLES 身份</small><p class="v">韩国釜山大学助理讲师 · 广州拓肯数字科技创意总监 · 中国服装设计师协会会员 · 北京服装设计师协会会员 · 美图 KOOZEE 官方合作讲师</p></div>
-        <div class="tf"><small>TOOLS 工具</small><p class="v">CLO3D · Nomad · Photoshop · Illustrator · Midjourney · ChatGPT</p></div>
-        <div class="tf"><small>KEY AWARDS 核心荣誉</small>
-          <div class="aw">
-            <div><i>CFW</i><b>中国国际时装周数字时尚单元</b><span class="en">《锐 · 深海纪元》</span></div>
-            <div><i>2023</i><b>AM Company 环保时装设计大赛 · 大奖</b><span class="en">Grand Prize, South Korea</span></div>
-            <div><i>AI</i><b>韩国釜山 AI 设计挑战赛冠军</b><span class="en">Busan AI Design Challenge</span></div>
-          </div></div>
-        <div class="tf"><details><summary>更多荣誉<i>+</i></summary><div class="dl">
-          <p><span>TOP</span><span>京津冀百强新锐设计师</span></p>
-          <p><span>20+</span><span>汉帛奖、虎门杯、常熟杯、釜山国际设计大奖等二十余项荣誉</span></p></div></details></div>
-        <div class="tf"><details><summary>研究与出版<i>+</i></summary><div class="dl">
-          <p><span>2026</span><span>Human–AI Hybrid Approach to Culturally Grounded Textile Pattern Generation<em>FASHION NEXUS 2026 会议海报 · Lee Yoon Kyung, Desheng Li</em></span></p>
-          <p><span>2025</span><span>A Qualitative Comparison of Upcycling and Conventional Design Development in a Fashion Design Studio Class<em>Journal of the Korean Society of Clothing and Textiles, 49(5)</em></span></p>
-          <p><span>2024</span><span>Could Punk Style be the New Solution for Up-Cycling Fashion?<em>International Journal of Costume and Fashion, 24(2)</em></span></p>
-          <p><span>BOOK</span><span>《数字时尚》DIGITAL FASHION DESIGN<em>合著 · 釜山大学出版文化院</em></span></p></div></details></div>
-        <div class="tf"><details><summary>艺术展览<i>+</i></summary><div class="dl">
-          <p><span>北京</span><span>时间的褶皱 · 房莹艺术展<em>嘉德艺术中心 · 与“金顶奖”设计师房莹合作，负责数字时尚设计</em></span></p>
-          <p><span>2019</span><span>《逆流成河》<em>入选 2019 中国国际纤维艺术展</em></span></p></div></details></div>
+  <div class="head"><h2>About<small>关于我</small></h2></div>
+  <div class="about">
+    <div class="tagcard rv" id="tagcard"><span class="str"></span><div class="tc"><div>
+      <p class="lead">以设计实践为核心，持续进行系列服装创作、数字时尚实验与教学研究，探索实体与虚拟之间的服装表达。</p>
+      <p class="roles">韩国釜山大学助理讲师 · 广州拓肯数字科技创意总监 · 中国服装设计师协会会员 · 北京服装设计师协会会员 · 美图 KOOZEE 官方合作讲师</p>
+      <div class="hl">
+        <div><a class="hlink" href="https://weibo.com/1835302403/R0UIQxKPz" target="_blank" rel="noopener"><i>CFW</i><b>中国国际时装周数字时尚单元</b><span class="en">《锐 · 深海纪元》· 中国时装周报道</span></a></div>
+        <div><a class="hlink" href="https://megaeconomy.co.kr/news/newsview.php?ncode=1065597907565424" target="_blank" rel="noopener"><i>2023</i><b>AM Company 环保时装设计大赛 · 大奖</b><span class="en">阅读获奖报道</span></a></div>
+        <div><i>AI</i><b>韩国釜山 AI 设计挑战赛冠军</b><span class="en">Busan AI Design Challenge</span></div>
       </div>
-    </div>
+      <div class="dets">
+      <details><summary>更多荣誉<i>+</i></summary><div class="dl">
+        <p><span>Top</span><span>京津冀百强新锐设计师</span></p>
+        <p><span>20+</span><span>汉帛奖、虎门杯、常熟杯、釜山国际设计大奖等二十余项荣誉</span></p></div></details>
+      <details><summary>研究与出版<i>+</i></summary><div class="dl">
+        <p><span>2026</span><span>Human–AI Hybrid Approach to Culturally Grounded Textile Pattern Generation<em>FASHION NEXUS 2026 会议海报 · Lee Yoon Kyung, Desheng Li</em></span></p>
+        <p><span>2025</span><span>A Qualitative Comparison of Upcycling and Conventional Design Development in a Fashion Design Studio Class<em>Journal of the Korean Society of Clothing and Textiles, 49(5), 1061–1079<a class="doi" href="https://doi.org/10.5850/JKSCT.2025.49.5.1061" target="_blank" rel="noopener">阅读论文 ↗</a></em></span></p>
+        <p><span>2024</span><span>Could Punk Style be the New Solution for Up-Cycling Fashion?<em>International Journal of Costume and Fashion, 24(2), 13–26<a class="doi" href="https://doi.org/10.7233/ijcf.2024.24.2.013" target="_blank" rel="noopener">阅读论文 ↗</a></em></span></p>
+        <p><span>Book</span><span>《数字时尚》DIGITAL FASHION DESIGN<em>合著 · 釜山大学出版文化院</em></span></p></div></details>
+      <details><summary>艺术展览<i>+</i></summary><div class="dl">
+        <p><span>北京</span><span>时间的褶皱 · 房莹艺术展<em>嘉德艺术中心 · 与“金顶奖”设计师房莹合作，负责数字时尚设计</em></span></p>
+        <p><span>2019</span><span>《逆流成河》<em>入选 2019 中国国际纤维艺术展</em></span></p></div></details>
+      </div>
+      </div><div>
+      <div class="press">
+        <p class="ph">报道与官方视频</p>
+        <a class="pl" href="https://weibo.com/1835302403/R0UIQxKPz" target="_blank" rel="noopener" data-cur="打开"><span>中国时装周 · 李德胜个人报道</span><span class="en">微博原文 ↗</span></a>
+        <a class="pl" href="https://megaeconomy.co.kr/news/newsview.php?ncode=1065597907565424" target="_blank" rel="noopener" data-cur="打开"><span>에이엠컴퍼니 ‘제2회 친환경 패션 공모전’ 성료 · 获奖报道</span><span class="en">MEGA ECONOMY ↗</span></a>
+        <div class="yt">
+          <button data-yt="K9QFoSH4rSs" data-ytt="获奖作品 Lookbook 拍摄现场" data-cur="播放"><div class="im"><img loading="lazy" src="https://i.ytimg.com/vi/K9QFoSH4rSs/hqdefault.jpg" alt=""></div>获奖作品 Lookbook 拍摄现场<br><span class="en">Official Lookbook · Behind the Scenes</span></button>
+          <button data-yt="y_UCDlFRf-s" data-ytt="第2届比赛与颁奖现场" data-cur="播放"><div class="im"><img loading="lazy" src="https://i.ytimg.com/vi/y_UCDlFRf-s/hqdefault.jpg" alt=""></div>第2届比赛与颁奖现场<br><span class="en">The 2nd AM Company Competition · Event & Awards</span></button>
+        </div>
+      </div>
+
+    </div></div></div>
   </div>
 </section>
 
 <section class="contact" id="contact">
-  <div>
-    <h2>Let’s make<br>something new</h2>
-    <p>一起做点新的东西。</p>
-    <p class="svc">课程教学 · 时尚影像 · 数字时装 · 品牌视觉</p>
-  </div>
-  <div class="label" id="label">
-    <span class="pin"></span>
-    <h3>Li Desheng</h3><p class="cn">李德胜</p>
-    <dl>
-      <dt>EMAIL</dt><dd><a href="mailto:pnu.pusan@gmail.com">pnu.pusan@gmail.com</a></dd>
-      <dt>WECHAT</dt><dd><button id="wx">LDSH557788</button> <span class="en" style="color:rgba(21,54,40,.6)">点击复制</span></dd>
-      <dt>COURSE</dt><dd><a href="https://lidesheng.art/course/">AI 服装设计大师课 →</a></dd>
-    </dl>
-    <div class="care" aria-hidden="true">
-      <svg viewBox="0 0 30 30"><path d="M3 9 L6 24 H24 L27 9"/><path d="M3 9 Q7.5 13 11 9 T19 9 T27 9"/></svg>
-      <svg viewBox="0 0 30 30"><path d="M15 4 L27 25 H3 Z"/><path d="M8 13 L22 25 M22 13 L8 25"/></svg>
-      <svg viewBox="0 0 30 30"><rect x="4" y="4" width="22" height="22"/><circle cx="15" cy="15" r="8"/></svg>
-      <svg viewBox="0 0 30 30"><path d="M4 22 H26 L23 11 H11 Q6 11 4 22 Z"/><circle cx="15" cy="17" r="1.4" fill="#153628"/></svg>
-      <svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="11"/><path d="M11 19 V11 H15 Q19 11 19 15 Q19 19 15 19 Z"/></svg>
-    </div>
-    <p class="no">No. LDS-2026 · BUSAN / GUANGZHOU</p>
+  <figure class="me"><img data-src="archive-avatar-bw.jpg" alt="李德胜肖像"><figcaption>李德胜 · Li Desheng</figcaption></figure>
+  <div><h2>Let’s make<br>something new.</h2><p>课程教学 · 时尚影像 · 数字时装 · 品牌视觉</p></div>
+  <div class="clist">
+    <div><small>邮箱 Email</small><a href="mailto:pnu.pusan@gmail.com">pnu.pusan@gmail.com</a></div>
+    <div><small>微信 · 复制</small><button id="wx">LDSH557788</button></div>
+    <div><small>课程</small><a href="https://lidesheng.art/course/">AI 服装设计大师课 →</a></div>
   </div>
   <div class="foot"><span>© 2026 李德胜 LI DESHENG</span><a href="#top">回到顶部 ↑</a></div>
 </section>
@@ -392,9 +356,9 @@ details[open] summary i{transform:rotate(45deg)}
 </div>
 
 <div id="lb" role="dialog" aria-modal="true" aria-label="作品浏览">
-  <div class="top"><span class="cnt" id="lbc"></span><button class="btn x" id="lbx">关闭 ✕</button></div>
+  <div class="top"><span class="cnt" id="lbc"></span><button class="btn" id="lbx">关闭 ✕</button></div>
   <div class="stage2" id="lbs"><button class="nav pv" id="lbp" aria-label="上一张">←</button><img id="lbi" alt=""><video id="lbv" controls playsinline hidden></video><button class="nav nx" id="lbn" aria-label="下一张">→</button></div>
-  <div class="bot"><div class="lt"><b id="lbt"></b><span class="en" id="lbe"></span></div><span class="en" id="lbg"></span></div>
+  <div class="bot"><div class="lt"><b id="lbt"></b><span class="en" id="lbe"></span></div><span class="en" id="lbg"></span><a id="lbo" target="_blank" rel="noopener" hidden>在 YouTube 打开 ↗</a></div>
 </div>
 <audio id="bgm" loop preload="none"></audio>
 
@@ -415,116 +379,180 @@ const UF=[['01-red-geometry','灰格解构 · 赤色几何','Grey Check / Crimso
 
 const FASHION=[['fashion-green-knit-20261008.jpg','绿意层叠 · 针织与皮革','Green Layers · Knitwear & Leather'],['fashion-burgundy-fur-20261008.jpg','酒红层叠 · 针织与毛皮','Burgundy Layers · Knitwear & Fur'],['between-forms-burgundy-20261008.jpg','形态之间 · 酒红针织系列','Between Forms · Burgundy Knitwear'],['between-forms-grey-20261008.jpg','形态之间 · 灰色针织系列','Between Forms · Grey Knitwear'],['14303.jpeg','黑白解构 · 垂坠造型','Black & White Deconstruction · Draped'],['14306.jpeg','黑白解构 · 橄榄绿变奏','Black & White Deconstruction · Olive'],['14300.jpeg','黑白解构 · 结构特写','Black & White Deconstruction · Detail'],['burgundy-fashion-visual-20261008.jpg','酒红层叠 · 时尚视觉','Burgundy Layers · Fashion Visual'],['design-grey-20261007.jpg','灰绿解构 · 服装设计','Grey Green Deconstruction'],['design-lime-20261007.jpg','浅绿层叠 · 时尚视觉','Pale Green Layers'],['work-02.jpg','黑灰层叠 · 结构造型','Black & Grey Layers · Sculptural'],['work-03.jpg','黑白垂坠 · 长裙造型','Black & White Draping · Long Dress'],['work-04.jpg','灰色条纹 · 解构男装 I','Grey Pinstripes · Menswear I'],['work-05.jpg','灰色条纹 · 解构男装 II','Grey Pinstripes · Menswear II'],['work-06.jpg','黑白拼接 · 层叠造型','Black & White Panels · Layered'],['work-07.jpg','青瓷渡岁 · 系列设计','Celadon Across the Years'],['work-10.jpg','羽化 · 系列设计','Metamorphosis'],['work-13.jpg','万象和鸣 · 系列设计','Resonance of All Things'],['work-15.jpg','黑白山水 · 系列设计','Monochrome Landscapes'],['work-16.jpg','干涉场 · 系列设计','Field of Interference'],['work-18.jpg','共栖 · 系列设计','Symbiosis'],['work-19.jpg','AFTERBEING · 系列设计','Afterbeing'],['work-20.jpg','欣欣向荣 · 系列设计','Flourishing'],['work-21.jpg','云锋叠境 · 系列设计','Layered Cloudscapes'],['work-22.jpg','虚空生形','Void Breeds Form'],['work-23.jpg','服装结构与细节研究','Garment Structure & Detail Study'],['work-24.jpg','层叠服装系列','Layered Garment Collection'],['work-25.jpg','玄素 · 系列设计','Black & White · Collection'],['work-26.jpg','MORPHOLOGY · 形态研究','Morphology · Form Study'],['work-27.jpg','几何廓形研究 I','Geometric Silhouette Study I'],['work-31.jpg','不对称廓形 · 长款造型','Asymmetric Silhouette · Long Look'],['work-32.jpg','不对称廓形 · 高帽造型','Asymmetric Silhouette · Tall Hat'],['work-33.jpg','不对称廓形 · 黑白拼接','Asymmetric Silhouette · B&W Panels'],['work-34.jpg','建筑感女装廓形','Architectural Womenswear Silhouette'],['fashion-silver-grey-layered.jpg','银灰解构 · 层叠造型','Silver Grey · Layered Look'],['silver-transit.jpg','银灰解构 · 地铁影像','Silver Grey · Metro Editorial'],['silver-motion.jpg','银灰解构 · 流动视线','Silver Grey · Moving Perspectives'],['silver-landscape.jpg','银灰解构 · 镜面旷野','Silver Grey · Chrome Landscape'],['silver-detail.jpg','银灰解构 · 材质特写','Silver Grey · Material Close-up']];
 const RUNWAY=[1,2,3,4].map(i=>[`runway-phvalue-2025-0${i}.jpg`,`PH VALUE 2025 · 秀场造型 0${i}`,`PH Value 2025 · Runway Look 0${i}`]).concat([1,2,3].map(i=>[`runway-keqiao-2025-0${i}.jpg`,`柯桥时尚周 2025 · 秀场造型 0${i}`,`Keqiao Fashion Week 2025 · Look 0${i}`]));
-const PORTRAIT=[['model-silver-green-20261008.jpg','银发模特 · 绿意肖像','Silver-haired Model · Green Portrait'],['model-silver-clear-20261008.jpg','银发模特 · 透明镜框','Silver-haired Model · Clear Frames'],['work-53.jpg','人物研究 · 自然雀斑','Natural Freckles'],['work-54.jpg','人物研究 · 银发墨镜','Silver Hair & Sunglasses'],['work-55.jpg','人物研究 · 透明镜片','Clear Lenses'],['work-56.jpg','人物研究 · 自然肌理','Natural Skin Texture'],['work-57.jpg','人物研究 · 侧面光影','Side Lighting'],['work-58.jpg','人物研究 · 黑色肖像','Black Look'],['work-59.jpg','人物研究 · 模特卡','Model Card'],['work-60.jpg','黑白人物肖像','Black & White Portrait'],['work-61.jpg','自然光人物研究 I','Natural Light Study I'],['work-62.jpg','自然光人物研究 II','Natural Light Study II'],['work-63.jpg','自然光人物研究 III','Natural Light Study III'],['work-64.jpg','人物研究 · 冷调肌理','Cool Tones'],['work-65.jpg','针织造型人物研究 I','Knitwear Portrait I'],['work-66.jpg','针织造型人物研究 II','Knitwear Portrait II'],['work-67.jpg','户外人物 · 黑色外套','Outdoor · Black Coat'],['work-68.jpg','户外人物 · 白色造型','Outdoor · White Look'],['work-70.jpg','户外人物 · 粉色造型','Outdoor · Pink Look']];
+const PORTRAIT=[['work-53.jpg','人物研究 · 自然雀斑','Natural Freckles'],['work-55.jpg','人物研究 · 透明镜片','Clear Lenses'],['work-56.jpg','人物研究 · 自然肌理','Natural Skin Texture'],['work-57.jpg','人物研究 · 侧面光影','Side Lighting'],['work-58.jpg','人物研究 · 黑色肖像','Black Look'],['work-59.jpg','人物研究 · 模特卡','Model Card'],['work-60.jpg','黑白人物肖像','Black & White Portrait'],['work-61.jpg','自然光人物研究 I','Natural Light Study I'],['work-62.jpg','自然光人物研究 II','Natural Light Study II'],['work-63.jpg','自然光人物研究 III','Natural Light Study III'],['work-64.jpg','人物研究 · 冷调肌理','Cool Tones'],['work-65.jpg','针织造型人物研究 I','Knitwear Portrait I'],['work-66.jpg','针织造型人物研究 II','Knitwear Portrait II'],['work-67.jpg','户外人物 · 黑色外套','Outdoor · Black Coat'],['work-68.jpg','户外人物 · 白色造型','Outdoor · White Look'],['work-70.jpg','户外人物 · 粉色造型','Outdoor · Pink Look']];
 const DIGITAL=[['work-35.jpg','白昼与夜色 · 建筑空间','Day & Night · Architectural Space'],['work-36.jpg','白昼与夜色 · 红色造型','Day & Night · Red Look'],['work-37.jpg','白昼与夜色 · 暗场','Day & Night · Dark Scene'],['work-38.jpg','白昼与夜色 · 群像','Day & Night · Ensemble'],['work-39.jpg','白昼与夜色 · 影像变体','Day & Night · Variation'],['work-40.jpg','数字服装 · 荒原','Digital Fashion · Wilderness'],['work-41.jpg','数字服装 · 森林','Digital Fashion · Forest'],['work-42.jpg','数字服装 · 深海','Digital Fashion · Deep Sea'],['work-43.jpg','深蓝海洋 · 概念视觉','Deep Blue Ocean'],['work-44.jpg','数字服装 · 生物形态','Digital Fashion · Biological Forms'],['work-45.jpg','数字服装 · 林间光影','Digital Fashion · Forest Light'],['work-46.jpg','海洋与虚拟感知','Ocean & Virtual Perception'],['work-47.jpg','云海与超现实植物','Cloudscapes & Surreal Plants'],['work-48.jpg','屏幕中的目光','Gaze Through a Screen'],['work-49.jpg','美妆概念视觉 I','Beauty Concept I'],['work-50.jpg','美妆概念视觉 II','Beauty Concept II'],['work-51.jpg','美妆概念视觉 III','Beauty Concept III'],['work-52.jpg','美妆概念视觉 IV','Beauty Concept IV']];
 const CATS=[['fashion','服装设计','Fashion Design',FASHION],['runway','实物秀场','Physical Runway',RUNWAY],['portrait','AI 虚拟模特','AI Virtual Models',PORTRAIT],['digital','中国时装周数字艺术','CFW Digital Art',DIGITAL]];
 const WORKS=CATS.flatMap(([k,cn,en,arr])=>arr.map(([src,c,e])=>({src,c,e,k,cat:cn})));
 
-const FILMS=[['film-off-balance-20261014','失衡瞬间','Off Balance','00:15'],['film-rebel-20261008','银发叛逆','Silver-haired Rebel','00:50','film-rebel-v2-20261008.mp4'],['film-playful-layers-20261007','层叠童心','Playful Layers','00:45'],['film-silver-transit-20261005','银灰解构 · 未来时尚','Silver Grey Deconstruction','00:51'],['film-01','荒原叙事 · 概念短片','Wilderness Narrative','01:13'],['film-02','暗场人物 · 叙事影像','Figures in the Dark','00:25'],['film-03','深海共生 · 数字时装','Deep Sea Symbiosis','00:10'],['film-04','生物形态 · 时尚影像','Biological Forms','00:07'],['film-05','展柜中的时装','Fashion in a Display Case','00:10'],['film-06','釜山大学服装学科宣传片','Pusan National University Promo','02:50'],['film-07','时装秀场 · 动态呈现','Runway · Moving Image','00:25'],['film-08','建筑空间 · 服装影像','Architectural Space','00:10'],['film-10','羽翼形态 · 时尚短片','Wing Forms','00:07']]
+const FILMS=[['film-off-balance-20261014','失衡瞬间','Off Balance','00:15'],['film-playful-layers-20261007','层叠童心','Playful Layers','00:45'],['film-silver-transit-20261005','银灰解构 · 未来时尚','Silver Grey Deconstruction','00:51'],['film-01','荒原叙事 · 概念短片','Wilderness Narrative','01:13'],['film-02','暗场人物 · 叙事影像','Figures in the Dark','00:25'],['film-03','深海共生 · 数字时装','Deep Sea Symbiosis','00:10'],['film-04','生物形态 · 时尚影像','Biological Forms','00:07'],['film-05','展柜中的时装','Fashion in a Display Case','00:10'],['film-06','釜山大学服装学科宣传片','Pusan National University Promo','02:50'],['film-07','时装秀场 · 动态呈现','Runway · Moving Image','00:25'],['film-08','建筑空间 · 服装影像','Architectural Space','00:10'],['film-10','羽翼形态 · 时尚短片','Wing Forms','00:07']]
  .map(([b,c,e,d,v])=>({img:b+'.jpg',vid:v||b+'.mp4',c,e,d}));
 
 
+{const i=FILMS.findIndex(f=>f.img==='film-04.jpg');if(i>0)FILMS.unshift(...FILMS.splice(i,1))}
 const ALL=[...UF.map(w=>({...w,k:'unfixed',cat:'UNFIXED FORM'})),...WORKS];
 const FILTERS=[['unfixed','UNFIXED FORM',UF.length],...CATS.map(([k,cn,en,a])=>[k,cn,a.length])];
-
+/* 首页布料上的作品（可换） */
+const HERO=['assets/unfixed-form-2026/unfixed-form-10-ice-monolith.jpg','assets/unfixed-form-2026/unfixed-form-01-red-geometry.jpg','assets/unfixed-form-2026/unfixed-form-04-navy-assemblage.jpg','silver-transit.jpg','work-42.jpg'].map(s=>ALL.find(w=>w.src===s)).filter(Boolean);
 /* 首页精选：想换作品，改这里的文件名即可 */
-const PICK=['assets/unfixed-form-2026/unfixed-form-01-red-geometry.jpg','design-grey-20261007.jpg','assets/unfixed-form-2026/unfixed-form-06-yellow-glass.jpg','work-07.jpg',
- 'runway-phvalue-2025-01.jpg','assets/unfixed-form-2026/unfixed-form-10-ice-monolith.jpg','model-silver-green-20261008.jpg','silver-transit.jpg',
- 'work-22.jpg','runway-keqiao-2025-01.jpg','work-42.jpg','work-36.jpg','assets/unfixed-form-2026/unfixed-form-09-neon-installation.jpg','work-19.jpg'];
+const PICK=['assets/unfixed-form-2026/unfixed-form-06-yellow-glass.jpg','design-grey-20261007.jpg','assets/unfixed-form-2026/unfixed-form-10-ice-monolith.jpg','work-07.jpg','runway-phvalue-2025-01.jpg','work-44.jpg','work-22.jpg',
+ 'runway-keqiao-2025-01.jpg','assets/unfixed-form-2026/unfixed-form-09-neon-installation.jpg','work-19.jpg','work-36.jpg','fashion-silver-grey-layered.jpg','work-26.jpg','work-15.jpg'];
 const FEAT=PICK.map(s=>ALL.find(w=>w.src===s)).filter(Boolean);
-/* 首页被“裁开”的作品（可换） */
-const HERO=['assets/unfixed-form-2026/unfixed-form-01-red-geometry.jpg','assets/unfixed-form-2026/unfixed-form-04-navy-assemblage.jpg','assets/unfixed-form-2026/unfixed-form-10-ice-monolith.jpg','silver-transit.jpg'];
-const FILM_PICK=['film-off-balance-20261014.jpg','film-rebel-20261008.jpg','film-silver-transit-20261005.jpg','film-01.jpg','film-03.jpg'];
-const FF=FILM_PICK.map(i=>FILMS.find(f=>f.img===i)).filter(Boolean),FREST=FILMS.filter(f=>!FF.includes(f));
 
-/* ---------------- 纸样几何 ---------------- */
-const mir=pts=>pts.map(([x,y])=>[100-x,y]).reverse();
-const BACK=[[16,0],[34,5],[50,7],[66,5],[84,0],[100,7],[93,26],[90,42],[97,100],[3,100],[10,42],[7,26],[0,7]];
-const FRONT=[[0,8],[46,0],[58,14],[100,30],[100,100],[4,100],[12,44],[5,26]];
-const SLEEVE=[[0,26],[12,11],[28,3],[50,0],[72,3],[88,11],[100,26],[84,100],[16,100]];
-const COLLAR=[[0,45],[18,12],[50,0],[82,12],[100,45],[86,100],[50,78],[14,100]];
-const POCKET=[[0,0],[100,0],[100,78],[50,100],[0,78]];
-/* x,y,w,h = 缝合位置（舞台 %）；s = 拆解位置 [x,y,旋转] */
-const PIECES=[
- {cn:'后片',en:'BACK · CUT 1 ON FOLD',pts:BACK,x:27,y:15,w:46,h:70,s:[40,30,-8]},
- {cn:'左袖',en:'SLEEVE L · CUT 1',pts:SLEEVE,x:3,y:17,w:24,h:60,s:[-4,-4,-22]},
- {cn:'右袖',en:'SLEEVE R · CUT 1',pts:SLEEVE,x:73,y:17,w:24,h:60,s:[80,2,20]},
- {cn:'左前片',en:'FRONT L · CUT 1',pts:FRONT,x:21,y:16,w:29,h:69,s:[-8,44,12]},
- {cn:'右前片',en:'FRONT R · CUT 1',pts:mir(FRONT),x:50,y:16,w:29,h:69,s:[78,50,-13]},
- {cn:'口袋',en:'POCKET · CUT 2',pts:POCKET,x:56,y:60,w:13,h:13,s:[22,86,-16]},
- {cn:'领',en:'COLLAR · CUT 2',pts:COLLAR,x:33,y:3,w:34,h:15,s:[46,92,6]},
-];
-const SHAPES=[BACK,FRONT,SLEEVE,COLLAR,mir(FRONT),POCKET];
-const resample=(pts,n)=>{let st=0,bd=1e9;pts.forEach(([x,y],i)=>{const d=x*x+y*y;if(d<bd){bd=d;st=i}});
-  const P=pts.slice(st).concat(pts.slice(0,st));P.push(P[0]);const L=[0];
-  for(let i=1;i<P.length;i++)L.push(L[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]));
-  const T=L[L.length-1],o=[];let i=1;
-  for(let k=0;k<n;k++){const d=k*T/n;while(L[i]<d)i++;const t=(d-L[i-1])/((L[i]-L[i-1])||1);o.push([P[i-1][0]+(P[i][0]-P[i-1][0])*t,P[i-1][1]+(P[i][1]-P[i-1][1])*t])}return o};
-const poly=a=>'polygon('+a.map(([x,y])=>x.toFixed(2)+'% '+y.toFixed(2)+'%').join(',')+')';
-const svgPts=a=>a.map(([x,y])=>x+','+y).join(' ');
-const RECT=resample([[0,0],[100,0],[100,100],[0,100]],28);
+/* ================= 数字面料引擎：Verlet 布料 + WebGL（首页与放映银幕共用） ================= */
+const CAM=4.2,FOV=32*Math.PI/180,FF_=1/Math.tan(FOV/2),VIS_H=2*Math.tan(FOV/2)*CAM;
+const VS=`attribute vec3 p;attribute vec3 n;attribute vec2 uv;uniform vec2 uA;varying vec3 vn;varying vec3 vp;varying vec2 vuv;
+void main(){vn=n;vp=p;vuv=uv;float dz=${CAM.toFixed(2)}-p.z;gl_Position=vec4(p.x*uA.x/dz,p.y*uA.y/dz,(dz-1.)/10.,1.);}`;
+const FSs=`precision mediump float;uniform sampler2D tex;uniform float uHas;uniform float uLo;uniform vec3 uBack;varying vec3 vn;varying vec3 vp;varying vec2 vuv;
+void main(){vec3 N=normalize(vn);bool back=!gl_FrontFacing;if(back)N=-N;
+ vec3 L=normalize(vec3(-.45,.65,.85));vec3 V=normalize(vec3(0.,0.,${CAM.toFixed(2)})-vp);
+ float wrap=clamp((dot(N,L)+.4)/1.4,0.,1.);
+ vec3 base=mix(vec3(.86,.85,.82),texture2D(tex,vuv).rgb,uHas);
+ if(back)base=mix(base,uBack,.75);
+ float sheen=pow(1.-max(dot(N,V),0.),2.6)*.16;
+ float weave=.975+.025*sin(vuv.x*1100.)*sin(vuv.y*1400.);
+ vec3 col=base*(uLo+(1.12-uLo)*wrap)*weave+sheen;
+ gl_FragColor=vec4(col,1.);}`;
+function Cloth(o){
+  const NX=o.nx||24,NY=o.ny||32,NP=NX*NY,ITER=o.iter||4;
+  const SX=new Float32Array(NP),SY=new Float32Array(NP);let frameNo=0;
+  const pos=new Float32Array(NP*3),prv=new Float32Array(NP*3),nor=new Float32Array(NP*3),pin=new Uint8Array(NP);
+  const S={w:1,h:1,top:0,rodY:0,rodT:0,rodV:0,falling:false,grab:-1,gx:0,gy:0,gz:0,g0:[0,0],gsx:0,gsy:0,t:Math.random()*20,active:true,texReady:false,W:1,H:1,DPR:1};
+  let cons,rest,stiff,gl=null,U_={},bufP,bufN,nIdx=0,tex,acc=0,mx=-999,my=-999,pmx=0,pmy=0;
+  const cv=o.cv,box=o.box,sctx=o.sh?o.sh.getContext('2d'):null,fctx=o.fx.getContext('2d');
+  try{
+    gl=cv.getContext('webgl',{antialias:(devicePixelRatio||1)<1.5,alpha:true,premultipliedAlpha:true,powerPreference:'high-performance'});if(!gl)throw 0;
+    const mk=(t,s)=>{const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(x);return x};
+    const pr=gl.createProgram();gl.attachShader(pr,mk(gl.VERTEX_SHADER,VS));gl.attachShader(pr,mk(gl.FRAGMENT_SHADER,FSs));gl.linkProgram(pr);
+    if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw gl.getProgramInfoLog(pr);gl.useProgram(pr);
+    ['uA','tex','uHas','uLo','uBack'].forEach(k=>U_[k]=gl.getUniformLocation(pr,k));
+    const uv=new Float32Array(NP*2);for(let j=0;j<NY;j++)for(let i=0;i<NX;i++){uv[(j*NX+i)*2]=i/(NX-1);uv[(j*NX+i)*2+1]=j/(NY-1)}
+    const idx=[];for(let j=0;j<NY-1;j++)for(let i=0;i<NX-1;i++){const a=j*NX+i,b=a+1,c=a+NX,d=c+1;idx.push(a,c,b,b,c,d)}nIdx=idx.length;
+    const attr=(name,size)=>{const b=gl.createBuffer(),l=gl.getAttribLocation(pr,name);gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,size,gl.FLOAT,false,0,0);return b};
+    bufP=attr('p',3);bufN=attr('n',3);const bufUV=attr('uv',2);gl.bindBuffer(gl.ARRAY_BUFFER,bufUV);gl.bufferData(gl.ARRAY_BUFFER,uv,gl.STATIC_DRAW);
+    const bi=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,bi);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(idx),gl.STATIC_DRAW);
+    tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([220,218,212,255]));
+    gl.enable(gl.DEPTH_TEST);gl.uniform1f(U_.uLo,o.lo||.42);gl.uniform3f(U_.uBack,...(o.back||[.8,.79,.76]));
+  }catch(e){console.warn('WebGL off',e);gl=null}
+  const proj=(x,y,z)=>{const dz=CAM-z;return [(x*FF_/(S.W/S.H)/dz+1)/2*S.W,(1-y*FF_/dz)/2*S.H]};
+  const size=()=>{S.DPR=Math.min(devicePixelRatio||1,1.5);S.W=box.clientWidth||1;S.H=box.clientHeight||1;
+    cv.width=Math.round(S.W*S.DPR);cv.height=Math.round(S.H*S.DPR);o.fx.width=cv.width;o.fx.height=cv.height;fctx.setTransform(S.DPR,0,0,S.DPR,0,0);
+    if(o.sh){o.sh.width=Math.round(S.W/5);o.sh.height=Math.round(S.H/5);sctx.setTransform(.2,0,0,.2,0,0)}
+    if(gl)gl.viewport(0,0,cv.width,cv.height)};
+  const layout=ar=>{const asp=S.W/S.H,r=o.fit(asp,VIS_H,VIS_H*asp,ar);S.w=r.w;S.h=r.h;S.top=r.top};
+  const buildCons=()=>{const L=[],R=[],Sf=[],bend=o.bend||.22,add=(a,b,s=1)=>{L.push(a,b);Sf.push(s);R.push(Math.hypot(pos[a*3]-pos[b*3],pos[a*3+1]-pos[b*3+1],pos[a*3+2]-pos[b*3+2]))};
+    for(let j=0;j<NY;j++)for(let i=0;i<NX;i++){const a=j*NX+i;if(i<NX-1)add(a,a+1);if(j<NY-1)add(a,a+NX);if(i<NX-1&&j<NY-1){add(a,a+NX+1,.6);add(a+1,a+NX,.6)}if(i<NX-2)add(a,a+2,bend);if(j<NY-2)add(a,a+2*NX,bend)}
+    cons=new Int32Array(L);rest=new Float32Array(R);stiff=new Float32Array(Sf)};
+  const reset=dropFrom=>{for(let j=0;j<NY;j++)for(let i=0;i<NX;i++){const k=(j*NX+i)*3;pos[k]=-S.w/2+i/(NX-1)*S.w;pos[k+1]=S.top-j/(NY-1)*S.h;pos[k+2]=(Math.random()-.5)*.002;pin[j*NX+i]=j===0?1:0}
+    buildCons();if(dropFrom){for(let n=0;n<NP;n++)pos[n*3+1]+=dropFrom;S.rodY=dropFrom}else S.rodY=0;prv.set(pos);S.rodT=0;S.rodV=0;S.falling=false};
+  const step=dt=>{S.t+=dt;const g=-3.4,dt2=dt*dt,t=S.t,wk=(reduce?0:1)*(o.wind||1);
+    S.rodV+=((S.rodT-S.rodY)*60-S.rodV*11)*dt;S.rodY+=S.rodV*dt;
+    for(let n=0;n<NP;n++){const k=n*3;
+      if(pin[n]&&!S.falling){const i=n%NX;pos[k]=prv[k]=-S.w/2+i/(NX-1)*S.w;pos[k+1]=prv[k+1]=S.top+S.rodY;pos[k+2]=prv[k+2]=0;continue}
+      const x=pos[k],y=pos[k+1],z=pos[k+2];
+      const wind=(.55*Math.sin(t*.9+y*2.1+x*.7)+.35*Math.sin(t*1.7+x*3.1)+.2*Math.sin(t*.37))*.42*wk;
+      const vx=(x-prv[k])*.985,vy=(y-prv[k+1])*.985,vz=(z-prv[k+2])*.985;prv[k]=x;prv[k+1]=y;prv[k+2]=z;
+      pos[k]=x+vx+wind*.18*dt2;pos[k+1]=y+vy+g*dt2;pos[k+2]=z+vz+wind*dt2}
+    const hold=()=>{if(S.grab>=0){const k=S.grab*3;pos[k]=S.gx;pos[k+1]=S.gy;pos[k+2]=S.gz}};hold();
+    for(let it=0;it<ITER;it++){for(let c=0,m=rest.length;c<m;c++){const a=cons[c*2],b=cons[c*2+1],ka=a*3,kb=b*3;
+        const dx=pos[kb]-pos[ka],dy=pos[kb+1]-pos[ka+1],dz=pos[kb+2]-pos[ka+2],d=Math.sqrt(dx*dx+dy*dy+dz*dz)||1e-6;
+        let f=(d-rest[c])/d*.5*stiff[c];const pa=(pin[a]&&!S.falling)||a===S.grab,pb=(pin[b]&&!S.falling)||b===S.grab;
+        if(pa&&pb)continue;if(pa||pb)f*=2;
+        if(!pa){pos[ka]+=dx*f;pos[ka+1]+=dy*f;pos[ka+2]+=dz*f}if(!pb){pos[kb]-=dx*f;pos[kb+1]-=dy*f;pos[kb+2]-=dz*f}}hold()}
+    for(let n=0;n<NP;n++){const k=n*3+2;if(pos[k]<-.55)pos[k]=-.55}};
+  const normals=()=>{for(let j=0;j<NY;j++)for(let i=0;i<NX;i++){const k=(j*NX+i)*3,l=(j*NX+Math.max(i-1,0))*3,r=(j*NX+Math.min(i+1,NX-1))*3,u=(Math.max(j-1,0)*NX+i)*3,d=(Math.min(j+1,NY-1)*NX+i)*3;
+    const ux=pos[r]-pos[l],uy=pos[r+1]-pos[l+1],uz=pos[r+2]-pos[l+2],vx=pos[u]-pos[d],vy=pos[u+1]-pos[d+1],vz=pos[u+2]-pos[d+2];
+    const nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx,L=Math.hypot(nx,ny,nz)||1;nor[k]=nx/L;nor[k+1]=ny/L;nor[k+2]=nz/L}};
+  const brush=()=>{if(S.grab>=0||mx<-900)return;const vx=mx-pmx,vy=my-pmy,sp=Math.hypot(vx,vy);pmx=mx;pmy=my;if(sp<1)return;
+    for(let n=0;n<NP;n++){if(pin[n])continue;const k=n*3,d2=(SX[n]-mx)**2+(SY[n]-my)**2;if(d2>12100)continue;
+      const f=(1-Math.sqrt(d2)/110)*Math.min(sp,40);prv[k+2]+=f*.00045*(o.brush||1);prv[k]-=vx*f*.000012}};
+  const pick=(x,y)=>{let best=-1,bd=4900;for(let n=0;n<NP;n++){const d=(SX[n]-x)**2+(SY[n]-y)**2;if(d<bd){bd=d;best=n}}return best};
+  const cacheProj=()=>{const a=FF_/(S.W/S.H);for(let n=0;n<NP;n++){const k=n*3,dz=CAM-pos[k+2];SX[n]=(pos[k]*a/dz+1)/2*S.W;SY[n]=(1-pos[k+1]*FF_/dz)/2*S.H}};
+  const loc=e=>{const r=box.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]};
+  cv.addEventListener('pointerdown',e=>{if(!gl||S.falling)return;const [x,y]=loc(e),n=pick(x,y);if(n<0)return;
+    if(e.pointerType==='touch'){const k=n*3;prv[k+2]-=.05;prv[k]-=(Math.random()-.5)*.03;return}
+    e.preventDefault();cv.setPointerCapture(e.pointerId);S.grab=n;const k=n*3;S.gx=pos[k];S.gy=pos[k+1];S.gz=pos[k+2]+.18;S.gsx=x;S.gsy=y;S.g0=[pos[k],pos[k+1]]});
+  cv.addEventListener('pointermove',e=>{const [x,y]=loc(e);mx=x;my=y;if(S.grab>=0){const wpp=2*Math.tan(FOV/2)*(CAM-S.gz)/S.H;S.gx=S.g0[0]+(x-S.gsx)*wpp;S.gy=S.g0[1]-(y-S.gsy)*wpp}});
+  const rel=()=>{S.grab=-1};cv.addEventListener('pointerup',rel);cv.addEventListener('pointercancel',rel);cv.addEventListener('pointerleave',()=>{mx=my=-999});
+  const draw=()=>{normals();gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+    gl.bindBuffer(gl.ARRAY_BUFFER,bufP);gl.bufferData(gl.ARRAY_BUFFER,pos,gl.DYNAMIC_DRAW);gl.bindBuffer(gl.ARRAY_BUFFER,bufN);gl.bufferData(gl.ARRAY_BUFFER,nor,gl.DYNAMIC_DRAW);
+    gl.uniform2f(U_.uA,FF_/(S.W/S.H),FF_);gl.uniform1f(U_.uHas,S.texReady?1:0);gl.uniform1i(U_.tex,0);gl.bindTexture(gl.TEXTURE_2D,tex);
+    gl.drawElements(gl.TRIANGLES,nIdx,gl.UNSIGNED_SHORT,0);
+    if(sctx&&(frameNo&1)){sctx.clearRect(0,0,S.W*5,S.H*5);sctx.fillStyle='rgba(40,38,32,.22)';sctx.beginPath();
+      const edge=[];for(let i=0;i<NX;i++)edge.push(i);for(let j=1;j<NY;j++)edge.push(j*NX+NX-1);for(let i=NX-2;i>=0;i--)edge.push((NY-1)*NX+i);for(let j=NY-2;j>0;j--)edge.push(j*NX);
+      edge.forEach((n,q)=>{const k=n*3,z=pos[k+2],[sx,sy]=proj(pos[k]+.1+z*.35,pos[k+1]-.08-z*.25,-.6);q?sctx.lineTo(sx,sy):sctx.moveTo(sx,sy)});sctx.closePath();sctx.fill()}
+    fctx.clearRect(0,0,S.W,S.H);if(S.falling)return;
+    const y=S.top+S.rodY,[x1,y1]=proj(-S.w/2-.09,y,0),[x2]=proj(S.w/2+.09,y,0),[cx]=proj(0,y,0);
+    fctx.strokeStyle=o.line||'rgba(21,21,20,.55)';fctx.lineWidth=1;fctx.beginPath();fctx.moveTo(cx,0);fctx.lineTo(cx,y1-4);fctx.stroke();
+    const gr=fctx.createLinearGradient(0,y1-5,0,y1+5);gr.addColorStop(0,'#fdfdfc');gr.addColorStop(.5,'#a9a8a3');gr.addColorStop(1,'#5c5b57');
+    fctx.fillStyle=gr;fctx.beginPath();fctx.roundRect?fctx.roundRect(x1,y1-4,x2-x1,8,4):fctx.rect(x1,y1-4,x2-x1,8);fctx.fill();
+    fctx.fillStyle='#3d3c39';[x1,x2].forEach(x=>{fctx.beginPath();fctx.arc(x,y1,6,0,7);fctx.fill()})};
+  const setTex=src=>{if(!gl)return false;gl.bindTexture(gl.TEXTURE_2D,tex);
+    try{if(!src)throw 0;gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,src);S.texReady=true;return true}
+    catch(e){S.texReady=false;return false}};
+  const frame=dt=>{if(!gl||!S.active)return;frameNo++;if(o.onFrame)o.onFrame(frameNo);brush();step(1/60);cacheProj();draw()};
+  return {S,size,layout,reset,setTex,frame,drop(){S.falling=true;S.grab=-1},get gl(){return gl}};
+}
+
+/* ---------------- 首页布料 ---------------- */
+const fitHero=(asp,visH,visW,ar)=>{if(asp<.8){let h=visH*.5,w=h*ar;if(w>visW*.78){w=visW*.78;h=w/ar}return{w,h,top:visH*.34}}let h=visH*.65,w=h*ar;if(w>visW*.86){w=visW*.86;h=w/ar}return{w,h,top:h/2+.02}};
+const stick=$('#stick');
+const hc=Cloth({box:stick,cv:$('#cloth'),sh:$('#shadow'),fx:$('#fx'),fit:fitHero,lo:.42,iter:5});
+if(!hc.gl)$('#hint').innerHTML='点下方横线切换作品';
+let heroIdx=0,curAR=3/4;const texCache={};
+const loadImg=(src,cb)=>{const im=new Image();im.crossOrigin='anonymous';im.onload=()=>cb(im);im.onerror=()=>cb(null);im.src=src};
+const loadTex=(i,cb)=>{if(texCache[i]){cb(texCache[i]);return}loadImg(U(HERO[i].src),im=>{if(im)texCache[i]=im;cb(im)})};
+let swapTok=0;
+const showCloth=(i,first)=>{const tok=++swapTok;heroIdx=i;
+  $('#nowK').textContent=pad2(i+1)+' / '+pad2(HERO.length);$('#nowT').textContent=HERO[i].c;$$('#dots button').forEach((b,k)=>{b.classList.toggle('on',k===i);b.classList.toggle('done',k<i)});autoT0=performance.now();
+  loadTex(i,im=>{if(tok!==swapTok)return;
+    const go=()=>{if(tok!==swapTok)return;curAR=im?im.naturalWidth/im.naturalHeight:3/4;hc.layout(curAR);hc.setTex(im);hc.reset(first?0:2.4);if(first)bump(100)};
+    if(first){go();return}hc.drop();setTimeout(go,reduce?0:650)})};
+if(!fine&&hc.gl)$('#hint').innerHTML='<b>轻点布料</b> 让它飘动 · 每 8 秒自动换下一件';
+$('#dots').innerHTML=HERO.map((w,i)=>`<button aria-label="第 ${i+1} 块面料：${esc(w.c)}" data-d="${i}"><i></i></button>`).join('');
+$('#dots').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;const i=+b.dataset.d;if(i!==heroIdx)showCloth(i,false)});
+/* 切换方式：用力往下拽让布掉落，或无人操作时每 8 秒自动换下一件（滚轮只负责滚动页面） */
+const AUTO=8000;let autoT0=performance.now(),lastTouch=0;
+stick.addEventListener('pointerdown',()=>{lastTouch=performance.now()});
+const heroTick=now=>{const S=hc.S,n=HERO.length;
+  if(S.grab>=0){lastTouch=now;if(S.g0[1]-S.gy>S.h*.42){S.grab=-1;showCloth((heroIdx+1)%n,false);return}}
+  if(!hc.S.active||document.hidden||S.falling){autoT0+=16;return}
+  if(now-lastTouch<2500){autoT0=Math.max(autoT0,now-AUTO*.5)}
+  const k=Math.min(1,(now-autoT0)/AUTO);const on=$('#dots button.on');if(on)on.style.setProperty('--p',k.toFixed(3));
+  if(k>=1&&!reduce)showCloth((heroIdx+1)%n,false)};
 
 /* ---------------- loader ---------------- */
-let p=0,target=30;const lnum=$('#lnum'),lbar=$('#lbar');
-const bump=v=>{target=Math.max(target,v)};
-addEventListener('load',()=>bump(85));(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>bump(100));setTimeout(()=>bump(100),3000);
-const tick=()=>{p+=(target-p)*.08;if(target-p<.6)p=target;lnum.textContent=Math.round(p);lbar.style.width=p+'%';
-  if(p>=100){setTimeout(()=>{$('#loader').classList.add('out');document.body.classList.remove('loading');document.body.classList.add('ready');setTimeout(()=>sew(true),900)},200);return}
-  requestAnimationFrame(tick)};
+let p=0,target=20;const lnum=$('#lnum'),needle=$('#needle');
+const bump=v=>{target=Math.max(target,v)};setTimeout(()=>bump(100),3500);
+const tick=()=>{p+=(target-p)*.07;if(target-p<.6)p=target;lnum.textContent=Math.round(p)+'%';needle.style.transform=`translateX(${p*4}px)`;
+  if(p>=100){setTimeout(()=>{$('#loader').classList.add('out');setTimeout(()=>$('#loader').remove(),1200);document.body.classList.remove('loading');document.body.classList.add('ready')},250);return}requestAnimationFrame(tick)};
 requestAnimationFrame(tick);
+hc.size();hc.layout(curAR);hc.reset(0);showCloth(0,true);
+addEventListener('resize',()=>{hc.size();hc.layout(curAR);hc.reset(0);if(window.__sc){__sc.size();__sc.layout(__sc.ar||16/9);__sc.reset(0)}});
+if(!hc.gl)bump(100);
 
-/* ruler numbers */
-const ru=$('#ruler');const drawRuler=()=>{const cm=37.8;let h='';for(let i=5;i*cm<innerWidth;i+=5)h+=`<span style="left:${i*cm}px">${i}</span>`;ru.innerHTML=h};drawRuler();addEventListener('resize',drawRuler);
+/* ---------------- 衣架：精选 ---------------- */
+const rows=[FEAT];
+const HOOK='<svg class="hook" viewBox="0 0 30 30"><path d="M15 26 V14 C15 9 22 9 22 4.5 C22 1 18 -1 15 1 C13 2 12.5 4 13.5 5.5"/></svg>';
+$('#rails').innerHTML=rows.map((r,ri)=>`<div class="rail"><div class="rack">${r.map((w,k)=>{const i=k;return `<div class="hang${(i%3===0)?' w':''}" data-h="${i}">${HOOK}<button class="pic" data-g="feat" data-i="${i}" data-cur="查看" aria-label="${esc(w.c)}"><img loading="lazy" src="${U(w.src)}" alt="${esc(w.c)}"></button><div class="tag"><i>${pad2(i+1)}</i><span><b>${esc(w.c)}</b><span class="en">${esc(w.cat)}</span></span></div></div>`}).join('')}</div></div>`).join('');
+$('#allCount').textContent=`精选 ${FEAT.length} 件 · 共 ${ALL.length} 件`;
+{const rk=$('.rack');let d=null;
+  rk.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;d={x:e.clientX,s:rk.scrollLeft,m:false}});
+  addEventListener('pointermove',e=>{if(!d)return;const dx=e.clientX-d.x;if(Math.abs(dx)>5){d.m=true;rk.classList.add('dragging')}if(d.m)rk.scrollLeft=d.s-dx});
+  addEventListener('pointerup',()=>{if(d){rk.classList.remove('dragging');const m=d.m;setTimeout(()=>{d=null},0);if(m)rk.addEventListener('click',ev=>{ev.stopPropagation();ev.preventDefault()},{capture:true,once:true})}});}
+const swing=$$('.hang').map(el=>({el,a:0,w:0}));swing.push({el:$('#tagcard'),a:0,w:0,soft:true});
+let lastX=0;
+document.addEventListener('pointermove',e=>{const vx=e.clientX-lastX;lastX=e.clientX;if(reduce)return;
+  const t=e.target.closest('.hang,#tagcard');if(!t)return;const s=swing.find(o=>o.el===t);if(s)s.w+=Math.max(-40,Math.min(40,vx))*(s.soft?.04:.32)});
 
-/* ---------------- 首页裁片 ---------------- */
-const stage=$('#stage');let heroIdx=0,sewn=false,img={w:3,h:4};
-stage.insertAdjacentHTML('beforeend',PIECES.map((pc,i)=>{const S=svgPts(pc.pts),c=pc.pts.reduce((a,[x,y])=>[a[0]+x/pc.pts.length,a[1]+y/pc.pts.length],[0,0]);
-  return `<div class="pc" data-i="${i}" data-cur="DRAG" style="z-index:${i+1};width:${pc.w}%;height:${pc.h}%"><div class="fab" style="clip-path:${poly(pc.pts)}"></div>
-  <svg viewBox="0 0 100 100" preserveAspectRatio="none"><polygon class="cut" points="${S}"/><polygon class="st" points="${S}" transform="translate(${c[0]*.07} ${c[1]*.07}) scale(.93)"/><line class="gr" x1="${c[0]}" y1="${c[1]-22}" x2="${c[0]}" y2="${c[1]+22}"/><path class="gr" d="M${c[0]-2.5} ${c[1]-18} L${c[0]} ${c[1]-22} L${c[0]+2.5} ${c[1]-18} M${c[0]-2.5} ${c[1]+18} L${c[0]} ${c[1]+22} L${c[0]+2.5} ${c[1]+18}" fill="none"/></svg>
-  <span class="lb">${pc.cn}<small>${pc.en}</small></span></div>`}).join(''));
-const pcs=$$('.pc');
-const place=(el,x,y,r)=>{el.style.left=x+'%';el.style.top=y+'%';el.style.transform=`rotate(${r}deg)`;el.dataset.x=x;el.dataset.y=y};
-const sew=on=>{sewn=on;stage.classList.toggle('sewn',on);$('#toggle').textContent=on?'拆解裁片':'缝合裁片';
-  pcs.forEach((el,i)=>{const pc=PIECES[i];on?place(el,pc.x,pc.y,0):place(el,pc.s[0],pc.s[1],pc.s[2])})};
-pcs.forEach((el,i)=>place(el,PIECES[i].s[0],PIECES[i].s[1],PIECES[i].s[2]));
-const paint=()=>{const W=stage.clientWidth,H=stage.clientHeight,ar=img.w/img.h;let cw=W,ch=W/ar;if(ch<H){ch=H;cw=H*ar}
-  const ox=(W-cw)/2,oy=(H-ch)/2,src=U(HERO[heroIdx]);
-  pcs.forEach((el,i)=>{const pc=PIECES[i],f=el.firstElementChild;f.style.backgroundImage=`url("${src}")`;f.style.backgroundSize=`${cw}px ${ch}px`;
-    f.style.backgroundPosition=`${ox-pc.x/100*W}px ${oy-pc.y/100*H}px`});
-  const w=ALL.find(x=>x.src===HERO[heroIdx]);$('#stTag').textContent='已缝合 · '+(w?w.c:'')};
-const loadHero=i=>{heroIdx=i;const im=new Image();im.onload=()=>{img={w:im.naturalWidth,h:im.naturalHeight};paint()};im.onerror=paint;im.src=U(HERO[i]);paint();
-  $$('#sw button').forEach((b,k)=>b.classList.toggle('on',k===i))};
-$('#sw').innerHTML=HERO.map((s,i)=>`<button aria-label="裁这件作品" data-h="${i}"><img src="${U(s)}" alt=""></button>`).join('');
-$('#sw').addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(!b)return;const i=+b.dataset.h;if(i===heroIdx)return;
-  if(sewn){sew(false);setTimeout(()=>{loadHero(i);setTimeout(()=>sew(true),350)},650)}else loadHero(i)});
-$('#toggle').onclick=()=>sew(!sewn);
-loadHero(0);addEventListener('resize',paint);
-/* drag */
-let drag=null,zTop=10;
-stage.addEventListener('pointerdown',e=>{const el=e.target.closest('.pc');if(!el)return;e.preventDefault();el.setPointerCapture(e.pointerId);
-  const r=stage.getBoundingClientRect();drag={el,r,sx:e.clientX,sy:e.clientY,x:+el.dataset.x,y:+el.dataset.y,moved:false};el.classList.add('drag');el.style.zIndex=++zTop});
-stage.addEventListener('pointermove',e=>{if(!drag)return;const dx=(e.clientX-drag.sx)/drag.r.width*100,dy=(e.clientY-drag.sy)/drag.r.height*100;
-  if(Math.abs(dx)+Math.abs(dy)>.5&&!drag.moved){drag.moved=true;if(sewn){sewn=false;stage.classList.remove('sewn');$('#toggle').textContent='缝合裁片'}}
-  drag.el.style.left=(drag.x+dx)+'%';drag.el.style.top=(drag.y+dy)+'%'});
-const endDrag=()=>{if(!drag)return;drag.el.classList.remove('drag');drag.el.dataset.x=parseFloat(drag.el.style.left);drag.el.dataset.y=parseFloat(drag.el.style.top);drag=null};
-stage.addEventListener('pointerup',endDrag);stage.addEventListener('pointercancel',endDrag);
-
-/* ---------------- 精选：裁片画廊 ---------------- */
-const LAY=['w5','','w4 off','','w4','w4 off','','','w5 off','','w4','','w4 off',''];
-$('#cuts').innerHTML=FEAT.map((w,i)=>{const sh=resample(SHAPES[i%SHAPES.length],28);
-  return `<figure class="ct ${LAY[i%LAY.length]} rv"><button data-g="feat" data-i="${i}" data-cur="VIEW" aria-label="${esc(w.c)}"><div class="dim"><span></span></div><div class="shape" style="clip-path:${poly(sh)}" data-sh='${JSON.stringify(sh.map(a=>a.map(v=>+v.toFixed(2))))}'><img loading="lazy" src="${U(w.src)}" alt="${esc(w.c)}"></div><svg class="ol" viewBox="0 0 100 100" preserveAspectRatio="none"><polygon points="${svgPts(sh)}"/></svg></button><figcaption><span><b>${esc(w.c)}</b><br><span class="en">${esc(w.cat)}</span></span><span class="k">裁片 ${pad2(i+1)}</span></figcaption></figure>`}).join('');
-$$('.ct').forEach(ct=>{const s=ct.querySelector('.shape'),sh=JSON.parse(s.dataset.sh),dm=ct.querySelector('.dim span'),im=s.querySelector('img');
-  ct.addEventListener('mouseenter',()=>{s.style.clipPath=poly(RECT);const r=s.getBoundingClientRect();dm.textContent=`W ${(r.width/37.8).toFixed(1)} cm`});
-  ct.addEventListener('mouseleave',()=>{s.style.clipPath=poly(sh)})});
-$('#allCount').textContent=`精选 ${FEAT.length} 件 / 共 ${ALL.length} 件`;
-
-/* ---------------- 全部作品面板 ---------------- */
+/* ---------------- 全部作品 ---------------- */
 const fl=$('#filters'),gr=$('#grid'),allP=$('#all');let curK='all',built=false;
 $('#allN').textContent=ALL.length+' 件';
 const cio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');cio.unobserve(e.target)}}),{root:allP});
 const buildAll=()=>{if(built)return;built=true;
   fl.innerHTML=`<button class="chip on" data-k="all">全部<sup>${ALL.length}</sup></button>`+FILTERS.map(([k,n,c])=>`<button class="chip" data-k="${k}">${esc(n)}<sup>${c}</sup></button>`).join('');
-  gr.innerHTML=ALL.map((w,i)=>`<figure class="card" data-k="${w.k}"><button data-g="all" data-i="${i}" data-cur="VIEW" aria-label="${esc(w.c)}"><img loading="lazy" src="${U(w.src)}" alt="${esc(w.c)}"></button><figcaption>${esc(w.c)}</figcaption></figure>`).join('');
+  gr.innerHTML=ALL.map((w,i)=>`<figure class="card" data-k="${w.k}"><button data-g="all" data-i="${i}" data-cur="查看" aria-label="${esc(w.c)}"><img loading="lazy" src="${U(w.src)}" alt="${esc(w.c)}"></button><figcaption>${esc(w.c)}</figcaption></figure>`).join('');
   $$('.card').forEach(c=>cio.observe(c))};
 const openAll=()=>{buildAll();allP.classList.add('on');document.body.classList.add('lock');setTimeout(()=>$('#allX').focus(),300)};
 const closeAll=()=>{allP.classList.remove('on');document.body.classList.remove('lock')};
@@ -533,11 +561,36 @@ fl.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;c
   $$('.card').forEach(c=>{c.classList.toggle('hide',!(curK==='all'||c.dataset.k===curK));c.classList.add('in')});allP.scrollTo({top:0,behavior:'smooth'})});
 const visible=()=>ALL.map((w,i)=>({...w,i})).filter(w=>curK==='all'||w.k===curK);
 
-/* ---------------- 影像 ---------------- */
-$('#fgrid').innerHTML=FF.map((f,i)=>`<button class="fc" data-f="${FILMS.indexOf(f)}" data-cur="PLAY"><img loading="lazy" src="${U(f.img)}" alt="${esc(f.c)}"><span class="tag">LOOK ${pad2(i+1)} · ${f.d}</span><span class="meta"><b>${esc(f.c)}</b><span class="en">${esc(f.e)}</span></span></button>`).join('');
-$('#flistIn').innerHTML=FREST.map((f,i)=>`<button class="fr" data-f="${FILMS.indexOf(f)}" data-cur="PLAY"><span class="k">LOOK ${pad2(i+FF.length+1)}</span><b>${esc(f.c)}</b><span class="en">${esc(f.e)}</span><time>${f.d}</time></button>`).join('');
-$('#moreN').textContent=`(${FREST.length})`;
-$('#moreF').onclick=e=>{const o=$('#flist').classList.toggle('open');const b=e.currentTarget;b.setAttribute('aria-expanded',o);b.firstElementChild.textContent=o?'收起':'更多影片'};
+/* ---------------- 放映间：影片投在布银幕上 ---------------- */
+const fitScr=(asp,visH,visW,ar)=>{let w=visW*.9,h=w/ar;if(h>visH*.8){h=visH*.8;w=h*ar}return{w,h,top:h/2+.05}};
+const scr=$('#scr'),sv=$('#scrV');let corsOK=true,fIdx=-1,filmsOn=false;
+let lastVT=-1;
+const sc=Cloth({box:scr,cv:$('#scrC'),sh:null,fx:$('#scrF'),fit:fitScr,lo:.8,wind:.3,bend:.55,brush:1.4,nx:26,ny:16,iter:3,line:'rgba(239,238,234,.3)',back:[.18,.18,.17],
+  onFrame:fn=>{if(!(fn&1)||!corsOK||sv.readyState<2||sv.paused||sv.currentTime===lastVT)return;lastVT=sv.currentTime;if(!sc.setTex(sv)){corsOK=false;scr.classList.add('flat')}}});
+window.__sc=sc;if(!sc.gl)scr.classList.add('flat');
+sc.size();sc.ar=16/9;sc.layout(sc.ar);sc.reset(0);
+/* 若跨域读取失败，改为普通播放（银幕变平面）；若只是该影片文件缺失，下次换片恢复布银幕 */
+let retry=false;
+sv.addEventListener('error',()=>{const f=FILMS[fIdx];if(!f)return;
+  if(!retry&&sv.crossOrigin){retry=true;sv.removeAttribute('crossorigin');sv.src=U(f.vid);if(filmsOn)sv.play().catch(()=>{});return}
+  retry=false;sv.setAttribute('crossorigin','anonymous')});
+sv.addEventListener('loadeddata',()=>{if(retry){retry=false;corsOK=false;scr.classList.add('flat')}});
+sv.addEventListener('loadedmetadata',()=>{if(sv.videoWidth){sc.ar=sv.videoWidth/sv.videoHeight;sc.layout(sc.ar);sc.reset(.5)}});
+$('#fstrip').innerHTML=FILMS.map((f,i)=>`<button data-sf="${i}" data-cur="换片" aria-label="${esc(f.c)}"><div class="im"><img loading="lazy" src="${U(f.img)}" alt=""></div><div class="t"><span><i>${pad2(i+1)}</i>${esc(f.c)}</span><time>${f.d}</time></div></button>`).join('');
+$('#stripN').textContent=`共 ${FILMS.length} 部影片 · 左右拖动胶片`;
+const selectFilm=i=>{if(i===fIdx)return;fIdx=i;const f=FILMS[i];if(corsOK){retry=false;sv.setAttribute('crossorigin','anonymous')}
+  $$('#fstrip button').forEach((b,k)=>b.classList.toggle('on',k===i));
+  $('#sK').textContent=pad2(i+1);$('#sT').textContent=f.c;$('#sE').textContent=f.e+' · '+f.d;
+  loadImg(U(f.img),im=>{if(fIdx===i&&im&&(sv.readyState<2||sv.paused))sc.setTex(im)});
+  sv.poster=U(f.img);sv.src=U(f.vid);if(filmsOn)sv.play().catch(()=>{})};
+let hovT=0,drag=null;const fs=$('#fstrip');
+fs.addEventListener('mouseover',e=>{const b=e.target.closest('[data-sf]');if(!b)return;clearTimeout(hovT);hovT=setTimeout(()=>selectFilm(+b.dataset.sf),220)});
+fs.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;drag={x:e.clientX,s:fs.scrollLeft,moved:false}});
+addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x;if(Math.abs(dx)>5)drag.moved=true;fs.scrollLeft=drag.s-dx});
+addEventListener('pointerup',()=>{setTimeout(()=>drag=null,0)});
+fs.addEventListener('click',e=>{if(drag&&drag.moved){e.preventDefault();return}const b=e.target.closest('[data-sf]');if(b)selectFilm(+b.dataset.sf)});
+$('#sPlay').onclick=()=>{if(fIdx>=0)openVid(FILMS[fIdx])};
+new IntersectionObserver(es=>{filmsOn=es[0].isIntersecting;sc.S.active=filmsOn;if(filmsOn){if(fIdx<0)selectFilm(0);else sv.play().catch(()=>{})}else sv.pause()},{rootMargin:'100px 0px'}).observe($('#films'));
 $$('img[data-src]').forEach(i=>{i.src=U(i.dataset.src);i.loading='lazy'});
 
 /* ---------------- lightbox ---------------- */
@@ -546,12 +599,17 @@ const show=n=>{idx=(n+set.length)%set.length;const w=set[idx];lbi.classList.add(
   const im=new Image();im.onload=im.onerror=()=>{lbi.src=im.src;lbi.alt=w.c;requestAnimationFrame(()=>lbi.classList.remove('sw'))};im.src=U(w.src);
   $('#lbt').textContent=w.c;$('#lbe').textContent=w.e;$('#lbg').textContent=w.cat||'';$('#lbc').textContent=pad2(idx+1)+' / '+pad2(set.length)};
 const openLB=(s,n)=>{lastFocus=document.activeElement;set=s;lb.classList.remove('vid');lbv.hidden=true;lbi.hidden=false;show(Math.max(0,n));lb.classList.add('on');document.body.classList.add('lock');$('#lbx').focus()};
-const openVid=f=>{lastFocus=document.activeElement;lb.classList.add('vid','on');lbi.hidden=true;lbv.hidden=false;lbv.poster=U(f.img);lbv.src=U(f.vid);
+const openVid=f=>{lastFocus=document.activeElement;sv.pause();lb.classList.add('vid','on');lbi.hidden=true;lbv.hidden=false;lbv.poster=U(f.img);lbv.src=U(f.vid);
   $('#lbt').textContent=f.c;$('#lbe').textContent=f.e+' · '+f.d;$('#lbg').textContent='';document.body.classList.add('lock');if(!bgm.paused)toggleSound();lbv.play().catch(()=>{});$('#lbx').focus()};
-const closeLB=()=>{lb.classList.remove('on');lbv.pause();lbv.removeAttribute('src');lbv.load();if(!allP.classList.contains('on'))document.body.classList.remove('lock');lastFocus&&lastFocus.focus()};
+const openYT=(id,t)=>{lastFocus=document.activeElement;sv.pause();lb.classList.add('vid','on');lbi.hidden=true;lbv.hidden=true;
+  const f=document.createElement('iframe');f.id='lbyt';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.title=t;f.src=`https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0&playsinline=1`;
+  $('#lbs').insertBefore(f,$('#lbn'));$('#lbt').textContent=t;$('#lbe').textContent='官方视频 · YouTube';$('#lbg').textContent='';const o=$('#lbo');o.href=`https://www.youtube.com/watch?v=${encodeURIComponent(id)}`;o.hidden=false;
+  document.body.classList.add('lock');if(!bgm.paused)toggleSound();$('#lbx').focus()};
+const closeLB=()=>{const y=$('#lbyt');if(y)y.remove();$('#lbo').hidden=true;lb.classList.remove('on');lbv.pause();if(filmsOn)sv.play().catch(()=>{});lbv.removeAttribute('src');lbv.load();if(!allP.classList.contains('on'))document.body.classList.remove('lock');lastFocus&&lastFocus.focus()};
 document.addEventListener('click',e=>{
   const g=e.target.closest('[data-g]');
   if(g){const i=+g.dataset.i;if(g.dataset.g==='feat')openLB(FEAT,i);else{const v=visible();openLB(v,v.findIndex(w=>w.i===i))}return}
+  const yt=e.target.closest('[data-yt]');if(yt){openYT(yt.dataset.yt,yt.dataset.ytt);return}
   const f=e.target.closest('[data-f]');if(f){openVid(FILMS[+f.dataset.f]);return}
   if(e.target.closest('[data-open="all"]')){openAll();return}
   const a=e.target.closest('a[href^="#"]');if(a){const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();if(allP.classList.contains('on'))closeAll();scrollTo({top:a.getAttribute('href')==='#top'?0:t.offsetTop,behavior:'smooth'})}}});
@@ -563,33 +621,36 @@ addEventListener('keydown',e=>{
 let sx=null;$('#lbs').addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
 $('#lbs').addEventListener('touchend',e=>{if(sx===null||lb.classList.contains('vid'))return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)show(idx+(dx<0?1:-1));sx=null});
 
-/* ---------------- 音乐 / 微信 / 布标 ---------------- */
+/* ---------------- 音乐 / 微信 ---------------- */
 const bgm=$('#bgm'),sb=$('#sound');
 function toggleSound(){if(bgm.paused){if(!bgm.src)bgm.src=U('sculptural-cool.mp3');bgm.volume=.55;bgm.play().then(()=>{sb.classList.add('on');sb.setAttribute('aria-pressed','true')}).catch(()=>{})}
   else{bgm.pause();sb.classList.remove('on');sb.setAttribute('aria-pressed','false')}}
 sb.addEventListener('click',toggleSound);
 $('#wx').addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText('LDSH557788');b.textContent='已复制 ✓'}catch(_){b.textContent='LDSH557788（请手动复制）'}setTimeout(()=>b.textContent='LDSH557788',2200)});
-const label=$('#label');
-if(fine&&!reduce){$('#contact').addEventListener('mousemove',e=>{const r=label.getBoundingClientRect(),x=(e.clientX-r.left-r.width/2)/innerWidth,y=(e.clientY-r.top-r.height/2)/innerHeight;label.style.transform=`rotateY(${x*18}deg) rotateX(${-y*14}deg) rotate(-2deg)`});
-  $('#contact').addEventListener('mouseleave',()=>label.style.transform='rotate(-2deg)')}
-label.style.transform='rotate(-2deg)';
 
-/* ---------------- 光标（量尺读数） ---------------- */
-const cur=$('#cur'),ch=cur.querySelector('.h'),cv=cur.querySelector('.v'),cd=cur.querySelector('.dot'),cl=$('#curl');let cx=-100,cy=-100,kx=-100,ky=-100;
+/* ---------------- 光标 ---------------- */
+const cur=$('#cur'),curt=$('#curt');let cx=-100,cy=-100,kx=-100,ky=-100;
 if(fine){document.documentElement.classList.add('has-cursor');
-  addEventListener('mousemove',e=>{cx=e.clientX;cy=e.clientY});
-  document.addEventListener('mouseover',e=>{const t=e.target.closest('[data-cur]');cur.classList.toggle('big',!!t);cur.dataset.t=t?t.dataset.cur:''})}
+  addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){cx=e.clientX;cy=e.clientY}},{passive:true});
+  document.addEventListener('mouseover',e=>{const t=e.target.closest('[data-cur]');const onCloth=(e.target.id==='cloth'&&hc.gl)||(e.target.id==='scrC'&&sc.gl&&corsOK);cur.classList.toggle('big',!!t||onCloth);curt.textContent=t?t.dataset.cur:onCloth?'拉扯':''})}
 else cur.remove();
 
 const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{rootMargin:'0px 0px -8% 0px'});
 $$('.rv').forEach(el=>io.observe(el));
-const navA=$$('nav a'),navS=navA.map(a=>document.querySelector(a.getAttribute('href'))),hdr=$('#hdr'),seamf=$('#seamf'),seamN=$('#seam svg');
+const heroIO=new IntersectionObserver(es=>{hc.S.active=es[0].isIntersecting},{});heroIO.observe($('#top'));
+const navA=$$('nav a'),navS=navA.map(a=>document.querySelector(a.getAttribute('href'))),hdr=$('#hdr'),hero=$('#top');
 
-const frame=()=>{
-  if(fine){kx+=(cx-kx)*.25;ky+=(cy-ky)*.25;ch.style.top=ky+'px';cv.style.left=kx+'px';cd.style.left=kx+'px';cd.style.top=ky+'px';cl.style.left=kx+'px';cl.style.top=ky+'px';
-    const t=cur.dataset.t;cl.textContent=t==='DRAG'?'拖动裁片':t==='PLAY'?'播放':t==='VIEW'?'查看':`${(kx/37.8).toFixed(1)} × ${((scrollY+ky)/37.8).toFixed(1)} cm`}
-  const max=document.documentElement.scrollHeight-innerHeight,k=max>0?scrollY/max:0;seamf.style.height=(k*100)+'%';seamN.style.top=(k*100)+'%';
-  hdr.classList.toggle('solid',scrollY>40);
+/* ---------------- 主循环 ---------------- */
+let prevT=performance.now(),acc=0;
+const frame=(now=performance.now())=>{
+  const dt=Math.min(.05,(now-prevT)/1000);prevT=now;
+  hc.frame(dt);sc.frame(dt);
+  /* 滚动换布 */
+  heroTick(now);
+  /* 衣架摆动 */
+  swing.forEach(s=>{s.w+=(-s.a*(s.soft?22:38)-s.w*(s.soft?4:3.2))*dt;s.a+=s.w*dt;s.el.style.transform=Math.abs(s.a)>.01?`rotate(${s.a.toFixed(2)}deg)`:''});
+  if(fine){kx+=(cx-kx)*.22;ky+=(cy-ky)*.22;cur.style.transform=`translate(${kx}px,${ky}px)`}
+  hdr.classList.toggle('solid',scrollY>innerHeight*.9);
   let a=-1;navS.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<innerHeight*.5)a=i});navA.forEach((l,i)=>l.classList.toggle('on',i===a));
   requestAnimationFrame(frame)};
 requestAnimationFrame(frame);
