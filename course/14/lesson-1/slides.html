@@ -162,6 +162,9 @@ p.lead{font-size:30px;color:#cfccc4;max-width:30em;font-weight:300}
 .films .f span i{width:30px;height:30px;border-radius:50%;border:1px solid #fff;display:grid;place-items:center;font-style:normal;font-size:12px}
 .films .f:first-child{grid-row:1/3}
 @media(pointer:coarse){#bar.hide{opacity:1}#bar{gap:5px;padding:0 8px}#bar button{padding:0 9px}#cnt{min-width:54px}}
+.mobile-motion .s{display:none}.mobile-motion .s.on{display:block}
+.mobile-motion .rv{will-change:auto}.mobile-motion #bar.hide{opacity:1}
+.mobile-motion .films .f img{width:100%;height:100%;object-fit:cover}
 </style>
 </head>
 <body>
@@ -735,6 +738,17 @@ const IMG={"i67": "media/i67.jpg", "glass": "media/glass.jpg", "i122": "media/i1
 {
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const stage=$('#stage'), slides=$$('.s'), N=slides.length;
+const mobileMotion = location.pathname.endsWith('/mobile.html') || matchMedia('(pointer:coarse), (max-width: 760px)').matches;
+if (mobileMotion) {
+  document.documentElement.classList.add('mobile-motion');
+  const cover = document.querySelector('video.c-full');
+  const poster = new Image();
+  poster.className = cover.className;
+  poster.style.cssText = cover.style.cssText;
+  poster.alt = '';
+  poster.src = cover.poster;
+  cover.replaceWith(poster);
+}
 let S=1, cur=-1, busy=false, cleanup=null;
 const INK='#efede7', ACC='#ff3b24', BG='#0b0b0c', PAPER='#f3f1ec', DARK='#111';
 const TAU=Math.PI*2;
@@ -747,7 +761,7 @@ addEventListener('resize',fit);fit();
 const ac=()=>{},whoosh=()=>{},pling=()=>{},tick=()=>{},sweep=()=>{},mute=()=>{};
 const SCALE=[0,0,0,0,0,0,0,0];
 /* ---------- canvas helpers ---------- */
-function prep(c){const r=c.getBoundingClientRect();const w=c.offsetWidth||+c.getAttribute('width'),h=c.offsetHeight||+c.getAttribute('height');const k=Math.min(2,(devicePixelRatio||1)*Math.max(S,.5));c.width=Math.round(w*k);c.height=Math.round(h*k);const x=c.getContext('2d');x.setTransform(k,0,0,k,0,0);return {x,w,h}}
+function prep(c){const r=c.getBoundingClientRect();const w=c.offsetWidth||+c.getAttribute('width'),h=c.offsetHeight||+c.getAttribute('height');const k=mobileMotion?Math.min(1,Math.max(.25,devicePixelRatio*S)):Math.min(2,(devicePixelRatio||1)*Math.max(S,.5));c.width=Math.round(w*k);c.height=Math.round(h*k);const x=c.getContext('2d');x.setTransform(k,0,0,k,0,0);return {x,w,h}}
 const loops=new Set();
 function loop(fn){const o={fn,t0:performance.now()};loops.add(o);return ()=>loops.delete(o)}
 function frame(now){for(const o of loops){try{o.fn((now-o.t0)/1000)}catch(e){console.error(e);loops.delete(o)}}requestAnimationFrame(frame)}
@@ -763,7 +777,13 @@ function circ(x,X,Y,R,f){x.beginPath();x.arc(X,Y,Math.max(0,R),0,TAU);x.fillStyl
 function splitTxt(el){if(el.dataset.sp)return;el.dataset.sp=1;const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();[...c.textContent].forEach(ch=>{const s=document.createElement('span');s.className='ch';s.textContent=ch;s.style.display='inline-block';if(ch===' ')s.style.width='.3em';f.appendChild(s)});c.replaceWith(f)}else if(c.nodeName!=='BR')walk(c)})};walk(el)}
 $$('.split').forEach(splitTxt);
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
-function reveal(sl){if(RM)return;let i=0;
+function reveal(sl){if(RM)return;
+  if(mobileMotion){
+    const title=sl.querySelector('h1,h2');
+    if(title && title.animate) title.animate([{transform:'translateY(12px)'},{transform:'translateY(0)'}],{duration:320,easing:'ease-out'});
+    return;
+  }
+  let i=0;
   $$('.split .ch',sl).forEach((c,j)=>c.animate([{opacity:0,transform:'translateY(.6em) rotate(6deg)',filter:'blur(12px)'},{opacity:1,transform:'none',filter:'blur(0)'}],{duration:1000,delay:250+j*45,easing:'cubic-bezier(.2,.8,.2,1)',fill:'both'}));
   $$('.rv',sl).forEach(el=>{el.animate([{opacity:0,transform:'translateY(46px)',filter:'blur(10px)'},{opacity:1,transform:'none',filter:'blur(0)'}],{duration:1000,delay:300+i*85,easing:'cubic-bezier(.2,.8,.2,1)',fill:'both'});i++});
   $$('.kb img',sl).forEach(im=>im.animate([{transform:'scale(1.15)'},{transform:'scale(1)'}],{duration:6000,easing:'cubic-bezier(.2,.8,.2,1)',fill:'both'}));
@@ -773,10 +793,14 @@ function reveal(sl){if(RM)return;let i=0;
 const wipe=$('#wipe');
 function go(n,silent){n=clamp(n,0,N-1);if(n===cur||busy)return;const prev=slides[cur],nx=slides[n],dir=n>cur?1:-1;busy=true;
   if(cleanup){try{cleanup()}catch(e){}cleanup=null}
-  if(prev){prev.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:`scale(.96) translateX(${-dir*60}px)`}],{duration:650,easing:'cubic-bezier(.6,0,.3,1)'}).onfinish=()=>{prev.classList.remove('on');$$('video',prev).forEach(v=>v.pause())}}
+  if(prev && mobileMotion){
+    prev.classList.remove('on');
+    $$('video',prev).forEach(v=>v.pause());
+    if(prev.getAnimations) prev.getAnimations({subtree:true}).forEach(a=>a.cancel());
+  }else if(prev){prev.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:`scale(.96) translateX(${-dir*60}px)`}],{duration:650,easing:'cubic-bezier(.6,0,.3,1)'}).onfinish=()=>{prev.classList.remove('on');$$('video',prev).forEach(v=>v.pause())}}
   nx.querySelectorAll('img[data-img]:not([src])').forEach(img=>img.src=IMG[img.dataset.img]);
   nx.classList.add('on');nx.style.zIndex=5;if(prev)prev.style.zIndex=4;
-  if(!RM){nx.animate([{clipPath:dir>0?'inset(0 0 0 100%)':'inset(0 100% 0 0)'},{clipPath:'inset(0 0 0 0)'}],{duration:900,easing:'cubic-bezier(.7,0,.2,1)'});
+  if(!RM && !mobileMotion){nx.animate([{clipPath:dir>0?'inset(0 0 0 100%)':'inset(0 100% 0 0)'},{clipPath:'inset(0 0 0 0)'}],{duration:900,easing:'cubic-bezier(.7,0,.2,1)'});
     wipe.animate([{left:dir>0?'1920px':'-10px',opacity:1},{left:dir>0?'-10px':'1920px',opacity:1}],{duration:900,easing:'cubic-bezier(.7,0,.2,1)'})}
   cur=n;$$('video[autoplay],video.c-full',nx).forEach(v=>{if(v.classList.contains('c-full') && matchMedia('(pointer:coarse)').matches)return;v.currentTime=0;v.play().catch(()=>{})});
   reveal(nx);if(!silent)whoosh(dir);
@@ -785,7 +809,7 @@ function go(n,silent){n=clamp(n,0,N-1);if(n===cur||busy)return;const prev=slides
   const f=FX[nx.dataset.fx];cleanup=null;if(f){try{cleanup=f(nx)||null}catch(e){console.error(e)}}
   try{history.replaceState(null,'','#s'+(n+1))}catch(e){}
   $$('#tocG a').forEach(a=>a.classList.toggle('cur',+a.dataset.i===n));
-  setTimeout(()=>busy=false,520)}
+  setTimeout(()=>busy=false,mobileMotion?260:920)}
 const next=()=>go(cur+1),prev=()=>go(cur-1);
 $('#bNext').onclick=next;$('#bPrev').onclick=prev;
 addEventListener('keydown',e=>{if($('#modal').classList.contains('open')){if(e.key==='Escape')closeModal();return}
@@ -816,7 +840,7 @@ $('#startBtn').onclick=()=>next();
 const FX={};
 FX.plain=()=>null;
 
-FX.cover=sl=>{const c=$('#cvCover',sl),{x,w,h}=prep(c);const P=[];for(let i=0;i<170;i++)P.push({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,r:Math.random()*2.2+.6,a:Math.random()<.06});
+FX.cover=sl=>{const c=$('#cvCover',sl),{x,w,h}=prep(c);const P=[];for(let i=0;i<(mobileMotion?70:170);i++)P.push({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,r:Math.random()*2.2+.6,a:Math.random()<.06});
   let m={x:-999,y:-999};const mv=e=>{m=pt(e)};sl.addEventListener('mousemove',mv);
   const stop=loop(t=>{x.clearRect(0,0,w,h);for(const p of P){p.x+=p.vx;p.y+=p.vy;const dx=p.x-m.x,dy=p.y-m.y,d=Math.hypot(dx,dy);if(d<160){p.x+=dx/d*2.2;p.y+=dy/d*2.2}if(p.x<0)p.x=w;if(p.x>w)p.x=0;if(p.y<0)p.y=h;if(p.y>h)p.y=0}
     x.lineWidth=.6;for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){const a=P[i],b=P[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<120){x.strokeStyle=`rgba(239,237,231,${(1-d/120)*.22})`;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}}
@@ -825,7 +849,7 @@ FX.cover=sl=>{const c=$('#cvCover',sl),{x,w,h}=prep(c);const P=[];for(let i=0;i<
 
 
 const STW=['廓形','解构','材质','点','线','面','体','叙事','色彩','秩序','失控','拼贴','建筑','褶皱','光','留白','对比','重组','身体','速度','AI','灵感','情绪','系列'];
-FX.storm=sl=>{const c=$('#cvStorm',sl),{x,w,h}=prep(c);const cx=1340,cy=520;const P=[];for(let i=0;i<900;i++){const r=40+Math.pow(Math.random(),.7)*620;P.push({a:Math.random()*TAU,r,z:Math.random(),s:.6+Math.random()*1.4})}
+FX.storm=sl=>{const c=$('#cvStorm',sl),{x,w,h}=prep(c);const cx=1340,cy=520;const P=[];for(let i=0;i<(mobileMotion?320:900);i++){const r=40+Math.pow(Math.random(),.7)*620;P.push({a:Math.random()*TAU,r,z:Math.random(),s:.6+Math.random()*1.4})}
   const W=[];let nextW=0;let m={x:cx,y:cy,on:0};const mv=e=>{m=pt(e);m.on=1};sl.addEventListener('mousemove',mv);
   const stop=loop(t=>{x.fillStyle='rgba(11,11,12,.22)';x.fillRect(0,0,w,h);
     for(const p of P){const turb=nz(Math.cos(p.a)*2,Math.sin(p.a)*2+p.r/200,t*.6);p.a+=(.0025+1.6/p.r)*p.s*.6;const rr=p.r*(1+.08*turb);let X=cx+Math.cos(p.a)*rr,Y=cy+Math.sin(p.a)*rr*.62-(1-p.r/660)*40;
@@ -911,7 +935,12 @@ FX.stage=sl=>{const c=$('#cvStage',sl),{x,w,h}=prep(c);const cx=1250,cy=430,R=30
   })};
 
 const FILMS=[['film-07','白衣风骨 · 秀场'],['film-03','深海 · 雕塑廓形'],['film-04','光之秀场'],['film-05','橱窗叙事'],['film-09','羽翼 · 展陈'],['film-silver','Silver Transit'],['film-08','结构 · 皮革']];
-$('#films').innerHTML=FILMS.map(f=>`<div class="f" data-v="${f[0]}"><video src="${f[0]==='film-silver'?'https://lidesheng.art/film-silver-transit-20261005':'https://lidesheng.art/'+f[0]}.mp4" muted loop playsinline preload="metadata"></video><span><i>▶</i>${f[1]}</span></div>`).join('');
+if(mobileMotion){
+  $('#films').innerHTML=FILMS.map(([id,label])=>{
+    const base=id==='film-silver'?'film-silver-transit-20261005':id;
+    return `<div class="f" data-v="${id}"><img loading="lazy" src="/${base}.jpg" alt=""><span><i>▶</i>${label}</span></div>`;
+  }).join('');
+}else $('#films').innerHTML=FILMS.map(f=>`<div class="f" data-v="${f[0]}"><video src="${f[0]==='film-silver'?'https://lidesheng.art/film-silver-transit-20261005':'https://lidesheng.art/'+f[0]}.mp4" muted loop playsinline preload="metadata"></video><span><i>▶</i>${f[1]}</span></div>`).join('');
 $$('#films .f').forEach(el=>el.onclick=()=>{ac();const v=document.createElement('video');v.src=el.dataset.v==='film-silver'?'https://lidesheng.art/film-silver-transit-20261005.mp4':`https://lidesheng.art/${el.dataset.v}.mp4`;v.controls=true;v.autoplay=true;v.playsInline=true;openModal(v);v.play().catch(()=>{})});
 FX.films=sl=>{const vs=$$('#films video',sl);vs.forEach((v,i)=>setTimeout(()=>v.play().catch(()=>{}),i*150));return ()=>vs.forEach(v=>v.pause())};
 
