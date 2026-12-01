@@ -547,14 +547,16 @@ const showCloth=(i,first)=>{const tok=++swapTok;heroIdx=i;
 if(!fine&&hc.gl)$('#hint').innerHTML='<b>向下拉动面料</b> · 拉落后切换下一件';
 $('#dots').innerHTML=HERO.map((w,i)=>`<button aria-label="第 ${i+1} 块面料：${esc(w.c)}" data-d="${i}"><i></i></button>`).join('');
 $('#dots').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;const i=+b.dataset.d;if(i!==heroIdx)showCloth(i,false)});
-/* 切换方式：用力往下拽让布掉落，或无人操作时每 8 秒自动换下一件（滚轮只负责滚动页面） */
-const AUTO=8000;let autoT0=performance.now(),lastTouch=0;
+/* 切换方式：用力往下拽让布掉落，或无人操作时自动换下一件（滚轮只负责滚动页面） */
+let autoT0=performance.now(),lastTouch=-Infinity;
 stick.addEventListener('pointerdown',()=>{lastTouch=performance.now()});
 const heroTick=now=>{const S=hc.S,n=HERO.length;
   if(S.grab>=0){lastTouch=now;if(S.g0[1]-S.gy>S.h*.42){S.grab=-1;showCloth((heroIdx+1)%n,false);return}}
   if(!hc.S.active||document.hidden||S.falling){autoT0+=16;return}
-  if(now-lastTouch<2500){autoT0=Math.max(autoT0,now-AUTO*.5)}
-  const k=Math.min(1,(now-autoT0)/AUTO);const on=$('#dots button.on');if(on)on.style.setProperty('--p',k.toFixed(3));
+  if(heroIdx===0 && !document.body.classList.contains('ready')){autoT0=now;return}
+  const duration=heroIdx===0?2500:8000;
+  if(now-lastTouch<2500){autoT0=Math.max(autoT0,now-duration*.5)}
+  const k=Math.min(1,(now-autoT0)/duration);const on=$('#dots button.on');if(on)on.style.setProperty('--p',k.toFixed(3));
   if(k>=1&&!reduce)showCloth((heroIdx+1)%n,false)};
 
 /* ---------------- loader ---------------- */
