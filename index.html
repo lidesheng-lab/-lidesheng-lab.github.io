@@ -512,7 +512,9 @@ function Cloth(o){
       const edge=[];for(let i=0;i<NX;i++)edge.push(i);for(let j=1;j<NY;j++)edge.push(j*NX+NX-1);for(let i=NX-2;i>=0;i--)edge.push((NY-1)*NX+i);for(let j=NY-2;j>0;j--)edge.push(j*NX);
       edge.forEach((n,q)=>{const k=n*3,z=pos[k+2],[sx,sy]=proj(pos[k]+.1+z*.35,pos[k+1]-.08-z*.25,-.6);q?sctx.lineTo(sx,sy):sctx.moveTo(sx,sy)});sctx.closePath();sctx.fill()}
     fctx.clearRect(0,0,S.W,S.H);if(S.falling)return;
-    const y=S.top+S.rodY,[x1,y1]=proj(-S.w/2-.09,y,0),[x2]=proj(S.w/2+.09,y,0),[cx]=proj(0,y,0);
+    const y=S.top+S.rodY,[x1,clothTop]=proj(-S.w/2-.09,y,0),[x2]=proj(S.w/2+.09,y,0),[cx]=proj(0,y,0);
+    // Align the underside of the eight-pixel hero rod with the pinned cloth edge.
+    const y1=heroTouch ? clothTop-4 : clothTop;
     fctx.strokeStyle=o.line||'rgba(21,21,20,.55)';fctx.lineWidth=1;fctx.beginPath();fctx.moveTo(cx,0);fctx.lineTo(cx,y1-4);fctx.stroke();
     const gr=fctx.createLinearGradient(0,y1-5,0,y1+5);gr.addColorStop(0,'#fdfdfc');gr.addColorStop(.5,'#a9a8a3');gr.addColorStop(1,'#5c5b57');
     fctx.fillStyle=gr;fctx.beginPath();fctx.roundRect?fctx.roundRect(x1,y1-4,x2-x1,8,4):fctx.rect(x1,y1-4,x2-x1,8);fctx.fill();
