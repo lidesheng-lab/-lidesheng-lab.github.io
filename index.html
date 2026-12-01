@@ -86,9 +86,7 @@ nav a:hover::after,nav a.on::after{transform:scaleX(1);transform-origin:left}
 .dots button i{position:absolute;left:4px;right:4px;top:11px;height:2px;background:var(--ink);transform:scaleX(0);transform-origin:left;z-index:1}
 .dots button.on i{transform:scaleX(var(--p,0))}
 .dots button.done i{transform:scaleX(1)}
-.hint{text-align:right;color:var(--dim);font-size:13px}
-.hint b{color:var(--ink);font-weight:500}
-@media(max-width:760px){.who .en{display:none}.hud{grid-template-columns:1fr;text-align:left;bottom:18px;gap:8px}.now,.hint{text-align:left}.dots{justify-content:flex-start}.bigname{top:42%}}
+@media(max-width:760px){.who .en{display:none}.hud{grid-template-columns:1fr;text-align:left;bottom:18px;gap:8px}.now{text-align:left}.dots{justify-content:flex-start}.bigname{top:42%}}
 
 /* section heads */
 .band{position:relative;padding:clamp(56px,6vw,96px) var(--pad)}
@@ -271,7 +269,6 @@ details[open] summary i{transform:rotate(45deg)}
     <div class="hud">
       <div class="who"><b>李德胜</b><span class="en">时装设计师 · 数字艺术创作者 — Fashion Designer & Digital Artist</span></div>
       <div class="now"><span class="k" id="nowK">01 / 06</span><b id="nowT"></b><div class="dots" id="dots"></div></div>
-      <p class="hint" id="hint"><b>按住布料拖拽</b> 拉扯、揉皱<br><b>用力往下拽</b> 布落下，换下一件</p>
     </div>
   </div>
 </section>
@@ -279,16 +276,14 @@ details[open] summary i{transform:rotate(45deg)}
 <section class="band" id="work">
   <div class="head">
     <h2>Selected Work<small>精选作品</small></h2>
-    <p>作品挂在衣架上 —— 光标掠过会让它们摆动，点击查看大图。</p>
   </div>
   <div id="rails"></div>
-  <div class="rail-hint"><span>左右拖动衣架浏览 · <span id="allCount"></span></span><button class="btn" data-open="all">查看全部作品 <i>→</i></button></div>
+  <div class="rail-hint"><span id="allCount"></span><button class="btn" data-open="all">查看全部作品 <i>→</i></button></div>
 </section>
 
 <section class="band films" id="films">
   <div class="head">
     <h2>Films<small>放映间 · AI 影像与商业合作</small></h2>
-    <p>影片投在一块布做的银幕上 —— 按住银幕可以拉动它。光标划过下方胶片即换片，点按钮有声全屏播放。</p>
   </div>
   <div class="cinema">
     <div class="scr" id="scr"><canvas id="scrC" aria-label="投影影片的布质银幕"></canvas><canvas id="scrF" aria-hidden="true" style="pointer-events:none"></canvas><video id="scrV" muted loop playsinline crossorigin="anonymous" preload="none"></video></div>
@@ -533,7 +528,6 @@ function Cloth(o){
 const fitHero=(asp,visH,visW,ar)=>{if(asp<.8){let h=visH*.5,w=h*ar;if(w>visW*.78){w=visW*.78;h=w/ar}return{w,h,top:visH*.34}}let h=visH*.65,w=h*ar;if(w>visW*.86){w=visW*.86;h=w/ar}return{w,h,top:h/2+.02}};
 const stick=$('#stick');
 const hc=Cloth({box:stick,cv:$('#cloth'),sh:$('#shadow'),fx:$('#fx'),fit:fitHero,lo:.42,iter:5});
-if(!hc.gl)$('#hint').innerHTML='点下方横线切换作品';
 let heroIdx=0,curAR=3/4;const texCache={};
 const loadImg=(src,cb)=>{const im=new Image();im.crossOrigin='anonymous';im.onload=()=>cb(im);im.onerror=()=>cb(null);im.src=src};
 const loadTex=(i,cb)=>{if(texCache[i]){cb(texCache[i]);return}loadImg(HERO[i].url || U(HERO[i].src),im=>{if(im)texCache[i]=im;cb(im)})};
@@ -544,7 +538,6 @@ const showCloth=(i,first)=>{const tok=++swapTok;heroIdx=i;
   loadTex(i,im=>{if(tok!==swapTok)return;
     const go=()=>{if(tok!==swapTok)return;curAR=im?im.naturalWidth/im.naturalHeight:3/4;hc.layout(curAR);hc.setTex(im);hc.reset(first?0:2.4);if(first)bump(100)};
     if(first){go();return}setTimeout(go,reduce?0:Math.max(0,650-(performance.now()-dropStart)))})};
-if(!fine&&hc.gl)$('#hint').innerHTML='<b>向下拉动面料</b> · 拉落后切换下一件';
 $('#dots').innerHTML=HERO.map((w,i)=>`<button aria-label="第 ${i+1} 块面料：${esc(w.c)}" data-d="${i}"><i></i></button>`).join('');
 $('#dots').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;const i=+b.dataset.d;if(i!==heroIdx)showCloth(i,false)});
 /* 切换方式：用力往下拽让布掉落，或无人操作时自动换下一件（滚轮只负责滚动页面） */
@@ -614,7 +607,7 @@ sv.addEventListener('error',()=>{const f=FILMS[fIdx];if(!f)return;
 sv.addEventListener('loadeddata',()=>{if(retry){retry=false;corsOK=false;scr.classList.add('flat')}});
 sv.addEventListener('loadedmetadata',()=>{if(sv.videoWidth){sc.ar=sv.videoWidth/sv.videoHeight;sc.layout(sc.ar);sc.reset(.5)}});
 $('#fstrip').innerHTML=FILMS.map((f,i)=>`<button data-sf="${i}" data-cur="换片" aria-label="${esc(f.c)}"><div class="im"><img loading="lazy" src="${U(f.img)}" alt=""></div><div class="t"><span><i>${pad2(i+1)}</i>${esc(f.c)}</span><time>${f.d}</time></div></button>`).join('');
-$('#stripN').textContent=`共 ${FILMS.length} 部影片 · 左右拖动胶片`;
+$('#stripN').textContent=`共 ${FILMS.length} 部影片`;
 const selectFilm=i=>{if(i===fIdx)return;fIdx=i;const f=FILMS[i];if(corsOK){retry=false;sv.setAttribute('crossorigin','anonymous')}
   $$('#fstrip button').forEach((b,k)=>b.classList.toggle('on',k===i));
   $('#sK').textContent=pad2(i+1);$('#sT').textContent=f.c;$('#sE').textContent=f.e+' · '+f.d;
