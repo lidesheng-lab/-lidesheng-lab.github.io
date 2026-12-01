@@ -267,6 +267,8 @@ details[open] summary i{transform:rotate(45deg)}
 #lb .top,#lb .bot{display:flex;justify-content:space-between;align-items:center;padding:16px var(--pad);gap:16px}
 #lb .stage2{position:relative;display:grid;place-items:center;overflow:hidden;padding:0 76px}
 #lb img,#lb video{max-height:calc(100svh - 150px);max-width:100%;object-fit:contain;transition:opacity .35s,clip-path .8s var(--out);clip-path:inset(0)}
+#lb [hidden]{display:none}
+#lb video{width:100%;min-width:0}
 #lb img.sw{opacity:0;clip-path:inset(0 0 0 100%)}
 #lb .nav{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border:1.5px solid var(--ink);display:grid;place-items:center;font-size:18px;transition:background .3s,color .3s}
 #lb .nav:hover{background:var(--ink);color:var(--mat)}
