@@ -1385,10 +1385,11 @@ document.addEventListener('dragstart',event=>{
     const pos=new Float32Array(NP*3),prv=new Float32Array(NP*3),nor=new Float32Array(NP*3),home=new Float32Array(NP*2);
     const C={fab,row,btn,cv,pos,grab:-1,gx:0,gy:0,t:Math.random()*9,w:0,h:0,W:0,H:0,ox:0,oy:0,vis:false,tex:null,mx:-1e4,my:-1e4,pmx:0,pmy:0,rest:0,
       loadTex(){if(C.tex||C.loading)return;C.loading=true;const up=()=>{try{const m=640/Math.max(img.naturalWidth,1),c=document.createElement('canvas');
-          c.width=Math.max(1,Math.round(img.naturalWidth*Math.min(1,m)));c.height=Math.max(1,Math.round(img.naturalHeight*Math.min(1,m)));c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+          c.width=Math.max(1,Math.round(img.naturalWidth*Math.min(1,m)));c.height=Math.max(1,Math.round(img.naturalHeight*Math.min(1,m)));const cx2=c.getContext('2d',{willReadFrequently:true});cx2.drawImage(img,0,0,c.width,c.height);
+          try{const d=cx2.getImageData(0,0,c.width,c.height).data;let a=0;for(let q=3;q<d.length;q+=4*97)a+=d[q];if(!a){C.loading=false;C.retry=(C.retry||0)+1;if(C.retry<8)setTimeout(()=>C.loadTex(),400*C.retry);return}}catch(_){}
           const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);[[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]].forEach(([k,v])=>gl.texParameteri(gl.TEXTURE_2D,k,v));
           gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c);C.tex=t;fab.classList.add('gl')}catch(e){}};
-        if(img.complete&&img.naturalWidth)up();else img.addEventListener('load',up,{once:true})},
+        const go=()=>{(img.decode?img.decode():Promise.resolve()).catch(()=>{}).then(up)};if(img.complete&&img.naturalWidth)go();else img.addEventListener('load',go,{once:true})},
       size(){const r=btn.getBoundingClientRect();if(!r.width)return;C.w=r.width;C.h=r.height;
         C.ox=Math.round(C.w*.3);C.oy=12;C.W=Math.round(C.w+2*C.ox);C.H=Math.round(C.h+C.oy+C.h*.3);
         cv.width=Math.round(C.W*DPR);cv.height=Math.round(C.H*DPR);Object.assign(cv.style,{left:-C.ox+'px',top:-C.oy+'px',width:C.W+'px',height:C.H+'px'});
