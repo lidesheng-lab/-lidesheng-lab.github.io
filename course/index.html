@@ -1018,7 +1018,7 @@ document.addEventListener('dragstart',event=>{
 #cohort14-opening:not([open]){display:none}
 #cohort14-opening[open]{position:fixed;inset:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;box-sizing:border-box;border:0;padding:0;overflow:hidden;background:#e9ebee;color:#15171a}
 #cohort14-opening::backdrop{background:#e9ebee}
-#cohort14-opening.leaving{transform:translateY(-102%);transition:transform .8s cubic-bezier(.7,0,.3,1)}
+#cohort14-opening.leaving{transform:translateY(-102%);transition:transform .55s cubic-bezier(.7,0,.3,1)}
 .op-bgv{position:absolute;inset:-6%;width:112%;height:112%;object-fit:cover;filter:grayscale(.6) blur(30px) brightness(1.18);opacity:.55}
 .op-speed{position:absolute;inset:0;background:repeating-linear-gradient(-62deg,transparent 0 90px,#ffffff8c 90px 92px,transparent 92px 150px);animation:op-run 1.1s linear infinite;pointer-events:none}
 @keyframes op-run{to{background-position:-172px 0}}
@@ -1028,16 +1028,16 @@ document.addEventListener('dragstart',event=>{
 .op-rec{position:absolute;left:12px;top:12px;font:700 11px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.14em;background:#15171a;color:#fff;padding:6px 8px;transform:skewX(4deg)}
 #cohort14-opening .opening-copy{position:absolute;left:6%;top:50%;transform:translateY(-58%);max-width:52%;pointer-events:none}
 #cohort14-opening .opening-copy>*{opacity:0;animation:op-in .6s cubic-bezier(.2,.8,.2,1) both}
-#cohort14-opening .opening-edition{display:inline-block;background:#15171a;color:#fff;padding:9px 14px;font:800 clamp(12px,1.1vw,16px)/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.14em;transform:skewX(-10deg);animation-delay:.15s!important}
-.op-welcome{margin:.9em 0 0;font:800 clamp(22px,2.6vw,42px)/1 "Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;font-style:italic;color:#5d636b;animation-delay:.3s!important}
-#cohort14-title{margin:.18em 0 .16em;font:900 clamp(50px,min(7.4vw,13vh),136px)/.98 "Helvetica Neue","Arial Black",Arial,"PingFang SC","Microsoft YaHei",sans-serif;font-style:italic;letter-spacing:-.04em;color:#15171a;animation-delay:.45s!important}
-#cohort14-opening .opening-en{font:700 clamp(11px,1vw,15px)/1.4 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.24em;color:#5d636b;animation-delay:.6s!important}
+#cohort14-opening .opening-edition{display:inline-block;background:#15171a;color:#fff;padding:9px 14px;font:800 clamp(12px,1.1vw,16px)/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.14em;transform:skewX(-10deg);animation-delay:.05s!important}
+.op-welcome{margin:.9em 0 0;font:800 clamp(22px,2.6vw,42px)/1 "Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;font-style:italic;color:#5d636b;animation-delay:.12s!important}
+#cohort14-title{margin:.18em 0 .16em;font:900 clamp(50px,min(7.4vw,13vh),136px)/.98 "Helvetica Neue","Arial Black",Arial,"PingFang SC","Microsoft YaHei",sans-serif;font-style:italic;letter-spacing:-.04em;color:#15171a;animation-delay:.2s!important}
+#cohort14-opening .opening-en{font:700 clamp(11px,1vw,15px)/1.4 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.24em;color:#5d636b;animation-delay:.3s!important}
 @keyframes op-in{from{opacity:0;transform:translateX(-46px) skewX(-14deg)}to{opacity:1;transform:none}}
 .op-load{position:absolute;left:6%;bottom:17%;display:flex;align-items:center;gap:16px;width:min(380px,40%)}
 .op-load b{font:900 italic clamp(26px,2.6vw,40px)/1 "Helvetica Neue",Arial,sans-serif;min-width:3.2em;color:#15171a}
 .op-load i{flex:1;height:3px;background:#15171a26;position:relative;overflow:hidden}
 .op-load span{position:absolute;inset:0;background:#15171a;transform-origin:left;transform:scaleX(0)}
-.op-band{position:absolute;left:-20px;right:-20px;bottom:6%;overflow:hidden;background:#15171a;color:#fff;transform:rotate(-2deg);opacity:0;animation:op-fade .5s .7s both}
+.op-band{position:absolute;left:-20px;right:-20px;bottom:6%;overflow:hidden;background:#15171a;color:#fff;transform:rotate(-2deg);opacity:0;animation:op-fade .4s .3s both}
 @keyframes op-fade{to{opacity:1}}
 .op-band>div{display:flex;width:max-content;animation:mq 12s linear infinite}
 .op-band span{font:900 italic clamp(16px,2vw,28px)/1 "Helvetica Neue",Arial,"PingFang SC",sans-serif;padding:12px 0;white-space:nowrap;letter-spacing:.02em}
@@ -1065,7 +1065,7 @@ document.addEventListener('dragstart',event=>{
   const film=panel.querySelector('.op-film'),bgv=panel.querySelector('.op-bgv'),num=panel.querySelector('#op-num'),bar=panel.querySelector('#op-bar');
   let timer,raf,shown=0;
   function dismiss(){clearTimeout(timer);cancelAnimationFrame(raf);if(panel.open)panel.close();panel.remove();}
-  function turn(){if(panel.classList.contains('leaving'))return;clearTimeout(timer);panel.classList.add('leaving');timer=setTimeout(dismiss,820)}
+  function turn(){if(panel.classList.contains('leaving'))return;clearTimeout(timer);panel.classList.add('leaving');timer=setTimeout(dismiss,580)}
   panel.querySelector('button').onclick=turn;
   panel.addEventListener('cancel',e=>{e.preventDefault();dismiss()});
   addEventListener('pagehide',dismiss,{once:true});
@@ -1073,17 +1073,16 @@ document.addEventListener('dragstart',event=>{
   try{sessionStorage.setItem(key,'1')}catch{}
   const t0=performance.now();
   (function tick(){
-    const byFilm=film.duration?film.currentTime/film.duration:0, byTime=(performance.now()-t0)/6400;
-    const target=Math.min(1,Math.max(byFilm,byTime*.85));shown+=(target-shown)*.12;
+    const target=Math.min(1,(performance.now()-t0)/1500);shown+=(target-shown)*.35;
     num.textContent=Math.round(shown*100)+'%';bar.style.transform=`scaleX(${shown.toFixed(3)})`;
-    if(shown<.995)raf=requestAnimationFrame(tick);else{num.textContent='100%';bar.style.transform='scaleX(1)'}
+    if(shown<.995)raf=requestAnimationFrame(tick);else{num.textContent='100%';bar.style.transform='scaleX(1)';timer=setTimeout(turn,120)}
   })();
   const play=v=>{const p=v.play();if(p&&p.catch)p.catch(()=>{})};
   play(film);play(bgv);
   film.addEventListener('timeupdate',()=>{if(Math.abs(bgv.currentTime-film.currentTime)>.25)bgv.currentTime=film.currentTime});
-  film.addEventListener('ended',()=>setTimeout(turn,350));
-  film.addEventListener('error',()=>{clearTimeout(timer);timer=setTimeout(turn,2600)});
-  timer=setTimeout(turn,8000);
+  film.playbackRate=bgv.playbackRate=1.6;
+  panel.addEventListener('click',turn);
+  timer=setTimeout(turn,2600);
 })();
 </script>
 
