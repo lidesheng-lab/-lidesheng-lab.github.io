@@ -1230,6 +1230,12 @@ document.addEventListener('dragstart',event=>{
   })();
   const play=v=>{const p=v.play();if(p&&p.catch)p.catch(()=>{})};
   play(film);play(bgv);
+  /* WeChat / in-app browsers block autoplay until their JS bridge is ready or the user touches */
+  const kick=()=>{[film,bgv].forEach(v=>{if(v.paused)play(v)})};
+  if(window.WeixinJSBridge){try{WeixinJSBridge.invoke('getNetworkType',{},kick)}catch{}kick()}
+  else document.addEventListener('WeixinJSBridgeReady',()=>{try{WeixinJSBridge.invoke('getNetworkType',{},kick)}catch{}kick()},{once:true});
+  ['touchstart','pointerdown'].forEach(ev=>document.addEventListener(ev,kick,{once:true,capture:true,passive:true}));
+  film.addEventListener('canplay',kick,{once:true});
   film.addEventListener('timeupdate',()=>{if(Math.abs(bgv.currentTime-film.currentTime)>.25)bgv.currentTime=film.currentTime});
   film.playbackRate=bgv.playbackRate=1;
   panel.addEventListener('click',turn);
