@@ -587,6 +587,33 @@ body{background-image:none}
 .marquee>div{transform:none!important}
 .marquee span{font-size:clamp(14px,1.4vw,18px);font-weight:700;letter-spacing:.12em;padding:12px 0}
 .mq-wrap{padding:0;margin:0}
+/* compact instructors */
+.teachers{gap:clamp(20px,2.4vw,36px)!important}
+.teacher{display:grid;grid-template-columns:clamp(84px,8vw,112px) minmax(0,1fr);column-gap:18px;align-content:start;background:#fff;border:1px solid #15171a1a;padding:clamp(18px,2vw,26px)}
+.teacher>*{grid-column:1/-1}
+.teacher figure,.teacher>figure{grid-column:1;grid-row:1/3;margin:0!important;align-self:start}
+.teacher figure img,.teacher:nth-child(n) figure img{aspect-ratio:1;border:0;box-shadow:none!important;filter:grayscale(1) contrast(1.05)}
+.teacher figure::after,.teacher figure::before,.teacher figcaption{display:none!important}
+.teacher h3{grid-column:2;margin:2px 0 8px;font-size:clamp(19px,1.6vw,24px);font-style:normal}
+.teacher .teacher-lead{grid-column:2;font-size:14px;line-height:1.55;border-left:0;padding-left:0;margin:0;color:var(--grey)}
+.teacher .roles{margin-top:18px;font-size:13px;line-height:1.7;padding:12px 14px}
+.teacher .honors{margin-top:12px;box-shadow:none;border-width:1px}
+/* timetable: all six days at a glance */
+.tt-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(24px,3vw,40px);border-bottom:2px solid var(--bk);padding-bottom:18px}
+.tt-head h2{font:900 clamp(40px,5vw,80px)/1 var(--grot);font-style:italic;letter-spacing:-.035em;margin-top:14px}
+.tt-head p{font:600 14px/1.8 var(--mono);text-align:right}
+.timetable{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#15171a26;border:1px solid #15171a26}
+.tt-day{background:#fff;padding:clamp(18px,2vw,28px);display:grid;grid-template-rows:auto auto 1fr;gap:12px}
+.tt-n{display:flex;align-items:baseline;gap:8px}
+.tt-n b{font:900 clamp(34px,3.4vw,52px)/1 var(--grot);font-style:italic;letter-spacing:-.04em}
+.tt-n small{font:700 11px/1 var(--mono);letter-spacing:.2em;color:var(--grey)}
+.tt-day h3{font:800 clamp(17px,1.4vw,20px)/1.4 var(--grot)}
+.tt-day ul{margin:0;padding:0;list-style:none;border-top:1px solid #15171a1a}
+.tt-day li{font:500 14px/1.6 var(--grot);padding:8px 0 8px 14px;border-bottom:1px solid #15171a12;position:relative;color:#3a3e44}
+.tt-day li::before{content:"";position:absolute;left:0;top:16px;width:6px;height:2px;background:var(--bk)}
+.tt-day li:last-child{border:0}
+@media (max-width:980px){.timetable{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.timetable{grid-template-columns:1fr}.tt-head p{text-align:left}}
 /* cover: title + info, then the new works hang as fabric */
 .cover{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);grid-template-areas:"copy side" "rack rack";align-items:end;row-gap:clamp(20px,3vw,40px);min-height:0;padding-top:clamp(36px,5vw,72px);padding-bottom:clamp(40px,5vw,72px)}
 .cover-copy{grid-area:copy}
@@ -620,6 +647,81 @@ body{background-image:none}
   .rack-label{position:static;margin-bottom:28px;flex-direction:column;gap:6px}
   .cover-rack{padding-top:0}
   .cover-side{margin-top:24px}
+}
+/* ---------- modern line system: hairline grid, registration marks, ruled sections ---------- */
+:root{--hair:#15171a2e;--hair2:#15171a12}
+body::before{content:"";position:fixed;inset:0 var(--m);z-index:0;pointer-events:none;background:repeating-linear-gradient(90deg,var(--hair2) 0 1px,transparent 1px calc(100% / 6));border-right:1px solid var(--hair2)}
+main{position:relative;z-index:1}
+.folio{border-bottom:1px solid var(--bk)}
+.folio .pill{box-shadow:none}
+.chapter,.supplement,.contact{border-top:1px solid var(--bk)}
+.chapter::before,.chapter::after{content:"+";position:absolute;top:-.62em;font:300 22px/1 var(--mono);color:var(--bk);background:var(--wt);padding:0 6px;z-index:2}
+.chapter::before{left:calc(var(--m) - 13px)}.chapter::after{right:calc(var(--m) - 13px)}
+.paper.chapter::before,.paper.chapter::after{background:var(--wt-2)}
+.chapter{padding-block:clamp(64px,8vw,120px)}
+.ch-head{border-bottom:1px solid var(--bk);grid-template-columns:auto minmax(0,1fr) minmax(0,.8fr);gap:0}
+.ch-head>*{padding-inline:clamp(16px,2.4vw,36px)}.ch-head>*:first-child{padding-left:0}
+.ch-head>*+*{border-left:1px solid var(--hair);align-self:stretch;display:flex;flex-direction:column;justify-content:flex-end}
+.ch-no{font-size:clamp(72px,9vw,150px);-webkit-text-stroke:1px var(--bk);font-weight:300;font-style:normal;letter-spacing:-.04em}
+.ch-dek{border-left:0;padding-left:clamp(16px,2.4vw,36px)}
+.kicker{background:none!important;border:0!important;padding:0!important;color:var(--bk)!important;font-weight:600;letter-spacing:.18em}
+.kicker::before{content:"";display:inline-block;width:28px;height:1px;background:currentColor;vertical-align:middle;margin:-2px 10px 0 0}
+.sub-head{border-top:1px solid var(--hair);padding-top:20px;margin-top:clamp(56px,7vw,100px)}
+.sub-head.first{border-top:0;padding-top:0}
+.sub-head>p{font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--grey);text-align:right}
+.pill{border-width:1px;box-shadow:none!important;min-height:44px;transition:background .2s,color .2s}
+.pill:hover{transform:none;background:var(--bk);color:#fff}
+.pill.solid:hover{background:#fff;color:var(--bk)}
+.cover-edition{border:0;border-bottom:1px solid var(--bk);padding:0 0 8px;background:none;font-size:14px;letter-spacing:.06em}
+.cover-title::after{height:2px;width:72px;background:var(--bk)}
+.coverlines{gap:0;border-top:1px solid var(--bk)}
+.coverlines li{border:0;border-bottom:1px solid var(--hair);background:none;padding:12px 0}
+.coverlines .gift{background:none;color:var(--bk);border-bottom:1px solid var(--bk)}
+.coverlines .gift strong{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.coverlines span,.coverlines .gift span{color:var(--grey)}
+.cover-side .actions .pill{flex:1}
+.teacher{border:1px solid var(--hair);background:#fffc}
+.roles{border:0;border-top:1px solid var(--hair);padding:12px 0!important;background:none}
+.roles::before{display:none}
+.honors{border:0!important;border-top:1px solid var(--hair)!important;padding:12px 0 0;background:none}
+.honors .award{background:none;padding:0;font-size:17px;color:var(--bk)}
+.honors li{border-bottom:1px solid var(--hair2);font-weight:500;font-size:13px;padding:6px 0}
+.honors li::before{content:"— ";color:var(--grey)}
+.guest-controls button{border-width:1px;box-shadow:none;background:transparent}
+.guest-controls button:hover{background:var(--bk);color:#fff}
+.stats{border:1px solid var(--bk);gap:0;background:none}
+.stats>div,.stats>div:nth-child(n){background:#fff;color:var(--bk)}
+.stats>div+div{border-left:1px solid var(--hair)}
+.stats strong{font-weight:300;font-size:clamp(48px,6vw,96px)}
+.stats strong.cn{font-weight:600;font-size:clamp(32px,3.4vw,56px)}
+.outcomes{gap:0;border-top:1px solid var(--bk);border-left:1px solid var(--hair)}
+.outcomes article,.outcomes article:nth-child(n){transform:none;box-shadow:none;border:0;border-right:1px solid var(--hair);border-bottom:1px solid var(--hair);background:none;color:var(--bk)}
+.outcomes article:hover{transform:none;background:#fff}
+.outcomes span{color:transparent;-webkit-text-stroke:1px var(--bk);font-weight:300}
+.timetable{border-color:var(--bk)}
+.tt-head{border-bottom-width:1px}
+.contact-actions .pill{box-shadow:none;border-color:#ffffff55}
+.contact h2,.ch-title{transform:none}
+footer{border-top:1px solid #ffffff22}
+.cover-rack::before{height:3px}
+.ch-no{translate:none!important}
+.contact .kicker,.supplement .kicker{color:#fff!important}
+.supplement{background:#202327}
+.supplement::before{-webkit-text-stroke:1px #ffffff1f}
+.supplement .elan{color:#fff;font-weight:300;transform:none}
+.supp-issue{background:none;color:#fff;border:1px solid #ffffff55}
+.supp-card{transform:none;box-shadow:none;border:1px solid #fff}
+.supp-card .row{border-bottom-width:1px}
+.supp-card .url{background:none;color:var(--bk);border:1px solid var(--hair);padding:10px 12px}
+@media (max-width:760px){
+  body::before{background:repeating-linear-gradient(90deg,var(--hair2) 0 1px,transparent 1px 50%)}
+  .ch-head{grid-template-columns:1fr}
+  .ch-head>*{padding-inline:0!important}
+  .ch-head>*+*{border-left:0}
+  .ch-dek{padding-left:0;margin-top:12px}
+  .ch-no{font-size:64px}
+  .stats>div+div{border-left:0}.stats>div:nth-child(even){border-left:1px solid var(--hair)}.stats>div:nth-child(n+3){border-top:1px solid var(--hair)}
+  .sub-head>p{text-align:left}
 }
 </style>
 <!-- Independent image-save deterrents; not a substitute for embedded image watermarks. -->
@@ -774,25 +876,6 @@ document.querySelectorAll('[data-carousel]').forEach(carousel=>{
 
 <div class="mq-wrap" aria-hidden="true"><div class="marquee "><div><span>AI FASHION DESIGN MASTERCLASS &nbsp;*&nbsp; 第十五期 · 正在招生 &nbsp;*&nbsp; LI DESHENG × FAN CHAO × ZHONG LIWEN &nbsp;*&nbsp; AI FASHION DESIGN MASTERCLASS &nbsp;*&nbsp; 第十五期 · 正在招生 &nbsp;*&nbsp; LI DESHENG × FAN CHAO × ZHONG LIWEN &nbsp;*&nbsp; AI FASHION DESIGN MASTERCLASS &nbsp;*&nbsp; 第十五期 · 正在招生 &nbsp;*&nbsp; LI DESHENG × FAN CHAO × ZHONG LIWEN &nbsp;*&nbsp; </span><span>AI FASHION DESIGN MASTERCLASS &nbsp;*&nbsp; 第十五期 · 正在招生 &nbsp;*&nbsp; LI DESHENG × FAN CHAO × ZHONG LIWEN &nbsp;*&nbsp; AI FASHION DESIGN MASTERCLASS &nbsp;*&nbsp; 第十五期 · 正在招生 &nbsp;*&nbsp; LI DESHENG × FAN CHAO × ZHONG LIWEN &nbsp;*&nbsp; AI FASHION DESIGN MASTERCLASS &nbsp;*&nbsp; 第十五期 · 正在招生 &nbsp;*&nbsp; LI DESHENG × FAN CHAO × ZHONG LIWEN &nbsp;*&nbsp; </span></div></div></div>
 
-<!-- CONTENTS -->
-<nav class="contents page" aria-label="本期目录">
-  <h2>本期目录<small class="kicker">IN THIS ISSUE</small></h2>
-  <ol class="toc">
-    <li><a href="#fanchao"><span class="n">01</span><span><b>三位主讲</b><small>THE INSTRUCTORS</small></span><i>↘</i></a></li>
-    <li><a href="#about"><span class="n">02</span><span><b>课程概览 · 授课方式</b><small>THE COURSE</small></span><i>↘</i></a></li>
-    <li><a href="#works"><span class="n">03</span><span><b>作品与教学内容</b><small>THE WORK</small></span><i>↘</i></a></li>
-    <li><a href="#curriculum"><span class="n">04</span><span><b>六天课程表</b><small>6 DAYS · 15 HOURS</small></span><i>↘</i></a></li>
-    <li><a href="#learners"><span class="n">05</span><span><b>学员与适合人群</b><small>WHO IT'S FOR</small></span><i>↘</i></a></li>
-    <li><a href="#contact"><span class="n">06</span><span><b>报名咨询 · ÉLAN 赠礼</b><small>ENROL</small></span><i>↘</i></a></li>
-  </ol>
-</nav>
-
-<!-- FILM SPREAD -->
-<section class="film" id="course-film-showcase" aria-label="讲师时尚影像">
-  <video id="course-film" autoplay muted loop playsinline webkit-playsinline disablepictureinpicture disableremoteplayback controlslist="nodownload nofullscreen noremoteplayback" preload="metadata" poster="assets/course-cover.jpg" aria-label="李德胜个人作品集首页时尚影像"><source src="assets/course-cover.mp4" type="video/mp4">您的浏览器不支持视频播放。</video>
-  <div class="film-credit"><span>LI DESHENG / FASHION FILM</span><a href="assets/course-cover.mp4" target="_blank" rel="noopener">打开视频 ↗</a></div>
-</section>
-
 <!-- 01 INSTRUCTORS -->
 <section class="chapter page" id="fanchao" aria-labelledby="fan-title"><span id="tutor" class="teacher-anchor"></span>
   <header class="ch-head"><span class="ch-no">01</span><div><div class="kicker">MEET YOUR INSTRUCTORS / 三位主讲</div><h2 class="ch-title" id="fan-title">李德胜 × 范超 × 钟丽雯</h2></div><p class="ch-dek">从AI创作到服装设计与竞赛实践，<br>三位主讲共同带来设计方法与经验。</p></header>
@@ -802,7 +885,6 @@ document.querySelectorAll('[data-carousel]').forEach(carousel=>{
       <h3>李德胜 · AI与数字时尚设计</h3>
       <p class="teacher-lead">釜山大学服装设计学博士<br>时装设计师 · 数字艺术创作者</p>
       <div class="roles">韩国釜山大学助理讲师<br>北京服装设计师协会会员<br>中国服装设计师协会会员<br>广州拓肯数字科技有限公司创意总监<br>美图KOOZEE官方合作讲师</div>
-      <p>聚焦AI与时尚设计的融合，创作与研究涵盖系列服装、数字时装、AI时尚影像与VR展示，将设计构想转化为作品与展示成果。</p>
       <div class="honors"><div class="kicker">SELECTED HONORS / 代表荣誉</div><p class="award">韩国ESG服装设计大赛 · 冠军</p><p>获汉帛奖、虎门杯、常熟杯、濮院杯、海峡杯等20余项大赛奖项。</p></div>
       <a class="text-link" href="https://lidesheng.art/" target="_blank" rel="noopener">查看李德胜作品与经历 ↗</a>
     </article>
@@ -811,14 +893,12 @@ document.querySelectorAll('[data-carousel]').forEach(carousel=>{
       <h3>范超 · 设计与竞赛实践</h3>
       <p class="teacher-lead">十余年设计实践<br>三十余项专业类设计大奖</p>
       <div class="roles">无锡無我时尚设计工作室主理人<br>陸上無衣品牌创始人兼艺术总监<br>江苏省十佳服装设计师<br>国潮扶持计划签约设计师</div>
-      <p>以“设计无界，匠心永恒”为理念，探索服装结构、材质与系列表达。本期将结合设计实践与竞赛经验，为学员提供指导。</p>
       <div class="honors"><div class="kicker">代表奖项 / SELECTED AWARDS</div><ul><li>大浪女装设计大赛 · 金奖</li><li>濮院杯针织设计大赛 · 金奖</li><li>丝路长安国潮设计大赛 · 金奖</li><li>真维斯休闲服饰设计大赛 · 东部赛区金奖、总决赛银奖</li><li>虎门杯女装设计大赛 · 铜奖</li></ul></div>
     </article>
     <article class="teacher" aria-label="钟丽雯个人介绍">
       <figure><img draggable="false" src="assets/zhongliwen/portrait.jpg" alt="主讲人钟丽雯黑白肖像" width="629" height="786" loading="lazy"><figcaption><strong class="name">钟丽雯</strong></figcaption></figure>
       <h3>钟丽雯 · 女装设计与竞赛</h3>
       <p class="teacher-lead">新晋主讲<br>服装效果图 · 大赛系列设计</p>
-      <p>从服装效果图到成衣发布，分享大赛系列的主题、效果图与成衣表达。</p>
       <div class="honors"><div class="kicker">代表奖项 / SELECTED AWARDS</div><ul><li>第26届虎门杯国际青年设计大赛 · 金奖</li><li>2026 大浪杯十佳设计师</li><li>亚冬会服装设计大赛 · 铜奖</li><li>上达杯 · 银奖</li></ul></div>
     </article>
   </div>
@@ -863,15 +943,10 @@ document.querySelectorAll('[data-carousel]').forEach(carousel=>{
     <figure><button class="image-open" data-image="assets/between-forms-burgundy-20261008.jpg" aria-label="放大查看：BETWEEN FORMS · 酒红针织系列"><img draggable="false" src="assets/between-forms-burgundy-20261008.jpg" alt="李德胜 BETWEEN FORMS 酒红针织系列" width="1492" height="1054" loading="lazy"></button><figcaption class="cap">BETWEEN FORMS · 酒红针织系列<span>LI DESHENG / 讲师作品 ↗</span></figcaption></figure>
     <div><p class="overview-lead">以一个系列项目贯穿六天：从灵感研究、廓形开发，到效果图、款式图与设计方案册，再衔接AI辅助打版、CLO3D试穿、时尚短片与作品集网站。</p></div>
   </div>
-  <div class="pull">
-    <div><h3>从设计构想，<br>到完整系列。</h3><span class="en" lang="en">From imagination to collection</span></div>
-    <div><p>结合AI创作技巧与服装设计方法，完成系列开发，并延伸至时尚影像与作品集展示。</p><a class="pill solid" href="#curriculum">探索六天课程 ↘</a></div>
-  </div>
+  
   <div class="stats" id="format" aria-label="授课方式"><div><strong>6</strong><small>天系统课程<br>每期6天 · 系列项目贯穿始终</small></div><div><strong>15</strong><small>小时创作实践<br>每晚19:00—21:30 · 每天2.5小时</small></div><div><strong class="cn">一年</strong><small>课程回放有效期<br>按自己的进度复习操作与方法</small></div><div><strong class="cn">每月两期</strong><small>腾讯会议直播授课<br>老生可以持续跟课</small></div></div>
   <p class="notice">第15期现已开放报名，具体开课日期另行公布。</p>
-  <div class="sub-head"><div><div class="kicker">FORM &amp; TEXTURE</div><h3>廓形与材质的系列表达</h3></div><p>讲师作品 / LI DESHENG</p></div>
-  <div class="gallery4 g3"><figure><button class="image-open" data-image="assets/fashion-deconstruction-glass-20261024.jpg?v=20261025-hands" aria-label="放大查看：蓝灰解构 · 透明空间"><img draggable="false" loading="lazy" decoding="async" src="assets/fashion-deconstruction-glass-20261024.jpg?v=20261025-hands" alt="李德胜作品：蓝灰解构 · 透明空间" width="896" height="1344"></button><figcaption>蓝灰解构 · 透明空间</figcaption></figure><figure><button class="image-open" data-image="assets/fashion-deconstruction-ice-20261024.jpg" aria-label="放大查看：蓝灰解构 · 冰川场景"><img draggable="false" loading="lazy" decoding="async" src="assets/fashion-deconstruction-ice-20261024.jpg" alt="李德胜作品：蓝灰解构 · 冰川场景" width="1024" height="1536"></button><figcaption>蓝灰解构 · 冰川场景</figcaption></figure><figure><button class="image-open" data-image="assets/fashion-deconstruction-studio-20261024.jpg" aria-label="放大查看：条纹层叠 · 造型表达"><img draggable="false" loading="lazy" decoding="async" src="assets/fashion-deconstruction-studio-20261024.jpg" alt="李德胜作品：条纹层叠 · 造型表达" width="896" height="1344"></button><figcaption>条纹层叠 · 造型表达</figcaption></figure></div>
-  </section>
+    </section>
 
 <!-- 03 THE WORK -->
 <section class="chapter page" id="works" aria-labelledby="works-title">
@@ -916,28 +991,14 @@ document.querySelectorAll('[data-carousel]').forEach(carousel=>{
     <div class="duo"><figure><button class="image-open" data-image="assets/student-inspiration.jpg" aria-label="放大查看学生作品：形态之间 · 灵感板"><img draggable="false" src="assets/student-inspiration.jpg" alt="学生作品：形态之间 · 灵感板" width="1448" height="1086" loading="lazy" decoding="async"></button><figcaption class="cap">形态之间 · 灵感板<span>学生作品 / STUDENT WORK ↗</span></figcaption></figure><figure><button class="image-open" data-image="assets/student-fabric.jpg" aria-label="放大查看学生作品：形态之间 · 面料板"><img draggable="false" src="assets/student-fabric.jpg" alt="学生作品：形态之间 · 面料板" width="1448" height="1086" loading="lazy" decoding="async"></button><figcaption class="cap">形态之间 · 面料板<span>学生作品 / STUDENT WORK ↗</span></figcaption></figure></div>
   </section>
 
-  <section aria-label="系列设计与时尚视觉" style="padding-bottom:clamp(72px,10vw,150px)">
-    <div class="sub-head"><div><div class="kicker">FASHION / IMAGE</div><h3>系列设计与时尚视觉</h3></div><p>讲师作品 / LI DESHENG</p></div>
-    <div class="asym"><figure><button class="image-open" data-image="assets/fashion-silver-grey-layered.jpg" aria-label="放大查看：银灰解构 · 层叠造型"><img draggable="false" src="assets/fashion-silver-grey-layered.jpg" alt="李德胜作品：银灰解构 · 层叠造型" width="1024" height="1536" loading="lazy" decoding="async"></button><figcaption class="cap">银灰解构 · 层叠造型<span>LI DESHENG / 讲师作品 ↗</span></figcaption></figure><figure><button class="image-open" data-image="assets/work-21.jpg" aria-label="放大查看：云锋叠境 · 系列设计"><img draggable="false" src="assets/work-21.jpg" alt="李德胜作品：云锋叠境 · 系列设计" width="1170" height="876" loading="lazy" decoding="async"></button><figcaption class="cap">云锋叠境 · 系列设计<span>LI DESHENG / 讲师作品 ↗</span></figcaption></figure></div>
-  </section>
-</div>
+  </div>
 
 <div class="mq-wrap" aria-hidden="true"><div class="marquee blue"><div><span>6 DAYS · 15 HOURS &nbsp;*&nbsp; 六天课程表 &nbsp;*&nbsp; 每晚 19:00—21:30 &nbsp;*&nbsp; 6 DAYS · 15 HOURS &nbsp;*&nbsp; 六天课程表 &nbsp;*&nbsp; 每晚 19:00—21:30 &nbsp;*&nbsp; 6 DAYS · 15 HOURS &nbsp;*&nbsp; 六天课程表 &nbsp;*&nbsp; 每晚 19:00—21:30 &nbsp;*&nbsp; </span><span>6 DAYS · 15 HOURS &nbsp;*&nbsp; 六天课程表 &nbsp;*&nbsp; 每晚 19:00—21:30 &nbsp;*&nbsp; 6 DAYS · 15 HOURS &nbsp;*&nbsp; 六天课程表 &nbsp;*&nbsp; 每晚 19:00—21:30 &nbsp;*&nbsp; 6 DAYS · 15 HOURS &nbsp;*&nbsp; 六天课程表 &nbsp;*&nbsp; 每晚 19:00—21:30 &nbsp;*&nbsp; </span></div></div></div>
 
 <!-- 04 SCHEDULE (paper) -->
 <section class="chapter page paper" id="curriculum" aria-labelledby="schedule-title">
-  <div class="schedule">
-    <aside class="schedule-side">
-      <span class="ch-no">04</span>
-      <div class="kicker" style="margin-top:22px">COURSE SCHEDULE / 6 DAYS · 15 HOURS</div>
-      <h2 id="schedule-title">六天课程表</h2>
-      <div class="schedule-subtitle">六天，构建完整创作流程。</div>
-      <p>第15期 · 正在招生<br>每晚19:00—21:30 · 每天2.5小时 · 共15小时<br>以一个系列项目贯穿六天，完成从设计到展示的成果整合。</p>
-      <div class="schedule-hint">下方为第1—6天课程安排 <span>点击每天的标题，展开 / 收起内容 ↓</span></div>
-      <button class="image-open poster-link" data-image="assets/schedule-20261024.jpg" aria-label="放大详细课表"><img draggable="false" src="assets/schedule-20261024.jpg" alt="AI服装设计大师课详细课表" width="1024" height="1536" loading="lazy"><span>课程资料 · 详细课表海报 ↗</span></button>
-    </aside>
-    <div class="days"><details open><summary><span class="day">01<small>DAY</small></span><h3>AI工具全解析与高效工作流</h3><span class="schedule-toggle" aria-hidden="true"><span class="when-closed">展开</span><span class="when-open">收起</span><span class="plus">＋</span></span></summary><div class="lesson"><p>主流AI工具解析与实操 · 个人工作流搭建</p><p>提示词（Prompt）构建 · 风格控制与设计表达</p><p>廓形、结构、材质与色彩的参数化描述</p></div></details><details><summary><span class="day">02<small>DAY</small></span><h3>AI设计方法Ⅰ：灵感获取与视觉表达</h3><span class="schedule-toggle" aria-hidden="true"><span class="when-closed">展开</span><span class="when-open">收起</span><span class="plus">＋</span></span></summary><div class="lesson"><p>灵感溯源与素材采集 · Mood Board构建</p><p>图生图 · 风格迁移 · 多图融合与创意拼贴</p><p>服装效果图绘制 · 材质表现与PSD分层</p></div></details><details><summary><span class="day">03<small>DAY</small></span><h3>AI设计方法Ⅱ：款式开发与细节表现</h3><span class="schedule-toggle" aria-hidden="true"><span class="when-closed">展开</span><span class="when-open">收起</span><span class="plus">＋</span></span></summary><div class="lesson"><p>剪影法 · 线稿直转 · 五步法与廓形开发</p><p>正侧背多视角生成 · 结构与工艺细节表达</p><p>纹理与图案设计 · 款式图绘制与矢量编辑</p></div></details><details><summary><span class="day">04<small>DAY</small></span><h3>系列延伸与AI设计方案册制作</h3><span class="schedule-toggle" aria-hidden="true"><span class="when-closed">展开</span><span class="when-open">收起</span><span class="plus">＋</span></span></summary><div class="lesson"><p>系列概念与故事线构建 · 系列单品延伸</p><p>AI灵感板 · 流行趋势分析 · 色彩与面料企划</p><p>款式工艺图 · 面料板 · 搭配方案与方案册编排</p></div></details><details><summary><span class="day">05<small>DAY</small></span><h3>AI时尚视频、辅助打版与作品集网站</h3><span class="schedule-toggle" aria-hidden="true"><span class="when-closed">展开</span><span class="when-open">收起</span><span class="plus">＋</span></span></summary><div class="lesson"><p>文生视频 / 图生视频 · 分镜设计与镜头语言</p><p>AI辅助纸样生成 · CLO3D导入与3D试穿</p><p>作品集网站搭建 · 作品展示逻辑与内容优化</p></div></details><details><summary><span class="day">06<small>DAY</small></span><h3>综合实战：完整系列项目</h3><span class="schedule-toggle" aria-hidden="true"><span class="when-closed">展开</span><span class="when-open">收起</span><span class="plus">＋</span></span></summary><div class="lesson"><p>主题设定与创意发散 · 完整系列设计实操</p><p>方案册、效果图与时尚视频的整合优化</p><p>成果展示 · 作品讲评与答疑 · 项目完善</p></div></details></div>
-  </div>
+  <header class="tt-head"><div><div class="kicker">COURSE SCHEDULE / 6 DAYS · 15 HOURS</div><h2 id="schedule-title">六天课程表</h2></div><p>每晚 19:00—21:30 · 每天 2.5 小时 · 共 15 小时<br>腾讯会议直播 · 回放有效期一年</p></header>
+  <div class="timetable"><article class="tt-day"><div class="tt-n"><b>01</b><small>DAY</small></div><h3>AI工具全解析与高效工作流</h3><ul><li>主流AI工具解析与实操 · 个人工作流搭建</li><li>提示词（Prompt）构建 · 风格控制与设计表达</li><li>廓形、结构、材质与色彩的参数化描述</li></ul></article><article class="tt-day"><div class="tt-n"><b>02</b><small>DAY</small></div><h3>AI设计方法Ⅰ：灵感获取与视觉表达</h3><ul><li>灵感溯源与素材采集 · Mood Board构建</li><li>图生图 · 风格迁移 · 多图融合与创意拼贴</li><li>服装效果图绘制 · 材质表现与PSD分层</li></ul></article><article class="tt-day"><div class="tt-n"><b>03</b><small>DAY</small></div><h3>AI设计方法Ⅱ：款式开发与细节表现</h3><ul><li>剪影法 · 线稿直转 · 五步法与廓形开发</li><li>正侧背多视角生成 · 结构与工艺细节表达</li><li>纹理与图案设计 · 款式图绘制与矢量编辑</li></ul></article><article class="tt-day"><div class="tt-n"><b>04</b><small>DAY</small></div><h3>系列延伸与AI设计方案册制作</h3><ul><li>系列概念与故事线构建 · 系列单品延伸</li><li>AI灵感板 · 流行趋势分析 · 色彩与面料企划</li><li>款式工艺图 · 面料板 · 搭配方案与方案册编排</li></ul></article><article class="tt-day"><div class="tt-n"><b>05</b><small>DAY</small></div><h3>AI时尚视频、辅助打版与作品集网站</h3><ul><li>文生视频 / 图生视频 · 分镜设计与镜头语言</li><li>AI辅助纸样生成 · CLO3D导入与3D试穿</li><li>作品集网站搭建 · 作品展示逻辑与内容优化</li></ul></article><article class="tt-day"><div class="tt-n"><b>06</b><small>DAY</small></div><h3>综合实战：完整系列项目</h3><ul><li>主题设定与创意发散 · 完整系列设计实操</li><li>方案册、效果图与时尚视频的整合优化</li><li>成果展示 · 作品讲评与答疑 · 项目完善</li></ul></article></div>
   <div id="outcomes">
     <div class="sub-head"><div><div class="kicker">What you will create / 学习成果</div><h3 class="outcomes-title">你将收获：</h3></div><p><strong style="color:var(--paper-ink);font-weight:500">构建完整的设计成果体系。</strong><br>通过系列项目练习，逐步完善以下成果与能力。</p></div>
     <div class="outcomes"><article><span>01</span><h4>一套系列服装设计作品集</h4><p>整合效果图、款式图与时尚视觉成果。</p></article><article><span>02</span><h4>可编辑的专业设计文件</h4><p>PSD分层效果图与Illustrator矢量款式图。</p></article><article><span>03</span><h4>一本服装设计方案册</h4><p>系统呈现主题、系列、面料与设计细节。</p></article><article><span>04</span><h4>一个个人作品集网站</h4><p>建立个人线上展示与作品发布空间。</p></article><article><span>05</span><h4>可复用的AI服装设计方法</h4><p>掌握提示词、图像融合、拼贴、剪影与线稿转化等方法。</p></article><article><span>06</span><h4>审美与设计大赛表达能力</h4><p>提升设计判断、系列统筹与方案呈现能力。</p></article></div>
@@ -975,7 +1036,7 @@ document.querySelectorAll('[data-carousel]').forEach(carousel=>{
 
 <dialog id="preview" aria-label="图片预览"><button id="close" type="button">关闭 ×</button><img draggable="false" id="full" alt="图片预览"></dialog>
 <script>
-const d=document.querySelector('#preview');let trigger;document.querySelectorAll('[data-image]').forEach(b=>b.addEventListener('click',()=>{trigger=b;document.querySelector('#full').src=b.dataset.image;document.querySelector('#full').alt=b.querySelector('img').alt;d.showModal()}));document.querySelector('#close').onclick=()=>d.close();d.addEventListener('close',()=>{trigger?.focus()});document.querySelector('#copy').onclick=async()=>{try{await navigator.clipboard.writeText('LDSH557788');document.querySelector('#status').textContent='微信号已复制，请在微信中添加。'}catch(e){document.querySelector('#status').textContent='请长按复制微信号：LDSH557788'}};const coverVideo=document.querySelector('#course-film');
+const d=document.querySelector('#preview');let trigger;document.querySelectorAll('[data-image]').forEach(b=>b.addEventListener('click',()=>{trigger=b;document.querySelector('#full').src=b.dataset.image;document.querySelector('#full').alt=b.querySelector('img').alt;d.showModal()}));document.querySelector('#close').onclick=()=>d.close();d.addEventListener('close',()=>{trigger?.focus()});document.querySelector('#copy').onclick=async()=>{try{await navigator.clipboard.writeText('LDSH557788');document.querySelector('#status').textContent='微信号已复制，请在微信中添加。'}catch(e){document.querySelector('#status').textContent='请长按复制微信号：LDSH557788'}};const coverVideo=document.querySelector('#course-film')||document.createElement('video');
 const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
 let resumeTimer;
 coverVideo.controls=false;
@@ -1113,16 +1174,16 @@ document.addEventListener('dragstart',event=>{
   try{sessionStorage.setItem(key,'1')}catch{}
   const t0=performance.now();
   (function tick(){
-    const target=Math.min(1,(performance.now()-t0)/2900);shown+=(target-shown)*.3;
+    const target=Math.min(1,(performance.now()-t0)/5300);shown+=(target-shown)*.3;
     num.textContent=Math.round(shown*100)+'%';bar.style.transform=`scaleX(${shown.toFixed(3)})`;
     if(shown<.995)raf=requestAnimationFrame(tick);else{num.textContent='100%';bar.style.transform='scaleX(1)';timer=setTimeout(turn,120)}
   })();
   const play=v=>{const p=v.play();if(p&&p.catch)p.catch(()=>{})};
   play(film);play(bgv);
   film.addEventListener('timeupdate',()=>{if(Math.abs(bgv.currentTime-film.currentTime)>.25)bgv.currentTime=film.currentTime});
-  film.playbackRate=bgv.playbackRate=1.3;
+  film.playbackRate=bgv.playbackRate=1;
   panel.addEventListener('click',turn);
-  timer=setTimeout(turn,4200);
+  timer=setTimeout(turn,5700);
 })();
 </script>
 
