@@ -1,5 +1,5 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#eceef0"><title>第15期 AI服装设计大师课｜正在招生</title><meta name="description" content="第15期 AI服装设计大师课正在招生。李德胜、范超、钟丽雯共同主讲，6天15小时。报名即赠 ÉLAN 时尚网高级会员一个月。"><meta property="og:title" content="第15期 AI服装设计大师课｜正在招生"><meta name="twitter:title" content="第15期 AI服装设计大师课｜正在招生"><meta property="og:type" content="website"><meta property="og:url" content="https://lidesheng.art/course/"><meta property="og:description" content="第15期 AI服装设计大师课正在招生。李德胜、范超、钟丽雯共同主讲，6天15小时。报名即赠 ÉLAN 时尚网高级会员一个月。"><meta property="og:image" content="https://lidesheng.art/course/assets/course-cover.jpg"><meta property="og:image:secure_url" content="https://lidesheng.art/course/assets/course-cover.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:alt" content="第15期 AI服装设计大师课｜正在招生课程封面"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:description" content="第15期 AI服装设计大师课正在招生。李德胜、范超、钟丽雯共同主讲，6天15小时。报名即赠 ÉLAN 时尚网高级会员一个月。"><meta name="twitter:image" content="https://lidesheng.art/course/assets/course-cover.jpg"><link rel="image_src" href="https://lidesheng.art/course/assets/course-cover.jpg">
-<link rel="preload" as="image" href="assets/fashion-deconstruction-plaid-20261024.jpg">
+
 <style>
 /* ============================================================
    ISSUE Nº15 — SPORT EDITION
@@ -558,9 +558,6 @@ body{background-color:var(--wt);background-image:repeating-linear-gradient(-62de
 footer{background:var(--bk);color:#fff}
 .progress{background:var(--bk)}
 ::selection{background:var(--bk);color:#fff}
-#newworks{padding-block:clamp(60px,8vw,120px) clamp(30px,4vw,60px)}
-#newworks .guest-track.runway figure{width:clamp(220px,22vw,320px)}
-#newworks .guest-track.runway img{aspect-ratio:2/3;object-fit:cover;background:#fff}
 /* portfolio-style rail: works hang from a steel rod and swing */
 .runway-wrap{position:relative}
 .runway-wrap .guest-track.runway{padding-top:40px}
@@ -573,6 +570,57 @@ footer{background:var(--bk);color:#fff}
 /* portfolio-style cursor: difference blend, labels on hover */
 .cursor{width:12px;height:12px;margin:-6px 0 0 -6px;background:#fff;border:0;mix-blend-mode:difference;color:#000;font:600 12px/1 "PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:0;transition:width .45s cubic-bezier(.2,.8,.2,1),height .45s cubic-bezier(.2,.8,.2,1),margin .45s cubic-bezier(.2,.8,.2,1)}
 .cursor.big{width:74px;height:74px;margin:-37px 0 0 -37px}
+/* ---------- Nº15 · simplified: calmer surfaces, fewer effects ---------- */
+body{background-image:none}
+.cover-pleat,.cover .sticker,.issue-no,.cover-barcode,.ch-head::after,.swipe-hint{display:none!important}
+.glitch-on,.ch-title:hover,.contact h2:hover,.pull h3:hover{animation:none!important}
+.image-open::before{display:none!important}
+.image-open:hover img{transform:scale(1.02);filter:none}
+.kicker,.pill,.teacher .name{transform:none}
+.cover-edition{transform:none;box-shadow:none;border-width:1px;background:#fff;color:var(--bk)}
+.teacher figure img,.teacher:nth-child(n) figure img{box-shadow:none;border-width:1px}
+.series figure .image-open,.series figure:nth-child(n) .image-open,.asym figure:nth-child(n) .image-open,.overview .image-open,.lab figure .image-open,.duo .image-open{box-shadow:none;border-width:1px}
+.boards img,.runway img,.single-look-track img,.gallery4 img{border-width:1px}
+.pull{box-shadow:none;border-width:1px}
+.ch-no{-webkit-text-stroke:1.5px var(--bk)}
+.marquee,.marquee.blue,.marquee.black{transform:none;border-block-width:1px;margin:0}
+.marquee>div{transform:none!important}
+.marquee span{font-size:clamp(14px,1.4vw,18px);font-weight:700;letter-spacing:.12em;padding:12px 0}
+.mq-wrap{padding:0;margin:0}
+/* cover: title + info, then the new works hang as fabric */
+.cover{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);grid-template-areas:"copy side" "rack rack";align-items:end;row-gap:clamp(20px,3vw,40px);min-height:0;padding-top:clamp(36px,5vw,72px);padding-bottom:clamp(40px,5vw,72px)}
+.cover-copy{grid-area:copy}
+.cover-side{grid-area:side;position:relative;z-index:2}
+.cover-side .coverlines{margin-bottom:18px}
+.coverlines li,.coverlines li:nth-child(n){transform:none}
+.coverlines li{background:#fff;border:1px solid #15171a1a}
+.cover-en{margin:calc(.32em + 46px) 0 0}
+.cover-rack{grid-area:rack;position:relative;padding-top:34px}
+.cover-rack::before{content:"";position:absolute;left:-2vw;right:-2vw;top:30px;height:6px;border-radius:6px;background:linear-gradient(#fafafa,#b9b8b3 55%,#8e8d88);box-shadow:0 6px 10px -4px #0004;z-index:3;pointer-events:none}
+.rack-label{position:absolute;left:0;top:0;display:flex;gap:12px;align-items:baseline;font:700 11px/1 var(--mono);letter-spacing:.14em}
+.rack-label span{letter-spacing:.04em;color:var(--grey)}
+.rack-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.4vw,36px);padding:24px clamp(0px,1vw,16px) 0;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.fabric{position:relative;cursor:grab}
+.fabric .hook{position:absolute;left:50%;top:-30px;width:30px;height:30px;margin-left:-15px;overflow:visible;z-index:4}
+.fabric .hook path{fill:none;stroke:#6f6e69;stroke-width:2.2;stroke-linecap:round}
+.fab-open{display:block;width:100%;padding:0;border:0;background:none;position:relative;cursor:inherit}
+.fab-open img{display:block;width:100%;aspect-ratio:2/3;object-fit:cover;box-shadow:0 18px 30px -18px #15171a66}
+.fabric canvas{position:absolute;pointer-events:none;z-index:2}
+.fabric.gl .fab-open img{visibility:hidden}
+.fab-tag{position:absolute;left:0;bottom:-26px;font:700 10px/1 var(--mono);letter-spacing:.12em;color:var(--grey)}
+.fab-tag i{font-style:normal;color:var(--bk);margin-right:6px}
+.rack-row.pulling,.rack-row.pulling .fabric{cursor:grabbing}
+@media (max-width:760px){
+  .cover{display:grid;grid-template-columns:1fr;grid-template-areas:"copy" "rack" "side";padding-bottom:40px}
+  .cover-en{letter-spacing:.12em}
+  .rack-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:92px 18px}
+  .cover-rack::before{display:none}
+  .fabric::before{content:"";position:absolute;left:-14px;right:-14px;top:-24px;height:5px;border-radius:5px;background:linear-gradient(#fafafa,#b9b8b3 55%,#8e8d88);box-shadow:0 5px 8px -4px #0004;z-index:3}
+  .fabric:nth-child(odd)::before{left:-40px}.fabric:nth-child(even)::before{right:-40px}
+  .rack-label{position:static;margin-bottom:28px;flex-direction:column;gap:6px}
+  .cover-rack{padding-top:0}
+  .cover-side{margin-top:24px}
+}
 </style>
 <!-- Independent image-save deterrents; not a substitute for embedded image watermarks. -->
 <style id="image-save-protection-v2">
@@ -712,17 +760,16 @@ document.querySelectorAll('[data-carousel]').forEach(carousel=>{
     <div class="cover-edition">第 15 期 · 创意代码 · 正在招生</div>
     <h1 class="cover-title" id="cover-title">AI 服装设计<br>大师课</h1>
     <p class="cover-en" lang="en">AI FASHION DESIGN MASTERCLASS</p>
-    <div class="cover-lines-wrap cover-lines-desktop">
-      <ul class="coverlines"><li><span>主讲</span><strong>李德胜 × 范超 × 钟丽雯</strong></li><li><span>课时</span>6 天 · 15 小时 · 每晚 19:00—21:30</li><li><span>形式</span>腾讯会议直播 · 回放有效期一年</li><li class="gift"><span>赠礼</span><a href="elan.html"><strong>报名即赠 ÉLAN 时尚网高级会员一个月</strong><b>→</b></a></li></ul><div class="actions"><a class="pill" href="#curriculum">查看六天课表</a><a class="pill solid" href="#contact">咨询报名</a></div>
-    </div>
   </div>
-  <figure class="cover-look"><button class="image-open" data-image="assets/fashion-deconstruction-plaid-20261024.jpg" aria-label="放大查看：灰格解构 · 金属空间"><img draggable="false" src="assets/fashion-deconstruction-plaid-20261024.jpg" alt="李德胜作品：灰格解构 · 金属空间" width="896" height="1344" fetchpriority="high"></button><figcaption>COVER LOOK · 灰格解构 · 金属空间 — LI DESHENG</figcaption></figure>
-  <div class="cover-lines-wrap cover-lines-mobile">
+  <div class="cover-side">
     <ul class="coverlines"><li><span>主讲</span><strong>李德胜 × 范超 × 钟丽雯</strong></li><li><span>课时</span>6 天 · 15 小时 · 每晚 19:00—21:30</li><li><span>形式</span>腾讯会议直播 · 回放有效期一年</li><li class="gift"><span>赠礼</span><a href="elan.html"><strong>报名即赠 ÉLAN 时尚网高级会员一个月</strong><b>→</b></a></li></ul><div class="actions"><a class="pill" href="#curriculum">查看六天课表</a><a class="pill solid" href="#contact">咨询报名</a></div>
+  </div>
+  <div class="cover-rack" id="newworks" aria-label="李德胜 · 新作系列">
+    <div class="rack-label"><b>NEW WORKS</b><span>李德胜 · 新作系列 — 第15期开场影像同系列</span></div>
+    <div class="rack-row"><div class="fabric" style="--i:0"><svg class="hook" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 26 V14 C15 9 22 9 22 4.5 C22 1 18 -1 15 1 C13 2 12.5 4 13.5 5.5"/></svg><button class="fab-open" type="button" data-image="assets/newworks/look-01.jpg" aria-label="放大查看：李德胜新作 NEW LOOK 01"><img draggable="false" src="assets/newworks/look-01.jpg" alt="李德胜新作：灰白渐变解构系列 LOOK 01" width="832" height="1248" decoding="async"></button><span class="fab-tag"><i>01</i>NEW LOOK</span></div><div class="fabric" style="--i:1"><svg class="hook" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 26 V14 C15 9 22 9 22 4.5 C22 1 18 -1 15 1 C13 2 12.5 4 13.5 5.5"/></svg><button class="fab-open" type="button" data-image="assets/newworks/look-02.jpg" aria-label="放大查看：李德胜新作 NEW LOOK 02"><img draggable="false" src="assets/newworks/look-02.jpg" alt="李德胜新作：灰白渐变解构系列 LOOK 02" width="1024" height="1536" decoding="async"></button><span class="fab-tag"><i>02</i>NEW LOOK</span></div><div class="fabric" style="--i:2"><svg class="hook" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 26 V14 C15 9 22 9 22 4.5 C22 1 18 -1 15 1 C13 2 12.5 4 13.5 5.5"/></svg><button class="fab-open" type="button" data-image="assets/newworks/look-03.jpg" aria-label="放大查看：李德胜新作 NEW LOOK 03"><img draggable="false" src="assets/newworks/look-03.jpg" alt="李德胜新作：灰白渐变解构系列 LOOK 03" width="1024" height="1536" decoding="async"></button><span class="fab-tag"><i>03</i>NEW LOOK</span></div><div class="fabric" style="--i:3"><svg class="hook" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 26 V14 C15 9 22 9 22 4.5 C22 1 18 -1 15 1 C13 2 12.5 4 13.5 5.5"/></svg><button class="fab-open" type="button" data-image="assets/newworks/look-04.jpg" aria-label="放大查看：李德胜新作 NEW LOOK 04"><img draggable="false" src="assets/newworks/look-04.jpg" alt="李德胜新作：灰白渐变解构系列 LOOK 04" width="1024" height="1536" decoding="async"></button><span class="fab-tag"><i>04</i>NEW LOOK</span></div></div>
   </div>
   <span class="issue-no" aria-hidden="true">15</span>
   <span class="sticker" aria-hidden="true">正在<br>招生</span>
-  <span class="cover-barcode" aria-hidden="true"><i></i>ISSUE Nº15 · 2026</span>
 </section>
 
 <div class="mq-wrap" aria-hidden="true"><div class="marquee "><div><span>AI FASHION DESIGN MASTERCLASS &nbsp;*&nbsp; 第十五期 · 正在招生 &nbsp;*&nbsp; LI DESHENG × FAN CHAO × ZHONG LIWEN &nbsp;*&nbsp; AI FASHION DESIGN MASTERCLASS &nbsp;*&nbsp; 第十五期 · 正在招生 &nbsp;*&nbsp; LI DESHENG × FAN CHAO × ZHONG LIWEN &nbsp;*&nbsp; AI FASHION DESIGN MASTERCLASS &nbsp;*&nbsp; 第十五期 · 正在招生 &nbsp;*&nbsp; LI DESHENG × FAN CHAO × ZHONG LIWEN &nbsp;*&nbsp; </span><span>AI FASHION DESIGN MASTERCLASS &nbsp;*&nbsp; 第十五期 · 正在招生 &nbsp;*&nbsp; LI DESHENG × FAN CHAO × ZHONG LIWEN &nbsp;*&nbsp; AI FASHION DESIGN MASTERCLASS &nbsp;*&nbsp; 第十五期 · 正在招生 &nbsp;*&nbsp; LI DESHENG × FAN CHAO × ZHONG LIWEN &nbsp;*&nbsp; AI FASHION DESIGN MASTERCLASS &nbsp;*&nbsp; 第十五期 · 正在招生 &nbsp;*&nbsp; LI DESHENG × FAN CHAO × ZHONG LIWEN &nbsp;*&nbsp; </span></div></div></div>
@@ -744,12 +791,6 @@ document.querySelectorAll('[data-carousel]').forEach(carousel=>{
 <section class="film" id="course-film-showcase" aria-label="讲师时尚影像">
   <video id="course-film" autoplay muted loop playsinline webkit-playsinline disablepictureinpicture disableremoteplayback controlslist="nodownload nofullscreen noremoteplayback" preload="metadata" poster="assets/course-cover.jpg" aria-label="李德胜个人作品集首页时尚影像"><source src="assets/course-cover.mp4" type="video/mp4">您的浏览器不支持视频播放。</video>
   <div class="film-credit"><span>LI DESHENG / FASHION FILM</span><a href="assets/course-cover.mp4" target="_blank" rel="noopener">打开视频 ↗</a></div>
-</section>
-
-<!-- NEW WORKS -->
-<section class="page" id="newworks" aria-labelledby="newworks-title">
-  <div class="sub-head first"><div><div class="kicker">NEW WORKS / 第15期 · 讲师新作</div><h3 id="newworks-title">李德胜 · 新作系列</h3></div><p>与开场影像同一系列 · 4 套造型 · 左右拖动 · 点击放大</p></div>
-  <div class="guest-carousel runway-wrap" data-carousel aria-label="李德胜 · 新作系列"><div class="guest-track runway" id="new-look-track" tabindex="0" aria-label="左右滑动浏览李德胜新作系列"><figure><button class="image-open" data-image="assets/newworks/look-01.jpg" aria-label="放大查看：李德胜新作 NEW LOOK 01 · 新作"><img draggable="false" src="assets/newworks/look-01.jpg" alt="李德胜新作：灰白渐变解构系列 LOOK 01" width="832" height="1248" loading="lazy" decoding="async"></button><figcaption>NEW LOOK 01 · 新作<span>李德胜作品 / LI DESHENG　↗</span></figcaption></figure><figure><button class="image-open" data-image="assets/newworks/look-02.jpg" aria-label="放大查看：李德胜新作 NEW LOOK 02 · 新作"><img draggable="false" src="assets/newworks/look-02.jpg" alt="李德胜新作：灰白渐变解构系列 LOOK 02" width="1024" height="1536" loading="lazy" decoding="async"></button><figcaption>NEW LOOK 02 · 新作<span>李德胜作品 / LI DESHENG　↗</span></figcaption></figure><figure><button class="image-open" data-image="assets/newworks/look-03.jpg" aria-label="放大查看：李德胜新作 NEW LOOK 03 · 新作"><img draggable="false" src="assets/newworks/look-03.jpg" alt="李德胜新作：灰白渐变解构系列 LOOK 03" width="1024" height="1536" loading="lazy" decoding="async"></button><figcaption>NEW LOOK 03 · 新作<span>李德胜作品 / LI DESHENG　↗</span></figcaption></figure><figure><button class="image-open" data-image="assets/newworks/look-04.jpg" aria-label="放大查看：李德胜新作 NEW LOOK 04 · 新作"><img draggable="false" src="assets/newworks/look-04.jpg" alt="李德胜新作：灰白渐变解构系列 LOOK 04" width="1024" height="1536" loading="lazy" decoding="async"></button><figcaption>NEW LOOK 04 · 新作<span>李德胜作品 / LI DESHENG　↗</span></figcaption></figure></div><div class="guest-controls"><button type="button" data-prev aria-label="上一组作品" aria-controls="new-look-track">←</button><span data-position aria-live="off">1 / 2</span><button type="button" data-next aria-label="下一组作品" aria-controls="new-look-track">→</button><button type="button" data-auto aria-label="暂停自动切换">暂停自动切换</button></div></div>
 </section>
 
 <!-- 01 INSTRUCTORS -->
@@ -783,15 +824,15 @@ document.querySelectorAll('[data-carousel]').forEach(carousel=>{
   </div>
 
   <div id="fanchao-works" aria-label="范超作品展示">
-    <div class="sub-head works-toggle"><div><div class="kicker">COMPETITION DESIGN / 比赛效果图</div><h3>范超 · 比赛效果图</h3></div><p>6组比赛效果图 · 左右滑动 · 点击放大</p></div>
+    <div class="sub-head works-toggle"><div><div class="kicker">COMPETITION DESIGN / 比赛效果图</div><h3>范超 · 比赛效果图</h3></div><p>6组比赛效果图</p></div>
     <div class="guest-carousel boards-wrap" data-carousel aria-label="范超 · 比赛效果图"><div class="guest-track boards" id="fan-board-track" tabindex="0" aria-label="左右滑动浏览范超 · 比赛效果图"><figure><button class="image-open" data-image="assets/fanchao/racing-moment.jpg" aria-label="放大查看：RACING MOMENT · 红白运动系列"><img draggable="false" src="assets/fanchao/racing-moment.jpg" alt="范超设计作品：RACING MOMENT · 红白运动系列" width="1536" height="1086" loading="lazy" decoding="async"></button><figcaption>RACING MOMENT · 红白运动系列<span>范超作品 / FAN CHAO　↗</span></figcaption></figure><figure><button class="image-open" data-image="assets/fanchao/velo-fusion.jpg" aria-label="放大查看：VELO FUSION · 银灰运动系列"><img draggable="false" src="assets/fanchao/velo-fusion.jpg" alt="范超设计作品：VELO FUSION · 银灰运动系列" width="1536" height="1086" loading="lazy" decoding="async"></button><figcaption>VELO FUSION · 银灰运动系列<span>范超作品 / FAN CHAO　↗</span></figcaption></figure><figure><button class="image-open" data-image="assets/fanchao/velo-future-run.jpg" aria-label="放大查看：VELO FUTURE RUN · 系列设计"><img draggable="false" src="assets/fanchao/velo-future-run.jpg" alt="范超设计作品：VELO FUTURE RUN · 系列设计" width="1536" height="1086" loading="lazy" decoding="async"></button><figcaption>VELO FUTURE RUN · 系列设计<span>范超作品 / FAN CHAO　↗</span></figcaption></figure><figure><button class="image-open" data-image="assets/fanchao/competition-white.jpg" aria-label="放大查看：白色机能系列 · 比赛效果图"><img draggable="false" src="assets/fanchao/competition-white.jpg" alt="范超设计作品：白色机能系列 · 比赛效果图" width="1536" height="1086" loading="lazy" decoding="async"></button><figcaption>白色机能系列 · 比赛效果图<span>范超作品 / FAN CHAO　↗</span></figcaption></figure><figure><button class="image-open" data-image="assets/fanchao/competition-layered.jpg" aria-label="放大查看：浅色层叠系列 · 比赛效果图"><img draggable="false" src="assets/fanchao/competition-layered.jpg" alt="范超设计作品：浅色层叠系列 · 比赛效果图" width="1920" height="1358" loading="lazy" decoding="async"></button><figcaption>浅色层叠系列 · 比赛效果图<span>范超作品 / FAN CHAO　↗</span></figcaption></figure><figure><button class="image-open" data-image="assets/fanchao/competition-sketch.jpg" aria-label="放大查看：灰褐色系列 · 设计效果图"><img draggable="false" src="assets/fanchao/competition-sketch.jpg" alt="范超设计作品：灰褐色系列 · 设计效果图" width="707" height="287" loading="lazy" decoding="async"></button><figcaption>灰褐色系列 · 设计效果图<span>范超作品 / FAN CHAO　↗</span></figcaption></figure></div><div class="guest-controls"><button type="button" data-prev aria-label="上一组作品" aria-controls="fan-board-track">←</button><span data-position aria-live="off">1 / 6</span><button type="button" data-next aria-label="下一组作品" aria-controls="fan-board-track">→</button><button type="button" data-auto aria-label="暂停自动切换">暂停自动切换</button></div></div>
-    <div class="sub-head"><div><div class="kicker">RUNWAY SELECTION / 秀场作品精选</div><h3>范超 · 秀场作品</h3></div><p>12套成衣造型 · 左右滑动 · 点击放大</p></div>
+    <div class="sub-head"><div><div class="kicker">RUNWAY SELECTION / 秀场作品精选</div><h3>范超 · 秀场作品</h3></div><p>12套成衣造型</p></div>
     <div class="guest-carousel runway-wrap" data-carousel aria-label="范超 · 秀场作品"><div class="guest-track runway" id="fan-runway-track" tabindex="0" aria-label="左右滑动浏览范超 · 秀场作品"><figure><button class="image-open" data-image="assets/fanchao/runway-01.jpg" aria-label="放大查看：立体肩部与层次搭配"><img draggable="false" src="assets/fanchao/runway-01.jpg" alt="范超设计作品：立体肩部与层次搭配" width="1024" height="1536" loading="lazy" decoding="async"></button><figcaption>立体肩部与层次搭配<span>范超作品 / FAN CHAO　↗</span></figcaption></figure><figure><button class="image-open" data-image="assets/fanchao/runway-02.jpg" aria-label="放大查看：多材质拼接与表面肌理"><img draggable="false" src="assets/fanchao/runway-02.jpg" alt="范超设计作品：多材质拼接与表面肌理" width="1024" height="1536" loading="lazy" decoding="async"></button><figcaption>多材质拼接与表面肌理<span>范超作品 / FAN CHAO　↗</span></figcaption></figure><figure><button class="image-open" data-image="assets/fanchao/runway-03.jpg" aria-label="放大查看：腰部结构与流苏细节"><img draggable="false" src="assets/fanchao/runway-03.jpg" alt="范超设计作品：腰部结构与流苏细节" width="1024" height="1536" loading="lazy" decoding="async"></button><figcaption>腰部结构与流苏细节<span>范超作品 / FAN CHAO　↗</span></figcaption></figure><figure><button class="image-open" data-image="assets/fanchao/runway-04.jpg" aria-label="放大查看：立体花卉与蓝色造型"><img draggable="false" src="assets/fanchao/runway-04.jpg" alt="范超设计作品：立体花卉与蓝色造型" width="1025" height="1536" loading="lazy" decoding="async"></button><figcaption>立体花卉与蓝色造型<span>范超作品 / FAN CHAO　↗</span></figcaption></figure><figure><button class="image-open" data-image="assets/fanchao/runway-05.jpg" aria-label="放大查看：夸张袖型与抽褶结构"><img draggable="false" src="assets/fanchao/runway-05.jpg" alt="范超设计作品：夸张袖型与抽褶结构" width="1024" height="1536" loading="lazy" decoding="async"></button><figcaption>夸张袖型与抽褶结构<span>范超作品 / FAN CHAO　↗</span></figcaption></figure><figure><button class="image-open" data-image="assets/fanchao/runway-06.jpg" aria-label="放大查看：酒红色层次与花卉装饰"><img draggable="false" src="assets/fanchao/runway-06.jpg" alt="范超设计作品：酒红色层次与花卉装饰" width="1400" height="2100" loading="lazy" decoding="async"></button><figcaption>酒红色层次与花卉装饰<span>范超作品 / FAN CHAO　↗</span></figcaption></figure><figure><button class="image-open" data-image="assets/fanchao/runway-07.jpg" aria-label="放大查看：黑色长外套与领部层次"><img draggable="false" src="assets/fanchao/runway-07.jpg" alt="范超设计作品：黑色长外套与领部层次" loading="lazy" decoding="async"></button><figcaption>黑色长外套与领部层次<span>范超作品 / FAN CHAO　↗</span></figcaption></figure><figure><button class="image-open" data-image="assets/fanchao/runway-08.jpg" aria-label="放大查看：紫色外套与花卉装饰"><img draggable="false" src="assets/fanchao/runway-08.jpg" alt="范超设计作品：紫色外套与花卉装饰" loading="lazy" decoding="async"></button><figcaption>紫色外套与花卉装饰<span>范超作品 / FAN CHAO　↗</span></figcaption></figure><figure><button class="image-open" data-image="assets/fanchao/runway-09.jpg" aria-label="放大查看：深色长外套与不对称搭配"><img draggable="false" src="assets/fanchao/runway-09.jpg" alt="范超设计作品：深色长外套与不对称搭配" loading="lazy" decoding="async"></button><figcaption>深色长外套与不对称搭配<span>范超作品 / FAN CHAO　↗</span></figcaption></figure><figure><button class="image-open" data-image="assets/fanchao/runway-10.jpg" aria-label="放大查看：深色套装与图案表达"><img draggable="false" src="assets/fanchao/runway-10.jpg" alt="范超设计作品：深色套装与图案表达" loading="lazy" decoding="async"></button><figcaption>深色套装与图案表达<span>范超作品 / FAN CHAO　↗</span></figcaption></figure><figure><button class="image-open" data-image="assets/fanchao/runway-11.jpg" aria-label="放大查看：浅色套装与花卉细节"><img draggable="false" src="assets/fanchao/runway-11.jpg" alt="范超设计作品：浅色套装与花卉细节" loading="lazy" decoding="async"></button><figcaption>浅色套装与花卉细节<span>范超作品 / FAN CHAO　↗</span></figcaption></figure><figure><button class="image-open" data-image="assets/fanchao/runway-12.jpg" aria-label="放大查看：紫色男装与装饰细节"><img draggable="false" src="assets/fanchao/runway-12.jpg" alt="范超设计作品：紫色男装与装饰细节" loading="lazy" decoding="async"></button><figcaption>紫色男装与装饰细节<span>范超作品 / FAN CHAO　↗</span></figcaption></figure></div><div class="guest-controls"><button type="button" data-prev aria-label="上一组作品" aria-controls="fan-runway-track">←</button><span data-position aria-live="off">1 / 3</span><button type="button" data-next aria-label="下一组作品" aria-controls="fan-runway-track">→</button><button type="button" data-auto aria-label="暂停自动切换">暂停自动切换</button></div></div>
   </div>
   <div id="zhongliwen-works" aria-label="钟丽雯作品展示">
-    <div class="sub-head"><div><div class="kicker">FASHION ILLUSTRATION / 服装效果图</div><h3>钟丽雯 · 服装效果图</h3></div><p>4组大赛效果图 · 左右滑动 · 点击放大</p></div>
+    <div class="sub-head"><div><div class="kicker">FASHION ILLUSTRATION / 服装效果图</div><h3>钟丽雯 · 服装效果图</h3></div><p>4组大赛效果图</p></div>
     <div class="guest-carousel boards-wrap" data-carousel aria-label="钟丽雯 · 服装效果图"><div class="guest-track boards" id="zly-board-track" tabindex="0" aria-label="左右滑动浏览钟丽雯 · 服装效果图"><figure><button class="image-open" data-image="assets/zhongliwen/board-lingshe.jpg" aria-label="放大查看：灵蛇 · 效果图"><img draggable="false" src="assets/zhongliwen/board-lingshe.jpg" alt="钟丽雯设计作品：灵蛇 · 效果图" width="1264" height="894" loading="lazy" decoding="async"></button><figcaption>灵蛇 · 效果图<span>钟丽雯作品 / ZHONG LIWEN　↗</span></figcaption></figure><figure><button class="image-open" data-image="assets/zhongliwen/board-xiaoyao.jpg" aria-label="放大查看：自逍遥 · 效果图"><img draggable="false" src="assets/zhongliwen/board-xiaoyao.jpg" alt="钟丽雯设计作品：自逍遥 · 效果图" width="1179" height="839" loading="lazy" decoding="async"></button><figcaption>自逍遥 · 效果图<span>钟丽雯作品 / ZHONG LIWEN　↗</span></figcaption></figure><figure><button class="image-open" data-image="assets/zhongliwen/board-dalang-white.jpg" aria-label="放大查看：大浪杯 · 白色系列效果图"><img draggable="false" src="assets/zhongliwen/board-dalang-white.jpg" alt="钟丽雯设计作品：大浪杯 · 白色系列效果图" width="1264" height="894" loading="lazy" decoding="async"></button><figcaption>大浪杯 · 白色系列效果图<span>钟丽雯作品 / ZHONG LIWEN　↗</span></figcaption></figure><figure><button class="image-open" data-image="assets/zhongliwen/board-liangshan.jpg" aria-label="放大查看：寻找凉山里的故事 · 常熟杯"><img draggable="false" src="assets/zhongliwen/board-liangshan.jpg" alt="钟丽雯设计作品：寻找凉山里的故事 · 常熟杯" width="828" height="584" loading="lazy" decoding="async"></button><figcaption>寻找凉山里的故事 · 常熟杯<span>钟丽雯作品 / ZHONG LIWEN　↗</span></figcaption></figure></div><div class="guest-controls"><button type="button" data-prev aria-label="上一组作品" aria-controls="zly-board-track">←</button><span data-position aria-live="off">1 / 4</span><button type="button" data-next aria-label="下一组作品" aria-controls="zly-board-track">→</button><button type="button" data-auto aria-label="暂停自动切换">暂停自动切换</button></div></div>
-    <div class="sub-head"><div><div class="kicker">RUNWAY / 虎门杯 · 大浪杯</div><h3>钟丽雯 · 从效果图到成衣</h3></div><p>8套秀场造型 · 左右滑动 · 点击放大</p></div>
+    <div class="sub-head"><div><div class="kicker">RUNWAY / 虎门杯 · 大浪杯</div><h3>钟丽雯 · 从效果图到成衣</h3></div><p>8套秀场造型</p></div>
     <div class="guest-carousel runway-wrap" data-carousel aria-label="钟丽雯 · 秀场作品"><div class="guest-track runway" id="zly-runway-track" tabindex="0" aria-label="左右滑动浏览钟丽雯 · 秀场作品"><figure><button class="image-open" data-image="assets/zhongliwen/humen-01.jpg" aria-label="放大查看：虎门杯金奖系列 · LOOK 01"><img draggable="false" src="assets/zhongliwen/humen-01.jpg" alt="钟丽雯设计作品：虎门杯金奖系列 · LOOK 01" width="1066" height="1600" loading="lazy" decoding="async"></button><figcaption>虎门杯金奖系列 · LOOK 01<span>钟丽雯作品 / ZHONG LIWEN　↗</span></figcaption></figure><figure><button class="image-open" data-image="assets/zhongliwen/humen-02.jpg" aria-label="放大查看：虎门杯金奖系列 · LOOK 02"><img draggable="false" src="assets/zhongliwen/humen-02.jpg" alt="钟丽雯设计作品：虎门杯金奖系列 · LOOK 02" width="1066" height="1600" loading="lazy" decoding="async"></button><figcaption>虎门杯金奖系列 · LOOK 02<span>钟丽雯作品 / ZHONG LIWEN　↗</span></figcaption></figure><figure><button class="image-open" data-image="assets/zhongliwen/humen-03.jpg" aria-label="放大查看：虎门杯金奖系列 · LOOK 03"><img draggable="false" src="assets/zhongliwen/humen-03.jpg" alt="钟丽雯设计作品：虎门杯金奖系列 · LOOK 03" width="1066" height="1600" loading="lazy" decoding="async"></button><figcaption>虎门杯金奖系列 · LOOK 03<span>钟丽雯作品 / ZHONG LIWEN　↗</span></figcaption></figure><figure><button class="image-open" data-image="assets/zhongliwen/humen-04.jpg" aria-label="放大查看：虎门杯金奖系列 · LOOK 04"><img draggable="false" src="assets/zhongliwen/humen-04.jpg" alt="钟丽雯设计作品：虎门杯金奖系列 · LOOK 04" width="1066" height="1600" loading="lazy" decoding="async"></button><figcaption>虎门杯金奖系列 · LOOK 04<span>钟丽雯作品 / ZHONG LIWEN　↗</span></figcaption></figure><figure><button class="image-open" data-image="assets/zhongliwen/humen-05.jpg" aria-label="放大查看：虎门杯金奖系列 · LOOK 05"><img draggable="false" src="assets/zhongliwen/humen-05.jpg" alt="钟丽雯设计作品：虎门杯金奖系列 · LOOK 05" width="1066" height="1600" loading="lazy" decoding="async"></button><figcaption>虎门杯金奖系列 · LOOK 05<span>钟丽雯作品 / ZHONG LIWEN　↗</span></figcaption></figure><figure><button class="image-open" data-image="assets/zhongliwen/dalang-01.jpg" aria-label="放大查看：大浪杯十佳 · 白色系列 01"><img draggable="false" src="assets/zhongliwen/dalang-01.jpg" alt="钟丽雯设计作品：大浪杯十佳 · 白色系列 01" width="960" height="1440" loading="lazy" decoding="async"></button><figcaption>大浪杯十佳 · 白色系列 01<span>钟丽雯作品 / ZHONG LIWEN　↗</span></figcaption></figure><figure><button class="image-open" data-image="assets/zhongliwen/dalang-02.jpg" aria-label="放大查看：大浪杯十佳 · 白色系列 02"><img draggable="false" src="assets/zhongliwen/dalang-02.jpg" alt="钟丽雯设计作品：大浪杯十佳 · 白色系列 02" width="960" height="1440" loading="lazy" decoding="async"></button><figcaption>大浪杯十佳 · 白色系列 02<span>钟丽雯作品 / ZHONG LIWEN　↗</span></figcaption></figure><figure><button class="image-open" data-image="assets/zhongliwen/dalang-03.jpg" aria-label="放大查看：大浪杯十佳 · 白色系列 03"><img draggable="false" src="assets/zhongliwen/dalang-03.jpg" alt="钟丽雯设计作品：大浪杯十佳 · 白色系列 03" width="1066" height="1600" loading="lazy" decoding="async"></button><figcaption>大浪杯十佳 · 白色系列 03<span>钟丽雯作品 / ZHONG LIWEN　↗</span></figcaption></figure></div><div class="guest-controls"><button type="button" data-prev aria-label="上一组作品" aria-controls="zly-runway-track">←</button><span data-position aria-live="off">1 / 3</span><button type="button" data-next aria-label="下一组作品" aria-controls="zly-runway-track">→</button><button type="button" data-auto aria-label="暂停自动切换">暂停自动切换</button></div></div>
   </div>
   <p style="margin-top:34px"><a class="pill" href="#contact">咨询第15期课程安排 ↗</a></p>
@@ -828,10 +869,9 @@ document.querySelectorAll('[data-carousel]').forEach(carousel=>{
   </div>
   <div class="stats" id="format" aria-label="授课方式"><div><strong>6</strong><small>天系统课程<br>每期6天 · 系列项目贯穿始终</small></div><div><strong>15</strong><small>小时创作实践<br>每晚19:00—21:30 · 每天2.5小时</small></div><div><strong class="cn">一年</strong><small>课程回放有效期<br>按自己的进度复习操作与方法</small></div><div><strong class="cn">每月两期</strong><small>腾讯会议直播授课<br>老生可以持续跟课</small></div></div>
   <p class="notice">第15期现已开放报名，具体开课日期另行公布。</p>
-  <div class="sub-head"><div><div class="kicker">FORM &amp; TEXTURE</div><h3>廓形与材质的系列表达</h3></div><p>讲师作品 / LI DESHENG · 点击图片放大</p></div>
+  <div class="sub-head"><div><div class="kicker">FORM &amp; TEXTURE</div><h3>廓形与材质的系列表达</h3></div><p>讲师作品 / LI DESHENG</p></div>
   <div class="gallery4 g3"><figure><button class="image-open" data-image="assets/fashion-deconstruction-glass-20261024.jpg?v=20261025-hands" aria-label="放大查看：蓝灰解构 · 透明空间"><img draggable="false" loading="lazy" decoding="async" src="assets/fashion-deconstruction-glass-20261024.jpg?v=20261025-hands" alt="李德胜作品：蓝灰解构 · 透明空间" width="896" height="1344"></button><figcaption>蓝灰解构 · 透明空间</figcaption></figure><figure><button class="image-open" data-image="assets/fashion-deconstruction-ice-20261024.jpg" aria-label="放大查看：蓝灰解构 · 冰川场景"><img draggable="false" loading="lazy" decoding="async" src="assets/fashion-deconstruction-ice-20261024.jpg" alt="李德胜作品：蓝灰解构 · 冰川场景" width="1024" height="1536"></button><figcaption>蓝灰解构 · 冰川场景</figcaption></figure><figure><button class="image-open" data-image="assets/fashion-deconstruction-studio-20261024.jpg" aria-label="放大查看：条纹层叠 · 造型表达"><img draggable="false" loading="lazy" decoding="async" src="assets/fashion-deconstruction-studio-20261024.jpg" alt="李德胜作品：条纹层叠 · 造型表达" width="896" height="1344"></button><figcaption>条纹层叠 · 造型表达</figcaption></figure></div>
-  <div class="swipe-hint"><span>左右滑动浏览 3 幅作品</span><span>→</span></div>
-</section>
+  </section>
 
 <!-- 03 THE WORK -->
 <section class="chapter page" id="works" aria-labelledby="works-title">
@@ -840,7 +880,7 @@ document.querySelectorAll('[data-carousel]').forEach(carousel=>{
   <div id="competition">
     <div class="sub-head first"><div><div class="kicker">Competition / 比赛效果图与提案表达</div><h3>让系列设计，成为完整的参赛提案。</h3></div><p>围绕主题、系列感与版面表达，学习如何组织比赛效果图。以下为讲师系列作品，用于展示参赛提案可参考的表达方式。</p></div>
     <div class="series"><figure><button class="image-open" data-image="assets/afterbeing-collection-20261024.jpg" aria-label="放大查看：AFTERBEING · 系列效果图"><img draggable="false" src="assets/afterbeing-collection-20261024.jpg" width="1440" height="927" alt="AFTERBEING · 系列效果图" loading="lazy" decoding="async"></button><figcaption class="gal-cap"><h4>AFTERBEING · 系列效果图</h4><p>以黑色调贯穿系列，通过廓形、流苏与结构变化建立款式节奏。</p></figcaption></figure><figure><button class="image-open" data-image="assets/desert-collection-20261024.jpg" aria-label="放大查看：概念系列 · 场景化表达"><img draggable="false" src="assets/desert-collection-20261024.jpg" width="1536" height="864" alt="概念系列 · 场景化表达" loading="lazy" decoding="async"></button><figcaption class="gal-cap"><h4>概念系列 · 场景化表达</h4><p>围绕统一色彩与材质语言，呈现服装与环境之间的视觉关系。</p></figcaption></figure><figure><button class="image-open" data-image="assets/layered-collection-20261024.jpg" aria-label="放大查看：层叠系列 · 整体造型"><img draggable="false" src="assets/layered-collection-20261024.jpg" width="1491" height="1055" alt="层叠系列 · 整体造型" loading="lazy" decoding="async"></button><figcaption class="gal-cap"><h4>层叠系列 · 整体造型</h4><p>通过叠搭、纹样与色彩呼应，呈现完整系列的设计语言。</p></figcaption></figure><figure><button class="image-open" data-image="../work-26.jpg" aria-label="放大查看：MORPHOLOGY · 形态研究"><img draggable="false" src="../work-26.jpg" width="1206" height="872" alt="MORPHOLOGY · 形态研究" loading="lazy" decoding="async"></button><figcaption class="gal-cap"><h4>MORPHOLOGY · 形态研究</h4><p>将设计概念转化为成组服装，练习系列统筹与视觉叙事。</p></figcaption></figure></div>
-    <div class="sub-head"><div><div class="kicker">Design expression / 单款效果图</div><h3>从系列整体，到单款的细节表达。</h3></div><p>观察廓形层次、图案分布与材质搭配。点击图片可放大。</p></div>
+    <div class="sub-head"><div><div class="kicker">Design expression / 单款效果图</div><h3>从系列整体，到单款的细节表达。</h3></div><p>观察廓形层次、图案分布与材质搭配。</p></div>
     <div class="guest-carousel single-look" data-carousel aria-label="单款细节效果图轮播"><div class="guest-track single-look-track" id="single-look-track" tabindex="0" aria-label="左右滑动浏览单款细节效果图"><figure><button class="image-open" data-image="assets/layered-look-01-20261024.jpg" aria-label="放大查看：单款 01 · 几何层叠"><img draggable="false" src="assets/layered-look-01-20261024.jpg" width="1024" height="1536" alt="单款 01 · 几何层叠" loading="lazy" decoding="async"></button><figcaption class="gal-cap"><h4>单款 01 · 几何层叠</h4><p>几何分割、折叠层次与黑白灰纹样的组合。</p></figcaption></figure><figure><button class="image-open" data-image="assets/layered-look-02-20261024.jpg" aria-label="放大查看：单款 02 · 垂坠与包裹"><img draggable="false" src="assets/layered-look-02-20261024.jpg" width="1024" height="1536" alt="单款 02 · 垂坠与包裹" loading="lazy" decoding="async"></button><figcaption class="gal-cap"><h4>单款 02 · 垂坠与包裹</h4><p>米白与灰绿色之间的层次、垂坠与材质对比。</p></figcaption></figure><figure><button class="image-open" data-image="assets/layered-look-03-20261024.jpg" aria-label="放大查看：单款 03 · 纹样与拼接"><img draggable="false" src="assets/layered-look-03-20261024.jpg" width="1024" height="1536" alt="单款 03 · 纹样与拼接" loading="lazy" decoding="async"></button><figcaption class="gal-cap"><h4>单款 03 · 纹样与拼接</h4><p>花卉纹样、色块与不对称结构的协调表达。</p></figcaption></figure></div><div class="guest-controls"><button type="button" data-prev aria-label="上一组作品" aria-controls="single-look-track">←</button><span data-position aria-live="off">1 / 3</span><button type="button" data-next aria-label="下一组作品" aria-controls="single-look-track">→</button><button type="button" data-auto aria-label="暂停自动切换">暂停自动切换</button></div></div>
     <div class="chips"><span>主题分析</span><span>系列效果图</span><span>款式与细节</span><span>面料与色彩</span><span>提案排版</span></div>
     <p class="label">讲师作品 / LI DESHENG · 此处展示设计表达示例；具体参赛需按各赛事要求整理材料。</p>
@@ -1128,7 +1168,7 @@ document.addEventListener('dragstart',event=>{
     };tick();
   }
   const ko=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){scramble(e.target);ko.unobserve(e.target)}}),{threshold:.6});
-  document.querySelectorAll('.kicker,.cover-en,.supp-issue').forEach(k=>{if(!k.children.length)ko.observe(k)});
+  
 
   /* 4. stats count-up */
   const so=new IntersectionObserver(es=>es.forEach(e=>{
@@ -1143,7 +1183,7 @@ document.addEventListener('dragstart',event=>{
   const go=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const t=e.target;t.classList.remove('glitch-on');void t.offsetWidth;t.classList.add('glitch-on')}}),{threshold:.5});
   document.querySelectorAll('.ch-title,.contents h2,.schedule-side h2,.contact h2,.pull h3').forEach(h=>go.observe(h));
   const ct=document.querySelector('.cover-title');
-  if(ct)setInterval(()=>{if(document.hidden)return;ct.classList.remove('glitch-on');void ct.offsetWidth;ct.classList.add('glitch-on')},4200);
+  
   document.addEventListener('animationend',e=>{if(e.animationName==='glitch')e.target.classList.remove('glitch-on')});
 
   /* 6. scroll: progress bar, parallax numbers, marquee skew */
@@ -1198,6 +1238,105 @@ document.addEventListener('dragstart',event=>{
   let prev=performance.now();
   (function loop(now){const dt=Math.min(.05,(now-prev)/1000);prev=now;
     sw.forEach(o=>{o.w+=(-o.a*38-o.w*3.2)*dt;o.a+=o.w*dt;o.el.style.transform=Math.abs(o.a)>.01?`rotate(${o.a.toFixed(2)}deg)`:''});
+    requestAnimationFrame(loop)})(prev);
+})();
+</script>
+<script>
+/* hanging fabric: each new look is printed on a cloth pinned to the rod — grab and pull it */
+(()=>{
+  const row=document.querySelector('.rack-row');if(!row)return;
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const NX=13,NY=19,NP=NX*NY;
+  const VS='attribute vec3 p;attribute vec3 n;attribute vec2 uv;uniform vec2 S;varying vec2 v;varying vec3 nn;varying float d;void main(){float k=1.0+p.z/1400.0;vec2 q=(p.xy-S*.5)*k+S*.5;gl_Position=vec4(q.x/S.x*2.0-1.0,1.0-q.y/S.y*2.0,-p.z/2000.0,1.0);v=uv;nn=n;d=p.z;}';
+  const FS='precision mediump float;uniform sampler2D t;varying vec2 v;varying vec3 nn;varying float d;void main(){vec3 N=normalize(nn);if(!gl_FrontFacing)N=-N;vec3 L=normalize(vec3(-.35,-.55,1.));float df=max(dot(N,L),0.);float sh=.52+.52*df+.05*pow(max(dot(N,normalize(L+vec3(0,0,1))),0.),24.);vec4 c=texture2D(t,v);if(!gl_FrontFacing)c.rgb=mix(c.rgb,vec3(.86,.87,.88),.75);gl_FragColor=vec4(c.rgb*sh,1.);}';
+  const idx=[];for(let j=0;j<NY-1;j++)for(let i=0;i<NX-1;i++){const a=j*NX+i,b=a+1,c=a+NX,e=c+1;idx.push(a,c,b,b,c,e)}
+  const uvs=new Float32Array(NP*2);for(let j=0;j<NY;j++)for(let i=0;i<NX;i++){uvs[(j*NX+i)*2]=i/(NX-1);uvs[(j*NX+i)*2+1]=j/(NY-1)}
+  const cloths=[];
+  function make(fab){
+    const img=fab.querySelector('img'),cv=document.createElement('canvas');fab.appendChild(cv);
+    let gl;try{gl=cv.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:true});}catch(e){}
+    if(!gl){cv.remove();return null}
+    const sh=(t,src)=>{const x=gl.createShader(t);gl.shaderSource(x,src);gl.compileShader(x);return x};
+    const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);
+    if(!gl.getProgramParameter(pr,gl.LINK_STATUS)){cv.remove();return null}
+    gl.useProgram(pr);const uS=gl.getUniformLocation(pr,'S');
+    const buf=(name,size,data,usage)=>{const b=gl.createBuffer(),l=gl.getAttribLocation(pr,name);gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,data,usage);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,size,gl.FLOAT,false,0,0);return b};
+    const pos=new Float32Array(NP*3),prv=new Float32Array(NP*3),nor=new Float32Array(NP*3),home=new Float32Array(NP*2);
+    const bP=buf('p',3,pos,gl.DYNAMIC_DRAW),bN=buf('n',3,nor,gl.DYNAMIC_DRAW);buf('uv',2,uvs,gl.STATIC_DRAW);
+    const bi=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,bi);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(idx),gl.STATIC_DRAW);
+    const tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);
+    [[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]].forEach(([k,v])=>gl.texParameteri(gl.TEXTURE_2D,k,v));
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([236,238,240,255]));
+    gl.enable(gl.DEPTH_TEST);
+    const C={fab,cv,gl,pos,prv,grab:-1,gx:0,gy:0,t:Math.random()*9,w:0,h:0,W:0,H:0,ox:0,oy:0,cons:null,rest:null,vis:true,mx:-1e4,my:-1e4,pmx:0,pmy:0,
+      setTex(){const up=()=>{try{gl.bindTexture(gl.TEXTURE_2D,tex);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);
+        // power-of-two-free texture: draw to a canvas first so cross-browser upload is safe
+        gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);fab.classList.add('gl')}catch(e){}};
+        if(img.complete&&img.naturalWidth)up();else img.addEventListener('load',up,{once:true})},
+      size(){const r=fab.querySelector('.fab-open').getBoundingClientRect();C.w=r.width;C.h=r.width*1.5;
+        C.ox=Math.round(C.w*.35);C.oy=12;C.W=Math.round(C.w+2*C.ox);C.H=Math.round(C.h+C.oy+C.h*.35);
+        const dpr=Math.min(devicePixelRatio||1,2);cv.width=Math.round(C.W*dpr);cv.height=Math.round(C.H*dpr);
+        Object.assign(cv.style,{left:-C.ox+'px',top:-C.oy+'px',width:C.W+'px',height:C.H+'px'});gl.viewport(0,0,cv.width,cv.height);
+        const L=[],R=[],S=[],P=pos;
+        for(let j=0;j<NY;j++)for(let i=0;i<NX;i++){const n=j*NX+i,k=n*3;P[k]=home[n*2]=C.ox+i/(NX-1)*C.w;P[k+1]=home[n*2+1]=C.oy+j/(NY-1)*C.h;P[k+2]=0}
+        prv.set(P);
+        const add=(a,b,s)=>{L.push(a,b);S.push(s);R.push(Math.hypot(P[a*3]-P[b*3],P[a*3+1]-P[b*3+1]))};
+        for(let j=0;j<NY;j++)for(let i=0;i<NX;i++){const a=j*NX+i;if(i<NX-1)add(a,a+1,1);if(j<NY-1)add(a,a+NX,1);if(i<NX-1&&j<NY-1){add(a,a+NX+1,.5);add(a+1,a+NX,.5)}if(i<NX-2)add(a,a+2,.18);if(j<NY-2)add(a,a+2*NX,.18)}
+        C.cons=new Int32Array(L);C.rest=new Float32Array(R);C.stf=new Float32Array(S)},
+      step(dt){const P=pos,Q=prv,g=900*dt*dt;C.t+=dt;const t=C.t,wk=reduce?0:1;
+        for(let n=NX;n<NP;n++){const k=n*3,x=P[k],y=P[k+1],z=P[k+2];
+          const wind=(Math.sin(t*1.1+y*.012+x*.006)*.6+Math.sin(t*1.9+x*.02)*.4)*wk*16*dt*dt;
+          const vx=(x-Q[k])*.97,vy=(y-Q[k+1])*.97,vz=(z-Q[k+2])*.97;Q[k]=x;Q[k+1]=y;Q[k+2]=z;
+          P[k]=x+vx;P[k+1]=y+vy+g;P[k+2]=z+vz+wind*40;
+          // gentle pull back to the flat hanging shape so it always settles neatly
+          P[k]+=(home[n*2]-P[k])*.004;P[k+2]*=.996}
+        for(let n=0;n<NX;n++){const k=n*3;P[k]=Q[k]=home[n*2];P[k+1]=Q[k+1]=home[n*2+1];P[k+2]=Q[k+2]=0}
+        const hold=()=>{if(C.grab>=0){const k=C.grab*3;P[k]=C.gx;P[k+1]=C.gy;P[k+2]=40}};hold();
+        const cs=C.cons,rs=C.rest,st=C.stf;
+        for(let it=0;it<6;it++){for(let c=0,m=rs.length;c<m;c++){const a=cs[c*2],b=cs[c*2+1],ka=a*3,kb=b*3;
+          const dx=P[kb]-P[ka],dy=P[kb+1]-P[ka+1],dz=P[kb+2]-P[ka+2],d=Math.sqrt(dx*dx+dy*dy+dz*dz)||1e-6;
+          let f=(d-rs[c])/d*.5*st[c];const pa=a<NX||a===C.grab,pb=b<NX||b===C.grab;if(pa&&pb)continue;if(pa||pb)f*=2;
+          if(!pa){P[ka]+=dx*f;P[ka+1]+=dy*f;P[ka+2]+=dz*f}if(!pb){P[kb]-=dx*f;P[kb+1]-=dy*f;P[kb+2]-=dz*f}}hold()}
+        for(let n=0;n<NP;n++){const k=n*3;if(P[k+2]<-60)P[k+2]=-60;if(P[k+1]>C.H-4)P[k+1]=C.H-4}},
+      brush(){if(C.grab>=0||C.mx<-9e3)return;const vx=C.mx-C.pmx,vy=C.my-C.pmy,sp=Math.hypot(vx,vy);C.pmx=C.mx;C.pmy=C.my;if(sp<1||sp>200)return;
+        for(let n=NX;n<NP;n++){const k=n*3,d=Math.hypot(pos[k]-C.mx,pos[k+1]-C.my);if(d>90)continue;const f=(1-d/90)*Math.min(sp,40);prv[k+2]-=f*.35;prv[k]-=vx*f*.012}},
+      draw(){const P=pos;
+        for(let j=0;j<NY;j++)for(let i=0;i<NX;i++){const k=(j*NX+i)*3,l=(j*NX+Math.max(i-1,0))*3,r=(j*NX+Math.min(i+1,NX-1))*3,u=(Math.max(j-1,0)*NX+i)*3,dn=(Math.min(j+1,NY-1)*NX+i)*3;
+          const ux=P[r]-P[l],uy=P[r+1]-P[l+1],uz=P[r+2]-P[l+2],vx=P[u]-P[dn],vy=P[u+1]-P[dn+1],vz=P[u+2]-P[dn+2];
+          let nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx;const L=Math.hypot(nx,ny,nz)||1;nor[k]=nx/L;nor[k+1]=-ny/L;nor[k+2]=Math.abs(nz)/L}
+        gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniform2f(uS,C.W,C.H);
+        gl.bindBuffer(gl.ARRAY_BUFFER,bP);gl.bufferData(gl.ARRAY_BUFFER,P,gl.DYNAMIC_DRAW);gl.bindBuffer(gl.ARRAY_BUFFER,bN);gl.bufferData(gl.ARRAY_BUFFER,nor,gl.DYNAMIC_DRAW);
+        gl.bindTexture(gl.TEXTURE_2D,tex);gl.drawElements(gl.TRIANGLES,idx.length,gl.UNSIGNED_SHORT,0)},
+      local(e){const r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]},
+      pick(x,y){let best=-1,bd=60*60;for(let n=NX;n<NP;n++){const k=n*3,d=(pos[k]-x)**2+(pos[k+1]-y)**2;if(d<bd){bd=d;best=n}}return best}};
+    C.size();C.setTex();return C;
+  }
+  [...row.querySelectorAll('.fabric')].forEach(f=>{const c=make(f);if(c)cloths.push(c)});
+  if(!cloths.length)return;
+  row.dataset.cur='拉扯';
+  // pointer: press near a fabric to grab it; a short tap opens the large preview
+  let act=null;
+  const which=e=>{let best=null,bd=1e9;cloths.forEach(c=>{const [x,y]=c.local(e);const n=c.pick(x,y);if(n>=0){const k=n*3,d=(c.pos[k]-x)**2+(c.pos[k+1]-y)**2;if(d<bd){bd=d;best={c,n,x,y}}}});return best};
+  row.addEventListener('pointerdown',e=>{if(e.button)return;const h=which(e);if(!h)return;
+    act={c:h.c,n:h.n,x0:e.clientX,y0:e.clientY,t0:performance.now(),moved:false,id:e.pointerId};
+    h.c.grab=h.n;h.c.gx=h.x;h.c.gy=h.y;row.classList.add('pulling');
+    if(e.pointerType==='mouse'){e.preventDefault();try{row.setPointerCapture(e.pointerId)}catch(_){}}});
+  row.addEventListener('pointermove',e=>{
+    cloths.forEach(c=>{const [x,y]=c.local(e);c.mx=x;c.my=y});
+    if(!act||e.pointerId!==act.id)return;const [x,y]=act.c.local(e);
+    if(Math.hypot(e.clientX-act.x0,e.clientY-act.y0)>6)act.moved=true;
+    act.c.gx=Math.max(4,Math.min(act.c.W-4,x));act.c.gy=Math.max(4,Math.min(act.c.H-4,y))});
+  const end=e=>{if(!act||e.pointerId!==act.id)return;const a=act;act=null;a.c.grab=-1;row.classList.remove('pulling');
+    if(e.type==='pointerup'&&!a.moved&&performance.now()-a.t0<450)a.c.fab.querySelector('.fab-open').click()};
+  row.addEventListener('pointerup',end);row.addEventListener('pointercancel',end);
+  row.addEventListener('pointerleave',()=>cloths.forEach(c=>{c.mx=c.my=-1e4}));
+  // the canvas sits above the button, so keyboard users still reach the button; block its native click from pointers
+  row.querySelectorAll('.fab-open').forEach(b=>b.addEventListener('pointerdown',e=>e.preventDefault()));
+  let vis=true;new IntersectionObserver(es=>{vis=es[0].isIntersecting}).observe(row);
+  let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>cloths.forEach(c=>c.size()),120)});
+  let prev=performance.now(),acc=0;
+  (function loop(now){const dt=Math.min(.05,(now-prev)/1000);prev=now;
+    if(vis&&!document.hidden){acc+=dt;let s=0;while(acc>=1/60&&s<3){cloths.forEach(c=>{c.brush();c.step(1/60)});acc-=1/60;s++}if(s===3)acc=0;cloths.forEach(c=>c.draw())}
     requestAnimationFrame(loop)})(prev);
 })();
 </script>
