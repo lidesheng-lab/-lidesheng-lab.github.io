@@ -780,6 +780,7 @@ body::before{display:none}
 .school-map.on .sm-pulse{opacity:.8}
 @media (prefers-reduced-motion:reduce){.sm-ring{animation:none}.sm-node,.sm-link{transition:none}}
 @media (max-width:760px){.sm-city{font-size:40px}.sm-sch{font-size:27px}.school-map svg{margin-inline:-6px;width:calc(100% + 12px)}}
+.op-film-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 </style>
 <!-- Independent image-save deterrents; not a substitute for embedded image watermarks. -->
 <style id="image-save-protection-v2">
@@ -1236,6 +1237,10 @@ document.addEventListener('dragstart',event=>{
   else document.addEventListener('WeixinJSBridgeReady',()=>{try{WeixinJSBridge.invoke('getNetworkType',{},kick)}catch{}kick()},{once:true});
   ['touchstart','pointerdown'].forEach(ev=>document.addEventListener(ev,kick,{once:true,capture:true,passive:true}));
   film.addEventListener('canplay',kick,{once:true});
+  /* fallback: if the browser still refuses to play video (WeChat iOS), swap in an animated WebP of the same film */
+  setTimeout(()=>{if(!film.paused&&film.currentTime>.05)return;
+    const st=film.parentElement,im=new Image();im.className='op-film-img';im.alt='';im.decoding='async';
+    im.src='assets/opening-film-15.webp';st.insertBefore(im,film.nextSibling)},600);
   film.addEventListener('timeupdate',()=>{if(Math.abs(bgv.currentTime-film.currentTime)>.25)bgv.currentTime=film.currentTime});
   film.playbackRate=bgv.playbackRate=1;
   panel.addEventListener('click',turn);
