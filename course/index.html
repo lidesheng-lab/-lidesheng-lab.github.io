@@ -1506,6 +1506,8 @@ document.addEventListener('dragstart',event=>{
   .op-load{bottom:14.5%;width:70%}
   .op-bgv{display:none}
 }
+#cohort14-opening.op-still .op-film{animation:op-drift 6s ease-out both}
+@keyframes op-drift{from{transform:scale(1.08) translate(0,0)}to{transform:scale(1.2) translate(-2%,-3%)}}
 @media(prefers-reduced-motion:reduce){#cohort14-opening *{animation:none!important}}
 </style>
 <script>
@@ -1524,18 +1526,32 @@ document.addEventListener('dragstart',event=>{
   addEventListener('pagehide',dismiss,{once:true});
   panel.showModal();
   try{sessionStorage.setItem(key,'1')}catch{}
-  const t0=performance.now();
+  /* WeChat on iOS blocks autoplay until its JS bridge is ready, and a play() call made before the file has data can be dropped:
+     keep asking (bridge ready, metadata/canplay, first touch) until the film actually plays. Progress follows the film once it runs;
+     if it never starts, the still frame drifts slowly (op-still) and the intro ends on the timer as before. */
+  const t0=performance.now(),useBg=getComputedStyle(bgv).display!=='none';let started=false;
+  const play=v=>{try{const p=v.play();if(p&&p.catch)p.catch(()=>{})}catch(_){}};
+  const kick=()=>{if(started||!panel.isConnected)return;play(film);if(useBg)play(bgv)};
+  film.addEventListener('playing',()=>{if(started)return;started=true;panel.classList.remove('op-still');clearTimeout(timer);
+    const left=((film.duration||5.67)-film.currentTime)*1000;timer=setTimeout(turn,Math.min(7000,Math.max(1200,left+150)))},{once:false});
+  film.addEventListener('ended',turn);
+  ['loadedmetadata','loadeddata','canplay'].forEach(e=>film.addEventListener(e,kick));
+  document.addEventListener('WeixinJSBridgeReady',kick,false);
+  if(window.WeixinJSBridge&&window.WeixinJSBridge.invoke)window.WeixinJSBridge.invoke('getNetworkType',{},kick);
+  panel.addEventListener('touchstart',kick,{passive:true});
+  film.playbackRate=bgv.playbackRate=1;kick();
+  const retry=setInterval(()=>{if(started||!panel.isConnected||performance.now()-t0>4000){clearInterval(retry);return}kick()},400);
+  setTimeout(()=>{if(!started)panel.classList.add('op-still')},1200);
   (function tick(){
-    const target=Math.min(1,(performance.now()-t0)/5300);shown+=(target-shown)*.3;
+    const el=performance.now()-t0,dur=film.duration||5.67;
+    const target=started?Math.max(shown,Math.min(1,film.currentTime/dur)):Math.min(1,el/5300);shown+=(target-shown)*.3;
     num.textContent=Math.round(shown*100)+'%';bar.style.transform=`scaleX(${shown.toFixed(3)})`;
-    if(shown<.995)raf=requestAnimationFrame(tick);else{num.textContent='100%';bar.style.transform='scaleX(1)';timer=setTimeout(turn,120)}
+    if(shown<.995&&panel.isConnected)raf=requestAnimationFrame(tick);else if(panel.isConnected){num.textContent='100%';bar.style.transform='scaleX(1)';if(!started)timer=setTimeout(turn,120)}
   })();
-  const play=v=>{const p=v.play();if(p&&p.catch)p.catch(()=>{})};
-  play(film);play(bgv);
-  film.addEventListener('timeupdate',()=>{if(Math.abs(bgv.currentTime-film.currentTime)>.25)bgv.currentTime=film.currentTime});
-  film.playbackRate=bgv.playbackRate=1;
+  film.addEventListener('timeupdate',()=>{if(useBg&&Math.abs(bgv.currentTime-film.currentTime)>.25)bgv.currentTime=film.currentTime});
   panel.addEventListener('click',turn);
   timer=setTimeout(turn,5700);
+  setTimeout(turn,9000);
 })();
 </script>
 
