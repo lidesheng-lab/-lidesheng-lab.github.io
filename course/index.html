@@ -696,6 +696,32 @@ body{background-image:none}
 .eb-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;border:1px solid var(--bk);border-top:0;padding:14px clamp(16px,2vw,26px);background:var(--bk);color:#fff;font:700 13px/1.4 var(--mono)}
 .eb-count b{font:900 22px/1 var(--grot);font-style:italic;margin:0 3px 0 8px}
 .eb-count b:first-child{margin-left:0}
+.ad-chat{overflow-y:auto!important;justify-content:flex-start!important;scrollbar-width:none;scroll-behavior:smooth;height:360px!important}
+.ad-chat::-webkit-scrollbar{display:none}
+.ad-chat>:first-child{margin-top:auto}
+.ad-pal{margin-top:10px;white-space:normal}
+.ad-pal-bar{display:flex;height:34px;border-radius:8px;overflow:hidden;animation:ad-in .5s ease both}
+.ad-pal-bar i{display:block}
+.ad-pal-list{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;margin-top:8px}
+.ad-pal-list span{display:grid;grid-template-columns:14px 1fr;column-gap:6px;align-items:center;font-size:12px;line-height:1.3}
+.ad-pal-list b{width:14px;height:14px;border-radius:4px;grid-row:1/3;box-shadow:inset 0 0 0 1px #fff2}
+.ad-pal-list em{font-style:normal;color:#fff;font-weight:700}
+.ad-pal-list small,.ad-sw small{font:600 10px/1.2 var(--mono);color:#8a9097}
+.ad-trend{margin-top:10px;white-space:normal}
+.ad-cap{font:700 10px/1 var(--mono);letter-spacing:.12em;color:#8a9097;margin:4px 0 8px}
+.ad-sw{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.ad-sw span{display:grid;gap:2px;animation:ad-in .45s ease both}
+.ad-sw b{display:block;height:38px;border-radius:7px;box-shadow:inset 0 0 0 1px #fff1}
+.ad-sw em{font-style:normal;font-weight:700;color:#fff;font-size:12px;line-height:1.3;margin-top:3px}
+.ad-sw i{font:700 10px/1.2 var(--grot);font-style:normal;color:#9aa0a6}
+.ad-sw i.up{color:#7fd38b}
+.ad-mix{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;margin-bottom:6px}
+.ad-mix-bar{display:flex;height:16px;border-radius:5px;overflow:hidden}
+.ad-mix-bar i{display:block}
+.ad-mix em{font-style:normal;font-size:11px;color:#c9cdd2;min-width:4.5em}
+@media (max-width:900px){.ad-chat{height:380px!important}}
+.ad-tabs{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none}.ad-tabs::-webkit-scrollbar{display:none}.ad-tabs button{flex:none}
+@media (max-width:420px){.ad-tabs{gap:5px!important;padding-left:12px!important;padding-right:12px!important}.ad-tabs button{padding:7px 9px!important;font-size:11.5px!important}}
 .bgm-credit{display:block;margin-top:8px;font:500 11px/1.5 var(--mono);opacity:.6;letter-spacing:.04em}
 
 /* ---- film demo: code-driven camera language ---- */
@@ -1289,7 +1315,7 @@ document.querySelectorAll('[data-carousel]').forEach(carousel=>{
       <div class="agent-demo" id="agent-demo" aria-label="设计智能体网站演示">
         <div class="ad-bar" aria-hidden="true"><i></i><i></i><i></i><span>my-studio.ai / agent　· 演示</span></div>
         <div class="ad-head"><span class="ad-av" aria-hidden="true">AI</span><div><b>我的设计工作室 · 智能助理</b><small>● 在线　已学习你的风格DNA</small></div></div>
-        <div class="ad-tabs" role="tablist"><button type="button" class="on">设计助理</button><button type="button">询单客服</button><button type="button">趋势调研</button></div>
+        <div class="ad-tabs" role="tablist"><button type="button" class="on">设计助理</button><button type="button">色彩趋势</button><button type="button">询单客服</button><button type="button">趋势调研</button></div>
         <div class="ad-chat" aria-live="off"></div>
         <div class="ad-input" aria-hidden="true"><span>输入你的需求…</span><b>发送</b></div>
       </div></article>
@@ -1333,7 +1359,7 @@ document.querySelectorAll('[data-carousel]').forEach(carousel=>{
   </div>
 </section>
 </main>
-<footer><span>LI DESHENG © 2026 / AI FASHION MASTERCLASS · ISSUE Nº15<small class="bgm-credit">背景音乐：埃里克·萨蒂《裸体歌舞》第一号 · Musopen 公有领域录音</small></span><a href="#top">回到顶部 ↑</a></footer>
+<footer><span>LI DESHENG © 2026 / AI FASHION MASTERCLASS · ISSUE Nº15<small class="bgm-credit">背景音乐：原创配乐《春日上新》</small></span><a href="#top">回到顶部 ↑</a></footer>
 
 <div class="enrol-bar" id="enrol-bar" aria-label="快速报名"><a class="pill" href="#curriculum">七天课表</a><a class="pill solid" href="#contact">咨询报名</a></div>
 
@@ -1800,34 +1826,46 @@ new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){m.classList
     requestAnimationFrame(tick)};
   if('IntersectionObserver' in window)new IntersectionObserver(es=>es.forEach(e=>{const was=vis;vis=e.isIntersecting;if(vis&&!was)go(i)}),{threshold:.25}).observe(r);else vis=true;
   go(0);requestAnimationFrame(tick)})();
-/* agent website demo: scripted conversations, typed out, looping through the three roles */
+/* agent website demo: scripted conversations, typed out, looping through the four roles */
 (()=>{const r=document.getElementById('agent-demo');if(!r)return;
   const chat=r.querySelector('.ad-chat'),tabs=[...r.querySelectorAll('.ad-tabs button')],reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const C=[{who:'你',q:'按我的风格DNA，出一组春夏胶囊系列方向，6款。',a:'好的。你的风格DNA：解构 · 渐变 · 运动廓形。\n主题：晨雾跑道\n色彩：雾白 / 石墨灰 / 柠檬黄点缀\n款式：短夹克、褶裥裹裙、阔腿工装裤、渐变长风衣…\n已生成6款线稿与配色，要导出成方案册吗？',imgs:['assets/newworks/look-01.jpg','assets/newworks/look-02.jpg','assets/newworks/look-04.jpg']},
+  const C=[{who:'你',q:'按我的风格DNA，出一组春夏胶囊系列方向，6款。',a:'好的。你的风格DNA：解构 · 渐变 · 运动廓形。\n主题：晨雾跑道\n款式：短夹克、褶裥裹裙、阔腿工装裤、渐变长风衣…\n配色方案如下，6款线稿已生成：',
+      pal:[['雾白','#ECEAE4',45],['冷银','#B9BEC4',22],['石墨灰','#4A4D52',23],['柠檬气泡','#E8E04A',10]],imgs:['assets/newworks/look-01.jpg','assets/newworks/look-02.jpg','assets/newworks/look-04.jpg']},
+    {who:'你',q:'分析一下明年春夏的流行色趋势，给我一组能直接用的色卡。',a:'春夏色彩关键词：清透、自然、带一点运动能量。\n暖调回暖，蓝绿更透气，高饱和色只做点缀。',
+      trend:[['晨光杏','#F2C6A0','↑ 升温'],['薄荷苏打','#A6DCC6','↑ 升温'],['天际蓝','#8DB6E2','↑ 升温'],['柠檬气泡','#F2E36A','↑ 点缀'],['珊瑚粉','#F08B7B','→ 平稳'],['石墨灰','#4A4D52','● 基础']],
+      mix:[[['#ECEAE4',60],['#8DB6E2',30],['#F2E36A',10],'清爽运动'],[['#F4EDE4',60],['#F2C6A0',30],['#F08B7B',10],'温柔度假'],[['#4A4D52',60],['#A6DCC6',30],['#F2E36A',10],'都市机能']]},
     {who:'客户',q:'这件渐变外套可以定制吗？多久能做好？',a:'可以定制。我先帮你记下尺码、面料偏好和数量，设计师会在24小时内给你报价和工期。\n方便留一个微信吗？设计师会直接联系你。'},
     {who:'你',q:'帮我整理下一季针织趋势，要放进企业提案。',a:'已整理3个方向：\n① 雕塑感立体针织\n② 半透明轻薄罗纹\n③ 运动拼接与功能细节\n每个方向附关键词、色卡和参考款，可直接放进提案。'}];
+  const mk=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
+  const toBottom=()=>{chat.scrollTop=chat.scrollHeight};
+  function palette(c){const w=mk('div','ad-pal');const bar=mk('div','ad-pal-bar');c.pal.forEach(([n,h,p])=>{const sw=mk('i');sw.style.background=h;sw.style.flex=p;bar.appendChild(sw)});w.appendChild(bar);
+    const ls=mk('div','ad-pal-list');c.pal.forEach(([n,h,p])=>{const it=mk('span');const d=mk('b');d.style.background=h;it.appendChild(d);it.appendChild(mk('em',null,n+'  '+p+'%'));it.appendChild(mk('small',null,h));ls.appendChild(it)});w.appendChild(ls);return w}
+  function trend(c){const w=mk('div','ad-trend');w.appendChild(mk('div','ad-cap','示例色卡 · SS 色彩趋势'));const g=mk('div','ad-sw');
+    c.trend.forEach(([n,h,t],i)=>{const it=mk('span');it.style.animationDelay=(i*.08)+'s';const d=mk('b');d.style.background=h;it.appendChild(d);it.appendChild(mk('em',null,n));it.appendChild(mk('small',null,h));it.appendChild(mk('i',t[0]==='↑'?'up':'',t));g.appendChild(it)});w.appendChild(g);
+    w.appendChild(mk('div','ad-cap','配色比例 60 / 30 / 10'));c.mix.forEach(m=>{const row=mk('div','ad-mix');const bar=mk('div','ad-mix-bar');m.slice(0,3).forEach(([h,p])=>{const x=mk('i');x.style.background=h;x.style.flex=p;bar.appendChild(x)});row.appendChild(bar);row.appendChild(mk('em',null,m[3]));w.appendChild(row)});return w}
   let run=0,cur=0,vis=false,timer=0;
   const wait=ms=>new Promise(res=>{timer=setTimeout(res,ms)});
   const el=(cls,label)=>{const d=document.createElement('div');d.className='ad-msg '+cls;const s=document.createElement('small');s.textContent=label;d.appendChild(s);chat.appendChild(d);return d};
   async function play(k){const id=++run;cur=k;tabs.forEach((t,j)=>t.classList.toggle('on',j===k));chat.textContent='';const c=C[k];
-    const u=el('u',c.who);u.appendChild(document.createTextNode(c.q));await wait(reduce?200:800);if(id!==run)return;
+    const u=el('u',c.who);u.appendChild(document.createTextNode(c.q));toBottom();await wait(reduce?200:800);if(id!==run)return;
     const ty=document.createElement('div');ty.className='ad-msg a ad-typing';ty.innerHTML='<i></i><i></i><i></i>';chat.appendChild(ty);await wait(reduce?200:1100);if(id!==run)return;ty.remove();
     const m=el('a','智能助理'),tx=document.createTextNode('');m.appendChild(tx);
-    if(reduce)tx.data=c.a;else for(let n=1;n<=c.a.length;n++){tx.data=c.a.slice(0,n);await wait(c.a[n-1]==='\n'?160:26);if(id!==run)return}
-    if(c.imgs){const g=document.createElement('div');g.className='ad-imgs';c.imgs.forEach(src=>{const im=document.createElement('img');im.src=src;im.alt='';im.setAttribute('data-wx-skip','');im.draggable=false;g.appendChild(im)});m.appendChild(g)}
-    await wait(4200);if(id!==run)return;if(vis)play((k+1)%C.length)}
+    if(reduce)tx.data=c.a;else for(let n=1;n<=c.a.length;n++){tx.data=c.a.slice(0,n);if(n%6===0)toBottom();await wait(c.a[n-1]==='\n'?160:26);if(id!==run)return}
+    if(c.pal){m.appendChild(palette(c));toBottom()}if(c.trend){m.appendChild(trend(c));toBottom()}
+    if(c.imgs){const g=document.createElement('div');g.className='ad-imgs';c.imgs.forEach(src=>{const im=document.createElement('img');im.src=src;im.alt='';im.setAttribute('data-wx-skip','');im.draggable=false;g.appendChild(im)});m.appendChild(g);toBottom()}
+    await wait(c.trend?6500:4200);if(id!==run)return;if(vis)play((k+1)%C.length)}
   tabs.forEach((t,j)=>t.addEventListener('click',()=>{clearTimeout(timer);play(j)}));
   if('IntersectionObserver' in window)new IntersectionObserver(es=>es.forEach(e=>{const was=vis;vis=e.isIntersecting;if(vis&&!was){clearTimeout(timer);play(cur)}}),{threshold:.3}).observe(r);else{vis=true;play(0)}
 })();
 </script>
-<audio id="bgm" src="assets/bgm-gymnopedie.mp3" loop preload="none" playsinline webkit-playsinline></audio>
+<audio id="bgm" src="assets/bgm-bright.mp3" loop preload="none" playsinline webkit-playsinline></audio>
 <script>
 /* background music: starts with the visitor's first tap (browsers block sound before that), toggle in the header, remembers "off" */
 (()=>{const a=document.getElementById('bgm'),b=document.getElementById('snd');if(!a||!b)return;
   let want=true,on=false,fadeT=0;try{want=localStorage.getItem('bgm')!=='off'}catch(_){}
   const set=v=>{on=v;b.classList.toggle('on',v);b.setAttribute('aria-pressed',v?'true':'false');b.title=v?'关闭背景音乐':'播放背景音乐'};
   const fade=(to,ms,done)=>{clearInterval(fadeT);const from=a.volume,t0=Date.now();fadeT=setInterval(()=>{const k=Math.min(1,(Date.now()-t0)/ms);try{a.volume=from+(to-from)*k}catch(_){}if(k>=1){clearInterval(fadeT);done&&done()}},40)};
-  const play=()=>{try{a.volume=0}catch(_){}const p=a.play();set(true);fade(1,2400);if(p&&p.catch)p.catch(()=>set(false));return p};
+  const play=()=>{try{a.volume=0}catch(_){}const p=a.play();set(true);fade(1,1200);if(p&&p.catch)p.catch(()=>set(false));return p};
   const stop=()=>{set(false);fade(0,350,()=>a.pause())};
   b.addEventListener('click',e=>{e.stopPropagation();if(on){want=false;try{localStorage.setItem('bgm','off')}catch(_){}stop()}else{want=true;try{localStorage.removeItem('bgm')}catch(_){}play()}});
   const evs=['touchend','pointerup','click','keydown'];
