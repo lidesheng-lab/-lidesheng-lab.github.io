@@ -697,6 +697,106 @@ body{background-image:none}
 .eb-count b{font:900 22px/1 var(--grot);font-style:italic;margin:0 3px 0 8px}
 .eb-count b:first-child{margin-left:0}
 
+/* ---- film demo: code-driven camera language ---- */
+.film-demo{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(20px,3vw,48px);align-items:center;margin-bottom:clamp(40px,5vw,72px)}
+.fd-screen{position:relative;aspect-ratio:16/9;background:#0b0c0e;overflow:hidden;color:#fff;isolation:isolate}
+.fd-shot{position:absolute;inset:0;opacity:0;transition:opacity .45s ease;overflow:hidden}
+.fd-shot.on{opacity:1;z-index:1}
+.fd-shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;transform-origin:50% 35%;will-change:transform;pointer-events:none}
+.fd-shot.s0,.fd-shot.s2{background:#f9f9f9}
+.fd-shot.s0 img,.fd-shot.s2 img{object-fit:contain;object-position:50% 50%;-webkit-mask-image:radial-gradient(ellipse 46% 60% at 50% 50%,#000 70%,transparent 100%);mask-image:radial-gradient(ellipse 46% 60% at 50% 50%,#000 70%,transparent 100%)}
+.fd-shot.on.s0 img{animation:fd-push 3.4s linear both}
+.fd-shot.s1 img{object-position:50% 18%;transform-origin:50% 18%}
+.fd-shot.on.s1 img{animation:fd-truck 3.4s cubic-bezier(.45,0,.55,1) both}
+.fd-shot.on.s2 img{animation:fd-act 3.4s cubic-bezier(.16,.84,.24,1) both}
+.fd-shot.s3 img{object-position:50% 100%;filter:sepia(.28) saturate(1.15) contrast(1.06) brightness(1.02)}
+.fd-shot.on.s3 img{animation:fd-tilt 3.4s ease-in-out both}
+.fd-shot.s3::after{content:"";position:absolute;inset:-30%;background:linear-gradient(100deg,transparent 38%,rgba(255,236,190,.42) 50%,transparent 62%);transform:translateX(-70%);mix-blend-mode:screen;z-index:1}
+.fd-shot.on.s3::after{animation:fd-sweep 3.4s ease-in-out both}
+@keyframes fd-push{from{transform:scale(.96)}to{transform:scale(1.14)}}
+@keyframes fd-truck{from{transform:scale(2.4) translateX(10%)}to{transform:scale(2.4) translateX(-10%)}}
+@keyframes fd-act{0%{transform:scale(1.6) translateY(10%) rotate(-1.5deg);filter:blur(7px)}16%{filter:blur(0)}100%{transform:scale(1.02) translateY(0) rotate(0)}}
+@keyframes fd-tilt{from{object-position:50% 100%;transform:scale(1.12)}to{object-position:50% 0%;transform:scale(1.2)}}
+@keyframes fd-sweep{to{transform:translateX(70%)}}
+.fd-list{position:absolute;left:5%;top:16%;z-index:4;display:grid;gap:7px;padding:14px 16px;background:rgba(10,11,13,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);font:600 11px/1.2 var(--mono);letter-spacing:.06em;opacity:0;transition:opacity .4s}
+.fd-list b{font-weight:700;letter-spacing:.16em;font-size:10px;color:#9aa0a6;margin-bottom:3px}
+.fd-list span{opacity:0;transform:translateX(-6px);transition:opacity .3s,transform .3s}
+.film-demo[data-shot="0"] .fd-list{opacity:1}
+.film-demo[data-shot="0"] .fd-list span{opacity:1;transform:none}
+.film-demo[data-shot="0"] .fd-list span:nth-of-type(2){transition-delay:.35s}.film-demo[data-shot="0"] .fd-list span:nth-of-type(3){transition-delay:.7s}.film-demo[data-shot="0"] .fd-list span:nth-of-type(4){transition-delay:1.05s}
+.fd-hud{position:absolute;inset:0;z-index:3;pointer-events:none;font:600 10px/1 var(--mono);letter-spacing:.14em;text-shadow:0 1px 2px #0008}
+.fd-hud::before,.fd-hud::after{content:"";position:absolute;left:0;right:0;height:6%;background:#000}
+.fd-hud::before{top:0}.fd-hud::after{bottom:0}
+.fd-grid{position:absolute;inset:6% 0;background:linear-gradient(90deg,transparent calc(33.33% - .5px),rgba(255,255,255,.16) 0,rgba(255,255,255,.16) calc(33.33% + .5px),transparent 0,transparent calc(66.66% - .5px),rgba(255,255,255,.16) 0,rgba(255,255,255,.16) calc(66.66% + .5px),transparent 0),linear-gradient(transparent calc(33.33% - .5px),rgba(255,255,255,.16) 0,rgba(255,255,255,.16) calc(33.33% + .5px),transparent 0,transparent calc(66.66% - .5px),rgba(255,255,255,.16) 0,rgba(255,255,255,.16) calc(66.66% + .5px),transparent 0)}
+.fd-frame{position:absolute;inset:11% 4%;background:linear-gradient(#fff,#fff) 0 0/16px 1px,linear-gradient(#fff,#fff) 0 0/1px 16px,linear-gradient(#fff,#fff) 100% 0/16px 1px,linear-gradient(#fff,#fff) 100% 0/1px 16px,linear-gradient(#fff,#fff) 0 100%/16px 1px,linear-gradient(#fff,#fff) 0 100%/1px 16px,linear-gradient(#fff,#fff) 100% 100%/16px 1px,linear-gradient(#fff,#fff) 100% 100%/1px 16px;background-repeat:no-repeat;opacity:.85}
+.fd-rec,.fd-tc,.fd-lens,.fd-label,.fd-prog{position:absolute}
+.fd-rec{left:4%;top:1.6%;display:flex;align-items:center;gap:6px}
+.fd-rec::before{content:"";width:7px;height:7px;border-radius:50%;background:#ff3b30;animation:fd-blink 1s steps(1) infinite}
+@keyframes fd-blink{50%{opacity:0}}
+.fd-tc{right:4%;top:1.6%;font-variant-numeric:tabular-nums}
+.fd-lens{left:50%;top:1.6%;transform:translateX(-50%);color:#c9cdd2}
+.fd-label{left:4%;bottom:1.4%}
+.fd-prog{right:4%;bottom:2%;display:flex;gap:4px}
+.fd-prog i{width:22px;height:2px;background:rgba(255,255,255,.28);overflow:hidden;position:relative}
+.fd-prog i::after{content:"";position:absolute;inset:0;background:#fff;transform:scaleX(var(--p,0));transform-origin:0 50%}
+.fd-side h4{font:900 clamp(22px,2.2vw,30px)/1.3 var(--grot);margin:12px 0 14px}
+.fd-steps{list-style:none;margin:0;padding:0;border-top:1px solid var(--bk)}
+.fd-steps li{border-bottom:1px solid var(--hair)}
+.fd-steps button{display:grid;grid-template-columns:34px 1fr;gap:10px;width:100%;text-align:left;background:none;border:0;padding:12px 0 12px 12px;cursor:pointer;color:var(--grey);font:500 13px/1.6 var(--grot);border-left:3px solid transparent;transition:color .3s,border-color .3s,background .3s}
+.fd-steps b{font:300 22px/1 var(--grot);color:inherit}
+.fd-steps strong{display:block;font:800 15px/1.4 var(--grot);color:inherit;margin-bottom:2px}
+.fd-steps li.on button{color:var(--bk);border-left-color:var(--bk);background:#fff}
+.fd-note{margin:14px 0 0;font:600 12px/1.6 var(--mono);color:var(--grey)}
+@media (max-width:900px){.film-demo{grid-template-columns:1fr}.fd-screen{aspect-ratio:4/5}.fd-list{top:12%;font-size:10px}.fd-lens{display:none}}
+@media (prefers-reduced-motion:reduce){.fd-shot img,.fd-shot::after{animation:none!important}}
+/* ---- agent website demo ---- */
+.gain-agent{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(20px,3vw,44px);align-items:center}
+.ad-note{margin-top:14px!important;font:600 12px/1.6 var(--mono)!important;color:var(--grey)!important}
+.agent-demo{background:#0f1012;color:#e9eaec;border-radius:14px;overflow:hidden;box-shadow:0 24px 50px -24px #000a;font:500 14px/1.65 var(--grot)}
+.ad-bar{display:flex;align-items:center;gap:6px;padding:10px 14px;background:#1a1b1e}
+.ad-bar i{width:9px;height:9px;border-radius:50%;background:#3a3c40}
+.ad-bar span{margin-left:8px;flex:1;background:#0f1012;border-radius:6px;padding:5px 10px;font:600 11px/1.2 var(--mono);color:#8f959b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ad-head{display:flex;align-items:center;gap:10px;padding:14px 16px 10px;border-bottom:1px solid #24262a}
+.ad-av{width:32px;height:32px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;font:900 11px/1 var(--grot);flex:none}
+.ad-head b{display:block;font:800 14px/1.3 var(--grot);color:#fff}
+.ad-head small{font:600 11px/1.4 var(--mono);color:#7fd38b}
+.ad-tabs{display:flex;gap:6px;padding:10px 16px 4px;flex-wrap:wrap}
+.ad-tabs button{font:700 12px/1 var(--grot);padding:7px 11px;border-radius:999px;border:1px solid #34373c;background:none;color:#aeb3b9;cursor:pointer}
+.ad-tabs button.on{background:#fff;color:#111;border-color:#fff}
+.ad-chat{height:320px;overflow:hidden;padding:8px 16px 12px;display:flex;flex-direction:column;justify-content:flex-end;gap:10px}
+.ad-msg{max-width:88%;padding:10px 12px;border-radius:12px;white-space:pre-line;animation:ad-in .35s ease both;font-size:13.5px}
+.ad-msg small{display:block;font:600 10px/1 var(--mono);letter-spacing:.1em;color:#8a9097;margin-bottom:6px}
+.ad-msg.u{align-self:flex-end;background:#fff;color:#141518;border-bottom-right-radius:4px}
+.ad-msg.u small{color:#777}
+.ad-msg.a{align-self:flex-start;background:#1e2024;border-bottom-left-radius:4px}
+.ad-typing{display:flex;gap:4px;padding:14px 12px}
+.ad-typing i{width:6px;height:6px;border-radius:50%;background:#8a9097;animation:ad-dot 1s infinite}
+.ad-typing i:nth-child(2){animation-delay:.15s}.ad-typing i:nth-child(3){animation-delay:.3s}
+.ad-imgs{display:flex;gap:6px;margin-top:8px;white-space:normal}
+.ad-imgs img{width:52px;height:70px;object-fit:cover;border-radius:6px;animation:ad-in .4s ease both}
+.ad-input{display:flex;justify-content:space-between;align-items:center;margin:0 12px 12px;padding:9px 10px 9px 12px;border:1px solid #2c2f33;border-radius:10px;color:#6c7177;font-size:13px}
+.ad-input b{background:#fff;color:#111;font:800 12px/1 var(--grot);padding:7px 11px;border-radius:7px}
+@keyframes ad-in{from{opacity:0;transform:translateY(8px)}}
+@keyframes ad-dot{0%,100%{opacity:.25}50%{opacity:1}}
+@media (max-width:900px){.gain-agent{grid-template-columns:1fr}.ad-chat{height:300px}}
+/* ---- student boards: side-scroll on phones ---- */
+.duo-hint{display:none}
+@media (max-width:760px){
+ #student-work .duo{display:flex!important;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px 2px 6px}
+ #student-work .duo::-webkit-scrollbar{display:none}
+ #student-work .duo figure{flex:0 0 84%;scroll-snap-align:start;transform:none!important;margin:0}
+ .duo-hint{display:block;margin-top:8px}
+ #student-work .duo .cap span{display:none}
+}
+
+/* background music toggle (equalizer bars animate while playing) */
+.snd{display:inline-flex;align-items:flex-end;justify-content:center;gap:2px;width:34px;height:34px;padding:0 0 10px;border:1px solid currentColor;border-radius:50%;background:transparent;color:inherit;cursor:pointer;flex:none;-webkit-tap-highlight-color:transparent}
+.snd i{display:block;width:2px;height:3px;background:currentColor;border-radius:1px;transition:height .25s}
+.snd.on i{animation:snd-eq .8s ease-in-out infinite alternate}
+.snd.on i:nth-child(2){animation-duration:.62s;animation-delay:-.2s}.snd.on i:nth-child(3){animation-duration:.9s;animation-delay:-.45s}.snd.on i:nth-child(4){animation-duration:.7s;animation-delay:-.1s}
+@keyframes snd-eq{0%{height:3px}100%{height:13px}}
+@media (prefers-reduced-motion:reduce){.snd.on i{animation:none;height:9px}}
+
 /* compact instructor cards: key honor visible, full bio folded */
 .teacher .t-hl{margin:14px 0 0;font:800 15px/1.5 var(--grot);color:var(--bk)}
 .t-more{margin-top:4px}
@@ -1008,7 +1108,7 @@ document.querySelectorAll('[data-carousel]').forEach(carousel=>{
    new MutationObserver(queue).observe(img,{attributes:true,attributeFilter:['src','srcset','alt','class','style','hidden']});
    queue();
   }
-  document.querySelectorAll('img').forEach(protect);
+  document.querySelectorAll('img:not([data-wx-skip])').forEach(protect);
   window.addEventListener('resize',()=>paints.forEach(fn=>fn()),{passive:true});
   // A dialog has no dimensions until opened; repaint its canvas on that change.
   document.querySelectorAll('dialog').forEach(dialog=>{
@@ -1021,7 +1121,7 @@ document.querySelectorAll('[data-carousel]').forEach(carousel=>{
 </script>
 <script>try{if(Date.now()>Date.parse("2026-12-16T23:59:59+08:00"))document.documentElement.classList.add("eb-over")}catch(e){}</script>
 </head><body>
-<header class="folio"><a class="brand" href="#top">LI DESHENG<em>Nº15</em></a><nav aria-label="主导航"><a class="d" href="#fanchao">主讲</a><a class="d" href="#works">作品</a><a href="#curriculum">课表</a><a class="d" href="#learners">学员</a><a class="d" href="#pricing">学费</a><a class="d" href="elan.html">ÉLAN 赠礼</a><a class="pill solid" href="#contact">咨询报名</a></nav></header>
+<header class="folio"><a class="brand" href="#top">LI DESHENG<em>Nº15</em></a><nav aria-label="主导航"><a class="d" href="#fanchao">主讲</a><a class="d" href="#works">作品</a><a href="#curriculum">课表</a><a class="d" href="#learners">学员</a><a class="d" href="#pricing">学费</a><a class="d" href="elan.html">ÉLAN 赠礼</a><button class="snd" id="snd" type="button" aria-label="背景音乐" aria-pressed="false" title="播放背景音乐"><i></i><i></i><i></i><i></i></button><a class="pill solid" href="#contact">咨询报名</a></nav></header>
 
 <main id="top">
 
@@ -1138,7 +1238,29 @@ document.querySelectorAll('[data-carousel]').forEach(carousel=>{
 
   <section id="visual-lab" aria-labelledby="visual-title">
     <div class="sub-head"><div><div class="kicker">Fashion image / AI模特与动态影像</div><h3 id="visual-title">让服装进入镜头，形成时尚叙事。</h3></div><p>从人物、服装、场景到镜头语言，学习把设计成果延伸为AI时尚Campaign与短片。</p></div>
-    <article class="film-note"><div class="kicker">DAY 06 / FASHION FILM</div><h4>动态影像 · 从静帧到短片</h4><p>学习分镜、动作与镜头设计，整理可用于视频创作的提示词，并衔接剪辑与成果展示。</p><div class="chips"><span>分镜脚本</span><span>镜头运动</span><span>人物动作</span><span>光影与氛围</span></div></article>
+    <div class="film-demo" id="film-demo">
+      <div class="fd-screen" role="img" aria-label="动态影像演示：同一组作品经过分镜、镜头运动、人物动作与光影调色，剪成一段短片">
+        <div class="fd-shot s0"><img data-wx-skip draggable="false" src="assets/newworks/look-02.jpg" alt="" loading="lazy" decoding="async"></div>
+        <div class="fd-shot s1"><img data-wx-skip draggable="false" src="assets/newworks/look-02.jpg" alt="" loading="lazy" decoding="async"></div>
+        <div class="fd-shot s2"><img data-wx-skip draggable="false" src="assets/newworks/look-01.jpg" alt="" loading="lazy" decoding="async"></div>
+        <div class="fd-shot s3"><img data-wx-skip draggable="false" src="assets/students/look-04.jpg" alt="" loading="lazy" decoding="async"></div>
+        <div class="fd-list" aria-hidden="true"><b>SHOT LIST / 镜头表</b><span>01　全景 · 缓推　3s</span><span>02　特写 · 横移　3s</span><span>03　中景 · 动作　3s</span><span>04　氛围 · 上摇　3s</span></div>
+        <div class="fd-hud" aria-hidden="true"><i class="fd-grid"></i><i class="fd-frame"></i>
+          <span class="fd-rec">REC</span><span class="fd-tc">00:00:00:00</span><span class="fd-lens">35MM · F1.8 · 24FPS</span>
+          <span class="fd-label">SHOT 01 / 04 · 全景 · 缓推</span><span class="fd-prog"><i></i><i></i><i></i><i></i></span></div>
+      </div>
+      <div class="fd-side">
+        <div class="kicker">DAY 06 / FASHION FILM</div>
+        <h4>动态影像 · 从静帧到短片</h4>
+        <ol class="fd-steps">
+          <li class="on"><button type="button"><b>01</b><span><strong>分镜脚本</strong>先写镜头表：景别、时长、动作与情绪。</span></button></li>
+          <li><button type="button"><b>02</b><span><strong>镜头运动</strong>推、拉、摇、移，让静帧有了呼吸感。</span></button></li>
+          <li><button type="button"><b>03</b><span><strong>人物动作</strong>同一模特、同一服装，只改变姿态与节奏。</span></button></li>
+          <li><button type="button"><b>04</b><span><strong>光影与氛围</strong>统一光线与色调，剪成一支15秒短片。</span></button></li>
+        </ol>
+        <p class="fd-note">左侧为代码演示：用讲师与学员作品模拟镜头语言。课上用AI视频工具完成真实短片。</p>
+      </div>
+    </div>
     <div class="sub-head" id="brand-case"><div><div class="kicker">Brand campaign / 品牌商业案例</div><h3>李德胜 · 泰国内衣品牌 Jollynn 宣传广告</h3></div><p>同一位AI模特贯穿整组广告，人物、光线与场景保持一致。第六天“AI模特与人物一致性”的方法，用在真实的品牌项目里。</p></div>
     <div class="gallery4 g3 brand-case"><figure><button class="image-open" data-image="assets/jollynn/look-01.jpg" aria-label="放大查看：Jollynn 宣传广告 · 白墙与花影"><img draggable="false" src="assets/jollynn/look-01.jpg" alt="李德胜为泰国内衣品牌 Jollynn 制作的宣传广告：白墙与花影" width="896" height="1344" loading="lazy" decoding="async"></button><figcaption>JOLLYNN · 白墙与花影</figcaption></figure><figure><button class="image-open" data-image="assets/jollynn/look-02.jpg" aria-label="放大查看：Jollynn 宣传广告 · 柠檬树下"><img draggable="false" src="assets/jollynn/look-02.jpg" alt="李德胜为泰国内衣品牌 Jollynn 制作的宣传广告：柠檬树下" width="896" height="1344" loading="lazy" decoding="async"></button><figcaption>JOLLYNN · 柠檬树下</figcaption></figure><figure><button class="image-open" data-image="assets/jollynn/look-06.jpg" aria-label="放大查看：Jollynn 宣传广告 · 白色布幔"><img draggable="false" src="assets/jollynn/look-06.jpg" alt="李德胜为泰国内衣品牌 Jollynn 制作的宣传广告：白色布幔" width="896" height="1344" loading="lazy" decoding="async"></button><figcaption>JOLLYNN · 白色布幔</figcaption></figure></div>
   </section>
@@ -1146,6 +1268,7 @@ document.querySelectorAll('[data-carousel]').forEach(carousel=>{
   <section id="student-work" aria-labelledby="student-title">
     <div class="sub-head"><div><div class="kicker">Student work / 学生作品</div><h3 id="student-title">从主题探索，到设计方案表达。</h3></div><p>通过学生灵感板与面料板，查看主题研究与材质方向如何落实为设计方案。</p></div>
     <div class="duo"><figure><button class="image-open" data-image="assets/student-inspiration.jpg" aria-label="放大查看学生作品：形态之间 · 灵感板"><img draggable="false" src="assets/student-inspiration.jpg" alt="学生作品：形态之间 · 灵感板" width="1448" height="1086" loading="lazy" decoding="async"></button><figcaption class="cap">形态之间 · 灵感板<span>学生作品 / STUDENT WORK ↗</span></figcaption></figure><figure><button class="image-open" data-image="assets/student-fabric.jpg" aria-label="放大查看学生作品：形态之间 · 面料板"><img draggable="false" src="assets/student-fabric.jpg" alt="学生作品：形态之间 · 面料板" width="1448" height="1086" loading="lazy" decoding="async"></button><figcaption class="cap">形态之间 · 面料板<span>学生作品 / STUDENT WORK ↗</span></figcaption></figure></div>
+    <p class="label duo-hint" aria-hidden="true">← 左右滑动查看灵感板与面料板 →</p>
     <div class="sub-head" id="student-campaign"><div><div class="kicker">Student campaign / 学员影像作品</div><h3>学员用课程方法完成的时尚大片。</h3></div><p>13幅学员作品 · 从系列设计到AI模特与场景影像</p></div>
     <div class="reel reel-runway" id="student-runway-track" aria-label="学员影像作品"><div class="reel-track"><div class="fabric reel-item" style="--ar:1.5000"><svg class="hook" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 26 V14 C15 9 22 9 22 4.5 C22 1 18 -1 15 1 C13 2 12.5 4 13.5 5.5"/></svg><button class="fab-open" type="button" data-image="assets/students/look-01.jpg" aria-label="放大查看学员作品：灰绿缎面落腰长裙 · 湖岸"><img draggable="false" src="assets/students/look-01.jpg" alt="学员作品：灰绿缎面落腰长裙 · 湖岸" width="1024" height="1536" decoding="async"></button><span class="fab-tag"><i>01</i>灰绿缎面落腰长裙 · 湖岸</span></div><div class="fabric reel-item" style="--ar:1.5000"><svg class="hook" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 26 V14 C15 9 22 9 22 4.5 C22 1 18 -1 15 1 C13 2 12.5 4 13.5 5.5"/></svg><button class="fab-open" type="button" data-image="assets/students/look-02.jpg" aria-label="放大查看学员作品：黑色皮革套装 · 白桦林"><img draggable="false" src="assets/students/look-02.jpg" alt="学员作品：黑色皮革套装 · 白桦林" width="1024" height="1536" decoding="async"></button><span class="fab-tag"><i>02</i>黑色皮革套装 · 白桦林</span></div><div class="fabric reel-item" style="--ar:1.5000"><svg class="hook" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 26 V14 C15 9 22 9 22 4.5 C22 1 18 -1 15 1 C13 2 12.5 4 13.5 5.5"/></svg><button class="fab-open" type="button" data-image="assets/students/look-03.jpg" aria-label="放大查看学员作品：缎面长裙 · 黑白海岸"><img draggable="false" src="assets/students/look-03.jpg" alt="学员作品：缎面长裙 · 黑白海岸" width="1024" height="1536" decoding="async"></button><span class="fab-tag"><i>03</i>缎面长裙 · 黑白海岸</span></div><div class="fabric reel-item" style="--ar:1.5000"><svg class="hook" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 26 V14 C15 9 22 9 22 4.5 C22 1 18 -1 15 1 C13 2 12.5 4 13.5 5.5"/></svg><button class="fab-open" type="button" data-image="assets/students/look-04.jpg" aria-label="放大查看学员作品：针织长裙 · 林间光束"><img draggable="false" src="assets/students/look-04.jpg" alt="学员作品：针织长裙 · 林间光束" width="1024" height="1536" decoding="async"></button><span class="fab-tag"><i>04</i>针织长裙 · 林间光束</span></div><div class="fabric reel-item" style="--ar:1.5000"><svg class="hook" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 26 V14 C15 9 22 9 22 4.5 C22 1 18 -1 15 1 C13 2 12.5 4 13.5 5.5"/></svg><button class="fab-open" type="button" data-image="assets/students/look-05.jpg" aria-label="放大查看学员作品：橄榄绿褶裥长裙 · 古树"><img draggable="false" src="assets/students/look-05.jpg" alt="学员作品：橄榄绿褶裥长裙 · 古树" width="1024" height="1536" decoding="async"></button><span class="fab-tag"><i>05</i>橄榄绿褶裥长裙 · 古树</span></div><div class="fabric reel-item" style="--ar:1.5000"><svg class="hook" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 26 V14 C15 9 22 9 22 4.5 C22 1 18 -1 15 1 C13 2 12.5 4 13.5 5.5"/></svg><button class="fab-open" type="button" data-image="assets/students/look-06.jpg" aria-label="放大查看学员作品：褶裥长裙 · 水池与松"><img draggable="false" src="assets/students/look-06.jpg" alt="学员作品：褶裥长裙 · 水池与松" width="1024" height="1536" decoding="async"></button><span class="fab-tag"><i>06</i>褶裥长裙 · 水池与松</span></div><div class="fabric reel-item" style="--ar:1.5000"><svg class="hook" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 26 V14 C15 9 22 9 22 4.5 C22 1 18 -1 15 1 C13 2 12.5 4 13.5 5.5"/></svg><button class="fab-open" type="button" data-image="assets/students/look-07.jpg" aria-label="放大查看学员作品：薄纱披肩长裙 · 树下"><img draggable="false" src="assets/students/look-07.jpg" alt="学员作品：薄纱披肩长裙 · 树下" width="1024" height="1536" decoding="async"></button><span class="fab-tag"><i>07</i>薄纱披肩长裙 · 树下</span></div><div class="fabric reel-item" style="--ar:1.5000"><svg class="hook" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 26 V14 C15 9 22 9 22 4.5 C22 1 18 -1 15 1 C13 2 12.5 4 13.5 5.5"/></svg><button class="fab-open" type="button" data-image="assets/students/look-08.jpg" aria-label="放大查看学员作品：灰绿缎面长裙 · 橄榄树"><img draggable="false" src="assets/students/look-08.jpg" alt="学员作品：灰绿缎面长裙 · 橄榄树" width="1024" height="1536" decoding="async"></button><span class="fab-tag"><i>08</i>灰绿缎面长裙 · 橄榄树</span></div><div class="fabric reel-item" style="--ar:1.5000"><svg class="hook" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 26 V14 C15 9 22 9 22 4.5 C22 1 18 -1 15 1 C13 2 12.5 4 13.5 5.5"/></svg><button class="fab-open" type="button" data-image="assets/students/look-09.jpg" aria-label="放大查看学员作品：黑纱与刺绣腰封 · 草坡"><img draggable="false" src="assets/students/look-09.jpg" alt="学员作品：黑纱与刺绣腰封 · 草坡" width="896" height="1344" decoding="async"></button><span class="fab-tag"><i>09</i>黑纱与刺绣腰封 · 草坡</span></div><div class="fabric reel-item" style="--ar:1.5000"><svg class="hook" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 26 V14 C15 9 22 9 22 4.5 C22 1 18 -1 15 1 C13 2 12.5 4 13.5 5.5"/></svg><button class="fab-open" type="button" data-image="assets/students/look-10.jpg" aria-label="放大查看学员作品：扎染与流苏外套 · 木桩"><img draggable="false" src="assets/students/look-10.jpg" alt="学员作品：扎染与流苏外套 · 木桩" width="896" height="1344" decoding="async"></button><span class="fab-tag"><i>10</i>扎染与流苏外套 · 木桩</span></div><div class="fabric reel-item" style="--ar:1.5000"><svg class="hook" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 26 V14 C15 9 22 9 22 4.5 C22 1 18 -1 15 1 C13 2 12.5 4 13.5 5.5"/></svg><button class="fab-open" type="button" data-image="assets/students/look-11.jpg" aria-label="放大查看学员作品：刺绣外套与围巾 · 高原河谷"><img draggable="false" src="assets/students/look-11.jpg" alt="学员作品：刺绣外套与围巾 · 高原河谷" width="896" height="1344" decoding="async"></button><span class="fab-tag"><i>11</i>刺绣外套与围巾 · 高原河谷</span></div><div class="fabric reel-item" style="--ar:1.5000"><svg class="hook" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 26 V14 C15 9 22 9 22 4.5 C22 1 18 -1 15 1 C13 2 12.5 4 13.5 5.5"/></svg><button class="fab-open" type="button" data-image="assets/students/look-12.jpg" aria-label="放大查看学员作品：黑纱刺绣 · 海边岩石"><img draggable="false" src="assets/students/look-12.jpg" alt="学员作品：黑纱刺绣 · 海边岩石" width="896" height="1344" decoding="async"></button><span class="fab-tag"><i>12</i>黑纱刺绣 · 海边岩石</span></div><div class="fabric reel-item" style="--ar:1.5000"><svg class="hook" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 26 V14 C15 9 22 9 22 4.5 C22 1 18 -1 15 1 C13 2 12.5 4 13.5 5.5"/></svg><button class="fab-open" type="button" data-image="assets/students/look-13.jpg" aria-label="放大查看学员作品：扎染纱裙 · 庭院树影"><img draggable="false" src="assets/students/look-13.jpg" alt="学员作品：扎染纱裙 · 庭院树影" width="896" height="1344" decoding="async"></button><span class="fab-tag"><i>13</i>扎染纱裙 · 庭院树影</span></div></div></div>
   </section>
@@ -1161,7 +1284,14 @@ document.querySelectorAll('[data-carousel]').forEach(carousel=>{
   <div id="outcomes">
     <div class="sub-head"><div><div class="kicker">What you will gain / 学习成果</div><h3 class="outcomes-title">你将收获：</h3></div><p>七天做完一个系列项目。带走的不只是作品，还有能直接用在求职、参赛、工作和创业上的工具。</p></div>
     <div class="gain-kit"><div class="kicker">结业时，你手里会有</div><p>一套完整系列作品 · 一本设计方案册 · PSD / AI 可编辑源文件 · 3D试穿与工艺单 · 一组Campaign大片与15秒短片 · 一个上线的作品集或工作室网站 · <mark>一个自己的设计智能体</mark> · 个人提示词库</p></div>
-    <article class="gain-agent"><div class="kicker">重点 / YOUR DESIGN AGENT</div><h4>你还会得到一个自己的设计智能体</h4><p>它记住你的风格DNA和常用提示词，可以帮你出款式方案、写设计说明、做趋势调研、回复客户询单。求职时，它证明你真的会用AI工作；创业时，它是24小时在线的设计助理和客服。</p></article>
+    <article class="gain-agent"><div class="ga-text"><div class="kicker">重点 / YOUR DESIGN AGENT</div><h4>你还会得到一个自己的设计智能体</h4><p>它记住你的风格DNA和常用提示词，可以帮你出款式方案、写设计说明、做趋势调研、回复客户询单。求职时，它证明你真的会用AI工作；创业时，它是24小时在线的设计助理和客服。</p><p class="ad-note">右侧为智能体网站演示 · Day 7 你会亲手搭建一个属于自己的版本。</p></div>
+      <div class="agent-demo" id="agent-demo" aria-label="设计智能体网站演示">
+        <div class="ad-bar" aria-hidden="true"><i></i><i></i><i></i><span>my-studio.ai / agent　· 演示</span></div>
+        <div class="ad-head"><span class="ad-av" aria-hidden="true">AI</span><div><b>我的设计工作室 · 智能助理</b><small>● 在线　已学习你的风格DNA</small></div></div>
+        <div class="ad-tabs" role="tablist"><button type="button" class="on">设计助理</button><button type="button">询单客服</button><button type="button">趋势调研</button></div>
+        <div class="ad-chat" aria-live="off"></div>
+        <div class="ad-input" aria-hidden="true"><span>输入你的需求…</span><b>发送</b></div>
+      </div></article>
     <div class="kicker tracks-kicker" id="tracks">对你意味着什么 / 三条路线 · 按身份侧重</div>
     <div class="method-grid tracks"><article><div class="kicker">A / 求职 · 升学 · 参赛</div><h4>找工作、升学、参赛，作品拿得出手</h4><p>完成参赛系列提案和作品集网站。投简历、申请考研或留学时发一个链接，对方看到的是从灵感到成衣的完整系列；会用AI做设计，也是面试时的加分项。</p><p class="track-for">适合：设计专业学生，准备参加服装设计大赛、考研或留学的同学</p></article><article><div class="kicker">B / 企业设计</div><h4>在公司出方案更快、更专业</h4><p>完成季度开发提案：系列开发表、配色延伸、3D试穿和工艺单直接交给版房；再把团队常用风格写成提示词规范，大家出图标准统一。</p><p class="track-for">适合：企业服装设计师、设计主管与设计团队</p></article><article><div class="kicker">C / 创业 · 接单</div><h4>创业接单，少花钱、多做事</h4><p>完成胶囊系列、电商上新图和短视频，不用约模特和摄影棚；工作室网站配上询单智能体，客户随时能看作品、问价格。<a class="text-link" href="https://lidesheng.art/" target="_blank" rel="noopener">看讲师网站示例 ↗</a></p><p class="track-for">适合：工作室主理人、独立品牌、时尚内容创作者、准备创业的设计师</p></article></div>
     <p class="label tracks-note">院校教师与教研人员：三条路线都可以作为教学案例，课程方法可直接用于数字教学。</p>
@@ -1655,4 +1785,56 @@ new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){m.classList
 </script>
 </body></html>
 
+<script>
+/* film demo: four shots cycle with HUD timecode; steps on the right follow the shot */
+(()=>{const r=document.getElementById('film-demo');if(!r)return;
+  const shots=[...r.querySelectorAll('.fd-shot')],steps=[...r.querySelectorAll('.fd-steps li')],lab=r.querySelector('.fd-label'),tc=r.querySelector('.fd-tc'),seg=[...r.querySelectorAll('.fd-prog i')];
+  const L=['SHOT 01 / 04 · 全景 · 缓推','SHOT 02 / 04 · 特写 · 横移','SHOT 03 / 04 · 中景 · 动作','SHOT 04 / 04 · 氛围 · 上摇'],D=3400;
+  let i=0,t0=performance.now(),vis=false,z=n=>(n<10?'0':'')+n;
+  const go=k=>{i=k;t0=performance.now();shots.forEach((s,j)=>{s.classList.remove('on');if(j===k){void s.offsetWidth;s.classList.add('on')}});
+    steps.forEach((s,j)=>s.classList.toggle('on',j===k));lab.textContent=L[k];r.dataset.shot=k;seg.forEach((g,j)=>g.style.setProperty('--p',j<k?1:0))};
+  steps.forEach((s,j)=>s.querySelector('button').addEventListener('click',()=>go(j)));
+  const tick=now=>{if(vis){const e=now-t0,p=Math.min(1,e/D);seg[i].style.setProperty('--p',p.toFixed(3));
+      const f=Math.floor((i*D+e)/1000*24),ff=f%24,ss=Math.floor(f/24);tc.textContent='00:00:'+z(ss)+':'+z(ff);if(p>=1)go((i+1)%4)}
+    requestAnimationFrame(tick)};
+  if('IntersectionObserver' in window)new IntersectionObserver(es=>es.forEach(e=>{const was=vis;vis=e.isIntersecting;if(vis&&!was)go(i)}),{threshold:.25}).observe(r);else vis=true;
+  go(0);requestAnimationFrame(tick)})();
+/* agent website demo: scripted conversations, typed out, looping through the three roles */
+(()=>{const r=document.getElementById('agent-demo');if(!r)return;
+  const chat=r.querySelector('.ad-chat'),tabs=[...r.querySelectorAll('.ad-tabs button')],reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const C=[{who:'你',q:'按我的风格DNA，出一组春夏胶囊系列方向，6款。',a:'好的。你的风格DNA：解构 · 渐变 · 运动廓形。\n主题：晨雾跑道\n色彩：雾白 / 石墨灰 / 柠檬黄点缀\n款式：短夹克、褶裥裹裙、阔腿工装裤、渐变长风衣…\n已生成6款线稿与配色，要导出成方案册吗？',imgs:['assets/newworks/look-01.jpg','assets/newworks/look-02.jpg','assets/newworks/look-04.jpg']},
+    {who:'客户',q:'这件渐变外套可以定制吗？多久能做好？',a:'可以定制。我先帮你记下尺码、面料偏好和数量，设计师会在24小时内给你报价和工期。\n方便留一个微信吗？设计师会直接联系你。'},
+    {who:'你',q:'帮我整理下一季针织趋势，要放进企业提案。',a:'已整理3个方向：\n① 雕塑感立体针织\n② 半透明轻薄罗纹\n③ 运动拼接与功能细节\n每个方向附关键词、色卡和参考款，可直接放进提案。'}];
+  let run=0,cur=0,vis=false,timer=0;
+  const wait=ms=>new Promise(res=>{timer=setTimeout(res,ms)});
+  const el=(cls,label)=>{const d=document.createElement('div');d.className='ad-msg '+cls;const s=document.createElement('small');s.textContent=label;d.appendChild(s);chat.appendChild(d);return d};
+  async function play(k){const id=++run;cur=k;tabs.forEach((t,j)=>t.classList.toggle('on',j===k));chat.textContent='';const c=C[k];
+    const u=el('u',c.who);u.appendChild(document.createTextNode(c.q));await wait(reduce?200:800);if(id!==run)return;
+    const ty=document.createElement('div');ty.className='ad-msg a ad-typing';ty.innerHTML='<i></i><i></i><i></i>';chat.appendChild(ty);await wait(reduce?200:1100);if(id!==run)return;ty.remove();
+    const m=el('a','智能助理'),tx=document.createTextNode('');m.appendChild(tx);
+    if(reduce)tx.data=c.a;else for(let n=1;n<=c.a.length;n++){tx.data=c.a.slice(0,n);await wait(c.a[n-1]==='\n'?160:26);if(id!==run)return}
+    if(c.imgs){const g=document.createElement('div');g.className='ad-imgs';c.imgs.forEach(src=>{const im=document.createElement('img');im.src=src;im.alt='';im.setAttribute('data-wx-skip','');im.draggable=false;g.appendChild(im)});m.appendChild(g)}
+    await wait(4200);if(id!==run)return;if(vis)play((k+1)%C.length)}
+  tabs.forEach((t,j)=>t.addEventListener('click',()=>{clearTimeout(timer);play(j)}));
+  if('IntersectionObserver' in window)new IntersectionObserver(es=>es.forEach(e=>{const was=vis;vis=e.isIntersecting;if(vis&&!was){clearTimeout(timer);play(cur)}}),{threshold:.3}).observe(r);else{vis=true;play(0)}
+})();
+</script>
+<audio id="bgm" src="assets/bgm-motion.mp3" loop preload="none" playsinline webkit-playsinline></audio>
+<script>
+/* background music: starts with the visitor's first tap (browsers block sound before that), toggle in the header, remembers "off" */
+(()=>{const a=document.getElementById('bgm'),b=document.getElementById('snd');if(!a||!b)return;
+  let want=true,on=false,fadeT=0;try{want=localStorage.getItem('bgm')!=='off'}catch(_){}
+  const set=v=>{on=v;b.classList.toggle('on',v);b.setAttribute('aria-pressed',v?'true':'false');b.title=v?'关闭背景音乐':'播放背景音乐'};
+  const fade=(to,ms,done)=>{clearInterval(fadeT);const from=a.volume,t0=Date.now();fadeT=setInterval(()=>{const k=Math.min(1,(Date.now()-t0)/ms);try{a.volume=from+(to-from)*k}catch(_){}if(k>=1){clearInterval(fadeT);done&&done()}},40)};
+  const play=()=>{try{a.volume=0}catch(_){}const p=a.play();set(true);fade(.9,1600);if(p&&p.catch)p.catch(()=>set(false));return p};
+  const stop=()=>{set(false);fade(0,350,()=>a.pause())};
+  b.addEventListener('click',e=>{e.stopPropagation();if(on){want=false;try{localStorage.setItem('bgm','off')}catch(_){}stop()}else{want=true;try{localStorage.removeItem('bgm')}catch(_){}play()}});
+  const evs=['touchend','pointerup','click','keydown'];
+  const first=e=>{if(!want||on||(e.target&&e.target.closest&&e.target.closest('#snd')))return;const p=play();
+    const ok=()=>evs.forEach(t=>removeEventListener(t,first,true));if(p&&p.then)p.then(ok,()=>{});else ok()};
+  evs.forEach(t=>addEventListener(t,first,true));
+  const wx=()=>{if(want&&!on)play()};document.addEventListener('WeixinJSBridgeReady',wx,false);if(window.WeixinJSBridge&&window.WeixinJSBridge.invoke)window.WeixinJSBridge.invoke('getNetworkType',{},wx);
+  let resume=false;document.addEventListener('visibilitychange',()=>{if(document.hidden){if(on){resume=true;a.pause()}}else if(resume){resume=false;const p=a.play();if(p&&p.catch)p.catch(()=>set(false))}});
+})();
+</script>
 </body></html>
