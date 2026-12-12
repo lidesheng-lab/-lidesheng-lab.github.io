@@ -1166,6 +1166,37 @@ document.querySelectorAll('[data-carousel]').forEach(carousel=>{
 })();
 </script>
 <script>try{if(Date.now()>Date.parse("2026-12-16T23:59:59+08:00"))document.documentElement.classList.add("eb-over")}catch(e){}</script>
+<style id="theme-sport">
+/* trial colour theme: only with ?theme=sport (html.theme-sport); the default stays monochrome */
+html.theme-sport{--volt:#D4FF00;--sblue:#1F45FF;--bk:#0b0c0e;--blue:#1F45FF}
+.theme-sport ::selection{background:var(--volt);color:#0b0c0e}
+.theme-sport .progress{background:var(--volt)}
+.theme-sport .brand em{background:var(--volt);color:#0b0c0e;border-color:#0b0c0e}
+.theme-sport .pill.solid{background:var(--volt);color:#0b0c0e;border-color:#0b0c0e}
+.theme-sport .kicker{background:#0b0c0e;color:var(--volt);border-color:#0b0c0e}
+.theme-sport .cover-edition{background:#0b0c0e;color:var(--volt);border-color:#0b0c0e}
+.theme-sport .cover-title::after{background:linear-gradient(90deg,var(--volt) 0 72%,var(--sblue) 72%)}
+.theme-sport .cover-eb,.theme-sport .eb-bar{background:var(--volt);color:#0b0c0e;border-color:#0b0c0e}
+.theme-sport .cover-eb-k{opacity:1}
+.theme-sport .price-tag{background:var(--volt);color:#0b0c0e}
+.theme-sport .marquee{background:var(--volt);color:#0b0c0e;border-color:#0b0c0e}
+.theme-sport .marquee.blue{background:var(--sblue);color:#fff}
+.theme-sport .marquee.black{background:#0b0c0e;color:var(--volt)}
+.theme-sport .ch-no{color:var(--volt);-webkit-text-stroke:2px #0b0c0e;paint-order:stroke fill;font-weight:900;font-style:italic;letter-spacing:-.06em}
+.theme-sport .teacher .t-hl span,.theme-sport .teacher .t-hl{background:linear-gradient(transparent 58%,var(--volt) 58%);-webkit-box-decoration-break:clone;box-decoration-break:clone;display:inline}
+.theme-sport .text-link{border-bottom-color:var(--sblue)}
+.theme-sport .text-link:hover{background:var(--sblue);color:#fff}
+.theme-sport .lesson{border-left-color:var(--sblue)}
+.theme-sport .ad-tabs button.on{background:var(--volt);color:#0b0c0e;border-color:var(--volt)}
+.theme-sport .contact,.theme-sport footer{background:#0b0c0e}
+.theme-sport .contact h2{color:var(--volt)}
+.theme-sport #cohort14-opening .opening-edition,.theme-sport .op-rec{background:#0b0c0e;color:var(--volt)}
+.theme-sport .op-band{background:var(--volt);color:#0b0c0e}
+.theme-sport .op-load span{background:linear-gradient(90deg,#0b0c0e,var(--sblue))}
+.theme-sport #cohort14-opening button{background:var(--volt);color:#0b0c0e}
+.theme-sport .op-welcome{color:var(--sblue)}
+</style>
+<script>try{if(new URLSearchParams(location.search).get('theme')==='sport')document.documentElement.classList.add('theme-sport')}catch(e){}</script>
 </head><body>
 <div style="display:none" aria-hidden="true"><img src="assets/share-wechat.jpg" alt="" width="800" height="800" data-wx-skip></div>
 <header class="folio"><a class="brand" href="#top">LI DESHENG<em>Nº15</em></a><nav aria-label="主导航"><a class="d" href="#fanchao">主讲</a><a class="d" href="#works">作品</a><a href="#curriculum">课表</a><a class="d" href="#learners">学员</a><a class="d" href="#pricing">学费</a><a class="d" href="elan.html">ÉLAN 赠礼</a><a class="pill solid" href="#contact">咨询报名</a></nav></header>
