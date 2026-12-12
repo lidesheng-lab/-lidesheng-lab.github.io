@@ -1451,9 +1451,9 @@ document.addEventListener('dragstart',event=>{
 (()=>{const bar=document.getElementById('enrol-bar'),cover=document.querySelector('.cover'),contact=document.getElementById('contact');if(!bar||!('IntersectionObserver'in window))return;let past=false,atContact=false;const sync=()=>bar.classList.toggle('show',past&&!atContact);new IntersectionObserver(e=>{past=!e[0].isIntersecting;sync()}).observe(cover);new IntersectionObserver(e=>{atContact=e[0].isIntersecting;sync()},{rootMargin:'0px 0px -20% 0px'}).observe(contact);})();
 </script>
 <dialog id="cohort14-opening" aria-labelledby="cohort14-title">
-  <video class="op-bgv" src="assets/opening-film-15.mp4" muted playsinline webkit-playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
+  <video class="op-bgv" src="assets/opening-film-15-v2.mp4" muted playsinline webkit-playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
   <div class="op-speed" aria-hidden="true"></div>
-  <div class="op-stage"><video class="op-film" src="assets/opening-film-15.mp4" poster="assets/opening-film-15.jpg" muted playsinline webkit-playsinline preload="auto" aria-label="第15期 AI 时尚影像片段"></video><span class="op-rec" aria-hidden="true">AI FASHION FILM · 李德胜 新作</span></div>
+  <div class="op-stage"><video class="op-film" src="assets/opening-film-15-v2.mp4" poster="assets/opening-film-15-v2.jpg" muted playsinline webkit-playsinline preload="auto" aria-label="第15期 AI 时尚影像片段"></video><span class="op-rec" aria-hidden="true">AI FASHION FILM</span></div>
   <div class="opening-copy">
     <div class="opening-edition">ISSUE Nº15 · 正在招生</div>
     <p class="op-welcome">欢迎来到</p>
@@ -1503,8 +1503,6 @@ document.addEventListener('dragstart',event=>{
   .op-load{bottom:14.5%;width:70%}
   .op-bgv{display:none}
 }
-#cohort14-opening.op-still .op-film{animation:op-drift 6s ease-out both}
-@keyframes op-drift{from{transform:scale(1.08) translate(0,0)}to{transform:scale(1.2) translate(-2%,-3%)}}
 @media(prefers-reduced-motion:reduce){#cohort14-opening *{animation:none!important}}
 </style>
 <script>
@@ -1525,11 +1523,11 @@ document.addEventListener('dragstart',event=>{
   try{sessionStorage.setItem(key,'1')}catch{}
   /* WeChat on iOS blocks autoplay until its JS bridge is ready, and a play() call made before the file has data can be dropped:
      keep asking (bridge ready, metadata/canplay, first touch) until the film actually plays. Progress follows the film once it runs;
-     if it never starts, the still frame drifts slowly (op-still) and the intro ends on the timer as before. */
+     if it never starts, the intro ends on the timer as before. The poster is the film's first frame, so the start is seamless. */
   const t0=performance.now(),useBg=getComputedStyle(bgv).display!=='none';let started=false;
   const play=v=>{try{const p=v.play();if(p&&p.catch)p.catch(()=>{})}catch(_){}};
   const kick=()=>{if(started||!panel.isConnected)return;play(film);if(useBg)play(bgv)};
-  film.addEventListener('playing',()=>{if(started)return;started=true;panel.classList.remove('op-still');clearTimeout(timer);
+  film.addEventListener('playing',()=>{if(started)return;started=true;clearTimeout(timer);
     const left=((film.duration||5.67)-film.currentTime)*1000;timer=setTimeout(turn,Math.min(7000,Math.max(1200,left+150)))},{once:false});
   film.addEventListener('ended',turn);
   ['loadedmetadata','loadeddata','canplay'].forEach(e=>film.addEventListener(e,kick));
@@ -1538,7 +1536,6 @@ document.addEventListener('dragstart',event=>{
   panel.addEventListener('touchstart',kick,{passive:true});
   film.playbackRate=bgv.playbackRate=1;kick();
   const retry=setInterval(()=>{if(started||!panel.isConnected||performance.now()-t0>4000){clearInterval(retry);return}kick()},400);
-  setTimeout(()=>{if(!started)panel.classList.add('op-still')},1200);
   (function tick(){
     const el=performance.now()-t0,dur=film.duration||5.67;
     const target=started?Math.max(shown,Math.min(1,film.currentTime/dur)):Math.min(1,el/5300);shown+=(target-shown)*.3;
