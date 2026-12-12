@@ -696,6 +696,7 @@ body{background-image:none}
 .eb-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;border:1px solid var(--bk);border-top:0;padding:14px clamp(16px,2vw,26px);background:var(--bk);color:#fff;font:700 13px/1.4 var(--mono)}
 .eb-count b{font:900 22px/1 var(--grot);font-style:italic;margin:0 3px 0 8px}
 .eb-count b:first-child{margin-left:0}
+.bgm-credit{display:block;margin-top:8px;font:500 11px/1.5 var(--mono);opacity:.6;letter-spacing:.04em}
 
 /* ---- film demo: code-driven camera language ---- */
 .film-demo{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(20px,3vw,48px);align-items:center;margin-bottom:clamp(40px,5vw,72px)}
@@ -1332,7 +1333,7 @@ document.querySelectorAll('[data-carousel]').forEach(carousel=>{
   </div>
 </section>
 </main>
-<footer><span>LI DESHENG © 2026 / AI FASHION MASTERCLASS · ISSUE Nº15</span><a href="#top">回到顶部 ↑</a></footer>
+<footer><span>LI DESHENG © 2026 / AI FASHION MASTERCLASS · ISSUE Nº15<small class="bgm-credit">背景音乐：埃里克·萨蒂《裸体歌舞》第一号 · Musopen 公有领域录音</small></span><a href="#top">回到顶部 ↑</a></footer>
 
 <div class="enrol-bar" id="enrol-bar" aria-label="快速报名"><a class="pill" href="#curriculum">七天课表</a><a class="pill solid" href="#contact">咨询报名</a></div>
 
@@ -1819,14 +1820,14 @@ new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){m.classList
   if('IntersectionObserver' in window)new IntersectionObserver(es=>es.forEach(e=>{const was=vis;vis=e.isIntersecting;if(vis&&!was){clearTimeout(timer);play(cur)}}),{threshold:.3}).observe(r);else{vis=true;play(0)}
 })();
 </script>
-<audio id="bgm" src="assets/bgm-motion.mp3" loop preload="none" playsinline webkit-playsinline></audio>
+<audio id="bgm" src="assets/bgm-gymnopedie.mp3" loop preload="none" playsinline webkit-playsinline></audio>
 <script>
 /* background music: starts with the visitor's first tap (browsers block sound before that), toggle in the header, remembers "off" */
 (()=>{const a=document.getElementById('bgm'),b=document.getElementById('snd');if(!a||!b)return;
   let want=true,on=false,fadeT=0;try{want=localStorage.getItem('bgm')!=='off'}catch(_){}
   const set=v=>{on=v;b.classList.toggle('on',v);b.setAttribute('aria-pressed',v?'true':'false');b.title=v?'关闭背景音乐':'播放背景音乐'};
   const fade=(to,ms,done)=>{clearInterval(fadeT);const from=a.volume,t0=Date.now();fadeT=setInterval(()=>{const k=Math.min(1,(Date.now()-t0)/ms);try{a.volume=from+(to-from)*k}catch(_){}if(k>=1){clearInterval(fadeT);done&&done()}},40)};
-  const play=()=>{try{a.volume=0}catch(_){}const p=a.play();set(true);fade(.9,1600);if(p&&p.catch)p.catch(()=>set(false));return p};
+  const play=()=>{try{a.volume=0}catch(_){}const p=a.play();set(true);fade(1,2400);if(p&&p.catch)p.catch(()=>set(false));return p};
   const stop=()=>{set(false);fade(0,350,()=>a.pause())};
   b.addEventListener('click',e=>{e.stopPropagation();if(on){want=false;try{localStorage.setItem('bgm','off')}catch(_){}stop()}else{want=true;try{localStorage.removeItem('bgm')}catch(_){}play()}});
   const evs=['touchend','pointerup','click','keydown'];
