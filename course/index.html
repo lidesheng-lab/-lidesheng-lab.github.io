@@ -889,6 +889,8 @@ body{background-image:none}
 .fab-open img{display:block;width:100%;height:auto;aspect-ratio:1/var(--ar,1.5);object-fit:cover;box-shadow:0 18px 30px -18px #15171a66}
 .fabric canvas{position:absolute;pointer-events:none;z-index:2}
 .fabric.gl .fab-open img{visibility:hidden}
+/* WeChat save-protection paints a canvas copy of each image; once the cloth is drawn in WebGL that copy must hide too, or it shows under the swaying cloth */
+.fabric.gl .fab-open .wx-image-display{visibility:hidden!important}
 .fab-tag{display:block;margin-top:12px;font:500 12px/1.5 var(--grot);color:var(--grey)}
 .fab-tag i{font:700 10px/1 var(--mono);font-style:normal;color:var(--bk);margin-right:8px;letter-spacing:.1em}
 .rack-row.pulling,.rack-row.pulling .fabric{cursor:grabbing}
@@ -1715,8 +1717,8 @@ document.addEventListener('dragstart',event=>{
         for(let n=NX;n<NP;n++){const k=n*3,x=P[k],y=P[k+1],z=P[k+2];
           let wind=(Math.sin(t*1.1+y*.012/sc+x*.006)*.6+Math.sin(t*1.9+x*.02/sc)*.4)*wk*640*sc*dt*dt,side=0;
           if(C.W8&&wk){const f=(n/NX|0)/(NY-1),gu=.55+.45*Math.sin(t*.37+C.ph)+.2*Math.sin(t*1.17+C.ph*1.7);
-            wind+=(Math.sin(t*1.6+y*.018/sc+C.ph)*.7+Math.sin(t*2.7+x*.03/sc)*.3)*gu*2600*sc*dt*dt*(.35+f);
-            side=Math.sin(t*.9+C.ph+y*.008/sc)*gu*900*sc*dt*dt*f}
+            wind+=(Math.sin(t*1.6+y*.018/sc+C.ph)*.7+Math.sin(t*2.7+x*.03/sc)*.3)*gu*1500*sc*dt*dt*(.35+f);
+            side=Math.sin(t*.9+C.ph+y*.008/sc)*gu*480*sc*dt*dt*f}
           const vx=(x-Q[k])*.97,vy=(y-Q[k+1])*.97,vz=(z-Q[k+2])*.97;Q[k]=x;Q[k+1]=y;Q[k+2]=z;mv+=Math.abs(vx)+Math.abs(vz);
           P[k]=x+vx+side+(home[n*2]-x)*.004;P[k+1]=y+vy+g;P[k+2]=(z+vz+wind)*.996}
         for(let n=0;n<NX;n++){const k=n*3;P[k]=Q[k]=home[n*2];P[k+1]=Q[k+1]=home[n*2+1];P[k+2]=Q[k+2]=0}
