@@ -1484,21 +1484,20 @@ html.theme-orange{--wt:#f5f5f5;--bk:#111111;--blue:#ff4d1a}
 
 </style>
 <style id="v3">
-/* instructors: large portrait cards */
+/* instructors: small vertical portrait beside the name */
 .teachers{gap:clamp(18px,2vw,28px)!important}
-.teachers .teacher{display:flex;flex-direction:column;padding:0;background:#fff;border:1px solid #11111114;overflow:hidden}
-.teachers .teacher>figure{margin:0!important;position:relative;overflow:hidden;background:#111}
-.teachers .teacher:nth-child(n) figure img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 18%;border:0;box-shadow:none!important;filter:grayscale(1) contrast(1.05);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
-.teachers .teacher:hover figure img{transform:scale(1.03)}
-.teachers .teacher figcaption{display:grid!important;position:absolute;left:0;right:0;bottom:0;gap:6px;padding:48px 22px 18px;background:linear-gradient(transparent,#000000b3)}
-.teachers .teacher .name,.teachers .teacher:nth-child(n) .name{font:900 clamp(26px,2.6vw,34px)/1 var(--grot);font-style:normal;color:#fff;background:none;border:0;padding:0;transform:none;letter-spacing:.04em}
-.teachers .teacher .name-en{display:block;font:700 10px/1 var(--mono);letter-spacing:.18em;color:#ffffffb3;background:none;padding:0}
-.teachers .teacher h3{margin:20px 22px 6px;font:900 clamp(17px,1.4vw,20px)/1.35 var(--grot)}
-.teachers .teacher .teacher-lead{margin:0 22px;font-size:13.5px;line-height:1.6;color:var(--grey)}
-.teachers .teacher .t-hl,.teachers .teacher:nth-child(n) .t-hl{margin:16px 22px 0;padding-top:14px;border-top:1px solid #11111114;background:none!important;text-decoration:none!important;font:800 14px/1.55 var(--grot);color:var(--bk)}
+.teachers .teacher{display:grid;grid-template-columns:clamp(88px,7.6vw,112px) minmax(0,1fr);column-gap:18px;align-content:start;padding:clamp(18px,1.8vw,24px);background:#fff;border:1px solid #11111114}
+.teachers .teacher>*{grid-column:1/-1}
+.teachers .teacher>figure{display:contents}
+.teachers .teacher:nth-child(n) figure img{grid-column:1;grid-row:1/4;align-self:start;display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 20%;border:0;box-shadow:none!important;filter:grayscale(1) contrast(1.05)}
+.teachers .teacher figcaption{display:grid!important;grid-column:2;grid-row:1;gap:5px;position:static;padding:2px 0 0;background:none}
+.teachers .teacher .name,.teachers .teacher:nth-child(n) .name{font:900 clamp(22px,2vw,28px)/1 var(--grot);font-style:normal;color:var(--bk);background:none;border:0;padding:0;transform:none;letter-spacing:.04em;width:auto}
+.teachers .teacher .name-en{display:block;font:700 9.5px/1 var(--mono);letter-spacing:.16em;color:var(--grey);background:none;padding:0;width:auto}
+.teachers .teacher h3{grid-column:2;grid-row:2;margin:12px 0 4px;font:900 15px/1.35 var(--grot)}
+.teachers .teacher .teacher-lead{grid-column:2;grid-row:3;margin:0;font-size:12.5px;line-height:1.6;color:var(--grey)}
+.teachers .teacher .t-hl,.teachers .teacher:nth-child(n) .t-hl{margin:18px 0 0;padding-top:14px;border-top:1px solid #11111114;background:none!important;text-decoration:none!important;font:800 14px/1.55 var(--grot);color:var(--bk)}
 .teachers .teacher .t-hl::before{content:"代表荣誉 / HONORS";display:block;margin-bottom:6px;font:700 10px/1 var(--mono);letter-spacing:.14em;color:#3e1f73}
-.teachers .teacher .t-more{margin:16px 22px 22px}
-@media (max-width:760px){.teachers .teacher:nth-child(n) figure img{aspect-ratio:1/1}.teachers .teacher h3{margin-top:16px}}
+.teachers .teacher .t-more{margin:16px 0 0}
 
 /* video demo: single film */
 .vg-body{grid-template-columns:minmax(0,.78fr) minmax(0,1fr)}
