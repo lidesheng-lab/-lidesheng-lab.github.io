@@ -1166,44 +1166,226 @@ document.querySelectorAll('[data-carousel]').forEach(carousel=>{
 })();
 </script>
 <script>try{if(Date.now()>Date.parse("2026-12-16T23:59:59+08:00"))document.documentElement.classList.add("eb-over")}catch(e){}</script>
-<style id="theme-purple">
-/* trial colour theme, Nike-style: black / white / greys with one flat deep purple; only with ?theme=purple (or ?theme=sport) */
-html.theme-purple{--pur:#3e1f73;--ink:#111111;--g1:#f5f5f5;--g2:#e5e5e5;--g3:#707072;--wt:#f5f5f5;--bk:#111111;--blue:#3e1f73}
-.theme-purple ::selection{background:var(--pur);color:#fff}
-.theme-purple .progress{background:var(--pur)}
-.theme-purple .brand em{background:#111;color:#fff;border-color:#111}
+<style id="theme-previews">
+/* colour previews, only with ?theme=<name>; the default page stays monochrome */
+html.theme-purple{--wt:#f5f5f5;--bk:#111111;--blue:#3e1f73}
+.theme-purple ::selection{background:#3e1f73;color:#ffffff}
+.theme-purple .progress{background:#3e1f73}
+.theme-purple .brand em{background:#111111;color:#fff;border-color:#111111}
 .theme-purple .pill{border-radius:999px;transform:none;box-shadow:none!important}
-.theme-purple .pill.solid{background:#111;color:#fff;border-color:#111}
-.theme-purple .pill.solid:hover{background:var(--pur);border-color:var(--pur);color:#fff}
-.theme-purple .kicker,.theme-purple .cover-edition{background:var(--pur);color:#fff;border-color:var(--pur)}
-.theme-purple .cover-title::after{background:var(--pur)}
-.theme-purple .cover-eb,.theme-purple .eb-bar{background:var(--pur);color:#fff;border-color:var(--pur)}
+.theme-purple .pill.solid{background:#111111;color:#fff;border-color:#111111}
+.theme-purple .pill.solid:hover{background:#3e1f73;border-color:#3e1f73;color:#ffffff}
+.theme-purple .kicker,.theme-purple .cover-edition{background:#3e1f73;color:#ffffff;border-color:#3e1f73}
+.theme-purple .cover-title::after{background:#3e1f73}
+.theme-purple .cover-eb,.theme-purple .eb-bar{background:#3e1f73;color:#ffffff;border-color:#3e1f73}
 .theme-purple .cover-eb-k{color:#cacacb;opacity:1}
-.theme-purple .price-tag{background:#111;color:#fff}
-.theme-purple .marquee{background:#111;color:#fff;border-color:#111}
-.theme-purple .marquee.blue{background:var(--pur);color:#fff}
-.theme-purple .marquee.black{background:#fff;color:#111}
-.theme-purple .ch-no{color:var(--pur);-webkit-text-stroke:0;font-weight:900;font-style:normal;letter-spacing:-.05em}
-.theme-purple .teacher .t-hl{background:linear-gradient(transparent 84%,var(--pur) 84%);-webkit-box-decoration-break:clone;box-decoration-break:clone;display:inline}
-.theme-purple .text-link{border-bottom-color:#111}
-.theme-purple .text-link:hover{background:#111;color:#fff}
-.theme-purple .lesson{border-left-color:var(--pur)}
-.theme-purple .ad-tabs button.on{background:#111;color:#fff;border-color:#111}
-.theme-purple .contact{background:var(--pur)}
-.theme-purple footer{background:#111}
-.theme-purple .contact h2{color:#fff}
+.theme-purple .price-tag{background:#111111;color:#fff}
+.theme-purple .marquee{background:#111111;color:#fff;border-color:#111111}
+.theme-purple .marquee.blue{background:#3e1f73;color:#ffffff}
+.theme-purple .marquee.black{background:#fff;color:#111111}
+.theme-purple .ch-no{color:#3e1f73;-webkit-text-stroke:0;font-weight:900;font-style:normal;letter-spacing:-.05em}
+.theme-purple .teacher .t-hl{background:linear-gradient(transparent 84%,#3e1f73 84%);-webkit-box-decoration-break:clone;box-decoration-break:clone;display:inline}
+.theme-purple .text-link{border-bottom-color:#111111}
+.theme-purple .text-link:hover{background:#111111;color:#fff}
+.theme-purple .lesson{border-left-color:#3e1f73}
+.theme-purple .ad-tabs button.on{background:#111111;color:#fff;border-color:#111111}
+.theme-purple .contact{background:#3e1f73}
+.theme-purple footer{background:#111111}
+.theme-purple .contact h2,.theme-purple .contact,.theme-purple .contact p,.theme-purple .contact span{color:#ffffff}
 .theme-purple .contact .kicker{color:#cacacb!important}
-.theme-purple .contact strong{background:#111!important;color:#fff}
-.theme-purple .contact .text-link{border-color:#fff}
-.theme-purple .contact .pill.solid{background:#fff;color:#111;border-color:#fff}
-.theme-purple .contact .pill.solid:hover{background:#111;color:#fff;border-color:#111}
-.theme-purple #cohort14-opening .opening-edition,.theme-purple .op-rec{background:#111;color:#fff}
-.theme-purple .op-band{background:var(--pur);color:#fff}
-.theme-purple .op-load span{background:var(--pur)}
-.theme-purple #cohort14-opening button{background:#111;color:#fff;border-color:#111;border-radius:999px}
+.theme-purple .contact strong{background:#111111!important;color:#fff}
+.theme-purple .contact .text-link,.theme-purple .contact .mail{border-color:#ffffff;color:#ffffff}
+.theme-purple .contact .pill.solid{background:#fff;color:#111111;border-color:#fff}
+.theme-purple .contact .pill.solid span{color:#111111}
+.theme-purple .contact .pill.solid:hover{background:#111111;color:#fff;border-color:#111111}
+.theme-purple .contact .curve path{stroke:#ffffff}
+.theme-purple #cohort14-opening .opening-edition,.theme-purple .op-rec{background:#111111;color:#fff}
+.theme-purple .op-band{background:#3e1f73;color:#ffffff}
+.theme-purple .op-load span{background:#3e1f73}
+.theme-purple #cohort14-opening button{background:#111111;color:#fff;border-color:#111111;border-radius:999px}
 .theme-purple .op-welcome{color:#5a5a5e}
+html.theme-klein{--wt:#f4f4f2;--bk:#111111;--blue:#002fa7}
+.theme-klein ::selection{background:#002fa7;color:#ffffff}
+.theme-klein .progress{background:#002fa7}
+.theme-klein .brand em{background:#111111;color:#fff;border-color:#111111}
+.theme-klein .pill{border-radius:999px;transform:none;box-shadow:none!important}
+.theme-klein .pill.solid{background:#111111;color:#fff;border-color:#111111}
+.theme-klein .pill.solid:hover{background:#002fa7;border-color:#002fa7;color:#ffffff}
+.theme-klein .kicker,.theme-klein .cover-edition{background:#002fa7;color:#ffffff;border-color:#002fa7}
+.theme-klein .cover-title::after{background:#002fa7}
+.theme-klein .cover-eb,.theme-klein .eb-bar{background:#002fa7;color:#ffffff;border-color:#002fa7}
+.theme-klein .cover-eb-k{color:#c9d3f0;opacity:1}
+.theme-klein .price-tag{background:#111111;color:#fff}
+.theme-klein .marquee{background:#111111;color:#fff;border-color:#111111}
+.theme-klein .marquee.blue{background:#002fa7;color:#ffffff}
+.theme-klein .marquee.black{background:#fff;color:#111111}
+.theme-klein .ch-no{color:#002fa7;-webkit-text-stroke:0;font-weight:900;font-style:normal;letter-spacing:-.05em}
+.theme-klein .teacher .t-hl{background:linear-gradient(transparent 84%,#002fa7 84%);-webkit-box-decoration-break:clone;box-decoration-break:clone;display:inline}
+.theme-klein .text-link{border-bottom-color:#111111}
+.theme-klein .text-link:hover{background:#111111;color:#fff}
+.theme-klein .lesson{border-left-color:#002fa7}
+.theme-klein .ad-tabs button.on{background:#111111;color:#fff;border-color:#111111}
+.theme-klein .contact{background:#002fa7}
+.theme-klein footer{background:#111111}
+.theme-klein .contact h2,.theme-klein .contact,.theme-klein .contact p,.theme-klein .contact span{color:#ffffff}
+.theme-klein .contact .kicker{color:#c9d3f0!important}
+.theme-klein .contact strong{background:#111111!important;color:#fff}
+.theme-klein .contact .text-link,.theme-klein .contact .mail{border-color:#ffffff;color:#ffffff}
+.theme-klein .contact .pill.solid{background:#fff;color:#111111;border-color:#fff}
+.theme-klein .contact .pill.solid span{color:#111111}
+.theme-klein .contact .pill.solid:hover{background:#111111;color:#fff;border-color:#111111}
+.theme-klein .contact .curve path{stroke:#ffffff}
+.theme-klein #cohort14-opening .opening-edition,.theme-klein .op-rec{background:#111111;color:#fff}
+.theme-klein .op-band{background:#002fa7;color:#ffffff}
+.theme-klein .op-load span{background:#002fa7}
+.theme-klein #cohort14-opening button{background:#111111;color:#fff;border-color:#111111;border-radius:999px}
+.theme-klein .op-welcome{color:#5a5a5e}
+html.theme-burgundy{--wt:#f3efec;--bk:#1c1416;--blue:#6e1423}
+.theme-burgundy ::selection{background:#6e1423;color:#ffffff}
+.theme-burgundy .progress{background:#6e1423}
+.theme-burgundy .brand em{background:#1c1416;color:#fff;border-color:#1c1416}
+.theme-burgundy .pill{border-radius:999px;transform:none;box-shadow:none!important}
+.theme-burgundy .pill.solid{background:#1c1416;color:#fff;border-color:#1c1416}
+.theme-burgundy .pill.solid:hover{background:#6e1423;border-color:#6e1423;color:#ffffff}
+.theme-burgundy .kicker,.theme-burgundy .cover-edition{background:#6e1423;color:#ffffff;border-color:#6e1423}
+.theme-burgundy .cover-title::after{background:#6e1423}
+.theme-burgundy .cover-eb,.theme-burgundy .eb-bar{background:#6e1423;color:#ffffff;border-color:#6e1423}
+.theme-burgundy .cover-eb-k{color:#e3c9cd;opacity:1}
+.theme-burgundy .price-tag{background:#1c1416;color:#fff}
+.theme-burgundy .marquee{background:#1c1416;color:#fff;border-color:#1c1416}
+.theme-burgundy .marquee.blue{background:#6e1423;color:#ffffff}
+.theme-burgundy .marquee.black{background:#fff;color:#1c1416}
+.theme-burgundy .ch-no{color:#6e1423;-webkit-text-stroke:0;font-weight:900;font-style:normal;letter-spacing:-.05em}
+.theme-burgundy .teacher .t-hl{background:linear-gradient(transparent 84%,#6e1423 84%);-webkit-box-decoration-break:clone;box-decoration-break:clone;display:inline}
+.theme-burgundy .text-link{border-bottom-color:#1c1416}
+.theme-burgundy .text-link:hover{background:#1c1416;color:#fff}
+.theme-burgundy .lesson{border-left-color:#6e1423}
+.theme-burgundy .ad-tabs button.on{background:#1c1416;color:#fff;border-color:#1c1416}
+.theme-burgundy .contact{background:#6e1423}
+.theme-burgundy footer{background:#1c1416}
+.theme-burgundy .contact h2,.theme-burgundy .contact,.theme-burgundy .contact p,.theme-burgundy .contact span{color:#ffffff}
+.theme-burgundy .contact .kicker{color:#e3c9cd!important}
+.theme-burgundy .contact strong{background:#1c1416!important;color:#fff}
+.theme-burgundy .contact .text-link,.theme-burgundy .contact .mail{border-color:#ffffff;color:#ffffff}
+.theme-burgundy .contact .pill.solid{background:#fff;color:#1c1416;border-color:#fff}
+.theme-burgundy .contact .pill.solid span{color:#1c1416}
+.theme-burgundy .contact .pill.solid:hover{background:#1c1416;color:#fff;border-color:#1c1416}
+.theme-burgundy .contact .curve path{stroke:#ffffff}
+.theme-burgundy #cohort14-opening .opening-edition,.theme-burgundy .op-rec{background:#1c1416;color:#fff}
+.theme-burgundy .op-band{background:#6e1423;color:#ffffff}
+.theme-burgundy .op-load span{background:#6e1423}
+.theme-burgundy #cohort14-opening button{background:#1c1416;color:#fff;border-color:#1c1416;border-radius:999px}
+.theme-burgundy .op-welcome{color:#5a5a5e}
+html.theme-green{--wt:#eff1ec;--bk:#111a15;--blue:#1f3d2b}
+.theme-green ::selection{background:#1f3d2b;color:#ffffff}
+.theme-green .progress{background:#1f3d2b}
+.theme-green .brand em{background:#111a15;color:#fff;border-color:#111a15}
+.theme-green .pill{border-radius:999px;transform:none;box-shadow:none!important}
+.theme-green .pill.solid{background:#111a15;color:#fff;border-color:#111a15}
+.theme-green .pill.solid:hover{background:#1f3d2b;border-color:#1f3d2b;color:#ffffff}
+.theme-green .kicker,.theme-green .cover-edition{background:#1f3d2b;color:#ffffff;border-color:#1f3d2b}
+.theme-green .cover-title::after{background:#1f3d2b}
+.theme-green .cover-eb,.theme-green .eb-bar{background:#1f3d2b;color:#ffffff;border-color:#1f3d2b}
+.theme-green .cover-eb-k{color:#c4d1c8;opacity:1}
+.theme-green .price-tag{background:#111a15;color:#fff}
+.theme-green .marquee{background:#111a15;color:#fff;border-color:#111a15}
+.theme-green .marquee.blue{background:#1f3d2b;color:#ffffff}
+.theme-green .marquee.black{background:#fff;color:#111a15}
+.theme-green .ch-no{color:#1f3d2b;-webkit-text-stroke:0;font-weight:900;font-style:normal;letter-spacing:-.05em}
+.theme-green .teacher .t-hl{background:linear-gradient(transparent 84%,#1f3d2b 84%);-webkit-box-decoration-break:clone;box-decoration-break:clone;display:inline}
+.theme-green .text-link{border-bottom-color:#111a15}
+.theme-green .text-link:hover{background:#111a15;color:#fff}
+.theme-green .lesson{border-left-color:#1f3d2b}
+.theme-green .ad-tabs button.on{background:#111a15;color:#fff;border-color:#111a15}
+.theme-green .contact{background:#1f3d2b}
+.theme-green footer{background:#111a15}
+.theme-green .contact h2,.theme-green .contact,.theme-green .contact p,.theme-green .contact span{color:#ffffff}
+.theme-green .contact .kicker{color:#c4d1c8!important}
+.theme-green .contact strong{background:#111a15!important;color:#fff}
+.theme-green .contact .text-link,.theme-green .contact .mail{border-color:#ffffff;color:#ffffff}
+.theme-green .contact .pill.solid{background:#fff;color:#111a15;border-color:#fff}
+.theme-green .contact .pill.solid span{color:#111a15}
+.theme-green .contact .pill.solid:hover{background:#111a15;color:#fff;border-color:#111a15}
+.theme-green .contact .curve path{stroke:#ffffff}
+.theme-green #cohort14-opening .opening-edition,.theme-green .op-rec{background:#111a15;color:#fff}
+.theme-green .op-band{background:#1f3d2b;color:#ffffff}
+.theme-green .op-load span{background:#1f3d2b}
+.theme-green #cohort14-opening button{background:#111a15;color:#fff;border-color:#111a15;border-radius:999px}
+.theme-green .op-welcome{color:#5a5a5e}
+html.theme-camel{--wt:#f2ece3;--bk:#1f1a15;--blue:#8c6239}
+.theme-camel ::selection{background:#8c6239;color:#ffffff}
+.theme-camel .progress{background:#8c6239}
+.theme-camel .brand em{background:#1f1a15;color:#fff;border-color:#1f1a15}
+.theme-camel .pill{border-radius:999px;transform:none;box-shadow:none!important}
+.theme-camel .pill.solid{background:#1f1a15;color:#fff;border-color:#1f1a15}
+.theme-camel .pill.solid:hover{background:#8c6239;border-color:#8c6239;color:#ffffff}
+.theme-camel .kicker,.theme-camel .cover-edition{background:#8c6239;color:#ffffff;border-color:#8c6239}
+.theme-camel .cover-title::after{background:#8c6239}
+.theme-camel .cover-eb,.theme-camel .eb-bar{background:#8c6239;color:#ffffff;border-color:#8c6239}
+.theme-camel .cover-eb-k{color:#ead9c4;opacity:1}
+.theme-camel .price-tag{background:#1f1a15;color:#fff}
+.theme-camel .marquee{background:#1f1a15;color:#fff;border-color:#1f1a15}
+.theme-camel .marquee.blue{background:#8c6239;color:#ffffff}
+.theme-camel .marquee.black{background:#fff;color:#1f1a15}
+.theme-camel .ch-no{color:#8c6239;-webkit-text-stroke:0;font-weight:900;font-style:normal;letter-spacing:-.05em}
+.theme-camel .teacher .t-hl{background:linear-gradient(transparent 84%,#8c6239 84%);-webkit-box-decoration-break:clone;box-decoration-break:clone;display:inline}
+.theme-camel .text-link{border-bottom-color:#1f1a15}
+.theme-camel .text-link:hover{background:#1f1a15;color:#fff}
+.theme-camel .lesson{border-left-color:#8c6239}
+.theme-camel .ad-tabs button.on{background:#1f1a15;color:#fff;border-color:#1f1a15}
+.theme-camel .contact{background:#8c6239}
+.theme-camel footer{background:#1f1a15}
+.theme-camel .contact h2,.theme-camel .contact,.theme-camel .contact p,.theme-camel .contact span{color:#ffffff}
+.theme-camel .contact .kicker{color:#ead9c4!important}
+.theme-camel .contact strong{background:#1f1a15!important;color:#fff}
+.theme-camel .contact .text-link,.theme-camel .contact .mail{border-color:#ffffff;color:#ffffff}
+.theme-camel .contact .pill.solid{background:#fff;color:#1f1a15;border-color:#fff}
+.theme-camel .contact .pill.solid span{color:#1f1a15}
+.theme-camel .contact .pill.solid:hover{background:#1f1a15;color:#fff;border-color:#1f1a15}
+.theme-camel .contact .curve path{stroke:#ffffff}
+.theme-camel #cohort14-opening .opening-edition,.theme-camel .op-rec{background:#1f1a15;color:#fff}
+.theme-camel .op-band{background:#8c6239;color:#ffffff}
+.theme-camel .op-load span{background:#8c6239}
+.theme-camel #cohort14-opening button{background:#1f1a15;color:#fff;border-color:#1f1a15;border-radius:999px}
+.theme-camel .op-welcome{color:#5a5a5e}
+html.theme-orange{--wt:#f5f5f5;--bk:#111111;--blue:#ff4d1a}
+.theme-orange ::selection{background:#ff4d1a;color:#111111}
+.theme-orange .progress{background:#ff4d1a}
+.theme-orange .brand em{background:#111111;color:#fff;border-color:#111111}
+.theme-orange .pill{border-radius:999px;transform:none;box-shadow:none!important}
+.theme-orange .pill.solid{background:#111111;color:#fff;border-color:#111111}
+.theme-orange .pill.solid:hover{background:#ff4d1a;border-color:#ff4d1a;color:#111111}
+.theme-orange .kicker,.theme-orange .cover-edition{background:#ff4d1a;color:#111111;border-color:#ff4d1a}
+.theme-orange .cover-title::after{background:#ff4d1a}
+.theme-orange .cover-eb,.theme-orange .eb-bar{background:#ff4d1a;color:#111111;border-color:#ff4d1a}
+.theme-orange .cover-eb-k{color:#2a2a2a;opacity:1}
+.theme-orange .price-tag{background:#111111;color:#fff}
+.theme-orange .marquee{background:#111111;color:#fff;border-color:#111111}
+.theme-orange .marquee.blue{background:#ff4d1a;color:#111111}
+.theme-orange .marquee.black{background:#fff;color:#111111}
+.theme-orange .ch-no{color:#ff4d1a;-webkit-text-stroke:0;font-weight:900;font-style:normal;letter-spacing:-.05em}
+.theme-orange .teacher .t-hl{background:linear-gradient(transparent 84%,#ff4d1a 84%);-webkit-box-decoration-break:clone;box-decoration-break:clone;display:inline}
+.theme-orange .text-link{border-bottom-color:#111111}
+.theme-orange .text-link:hover{background:#111111;color:#fff}
+.theme-orange .lesson{border-left-color:#ff4d1a}
+.theme-orange .ad-tabs button.on{background:#111111;color:#fff;border-color:#111111}
+.theme-orange .contact{background:#ff4d1a}
+.theme-orange footer{background:#111111}
+.theme-orange .contact h2,.theme-orange .contact,.theme-orange .contact p,.theme-orange .contact span{color:#111111}
+.theme-orange .contact .kicker{color:#2a2a2a!important}
+.theme-orange .contact strong{background:#111111!important;color:#fff}
+.theme-orange .contact .text-link,.theme-orange .contact .mail{border-color:#111111;color:#111111}
+.theme-orange .contact .pill.solid{background:#fff;color:#111111;border-color:#fff}
+.theme-orange .contact .pill.solid span{color:#111111}
+.theme-orange .contact .pill.solid:hover{background:#111111;color:#fff;border-color:#111111}
+.theme-orange .contact .curve path{stroke:#111111}
+.theme-orange #cohort14-opening .opening-edition,.theme-orange .op-rec{background:#111111;color:#fff}
+.theme-orange .op-band{background:#ff4d1a;color:#111111}
+.theme-orange .op-load span{background:#ff4d1a}
+.theme-orange #cohort14-opening button{background:#111111;color:#fff;border-color:#111111;border-radius:999px}
+.theme-orange .op-welcome{color:#5a5a5e}
 </style>
-<script>try{var t=new URLSearchParams(location.search).get('theme');if(t==='purple'||t==='sport')document.documentElement.classList.add('theme-purple')}catch(e){}</script>
+<script>try{var t=new URLSearchParams(location.search).get('theme');if(t==='sport')t='purple';if(["purple", "klein", "burgundy", "green", "camel", "orange"].indexOf(t)>-1)document.documentElement.classList.add('theme-'+t)}catch(e){}</script>
 </head><body>
 <div style="display:none" aria-hidden="true"><img src="assets/share-wechat.jpg" alt="" width="800" height="800" data-wx-skip></div>
 <header class="folio"><a class="brand" href="#top">LI DESHENG<em>Nº15</em></a><nav aria-label="主导航"><a class="d" href="#fanchao">主讲</a><a class="d" href="#works">作品</a><a href="#curriculum">课表</a><a class="d" href="#learners">学员</a><a class="d" href="#pricing">学费</a><a class="d" href="elan.html">ÉLAN 赠礼</a><a class="pill solid" href="#contact">咨询报名</a></nav></header>
