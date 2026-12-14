@@ -1,0 +1,21 @@
+name: Deploy to Tencent Cloud COS (mainland China)
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+concurrency: deploy-cos
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q cos-python-sdk-v5 tencentcloud-sdk-python-cdn
+      - run: python .github/scripts/deploy_cos.py
+        env:
+          TENCENT_SECRET_ID: ${{ secrets.TENCENT_SECRET_ID }}
+          TENCENT_SECRET_KEY: ${{ secrets.TENCENT_SECRET_KEY }}
+          COS_BUCKET: ${{ secrets.COS_BUCKET }}
+          COS_REGION: ${{ secrets.COS_REGION }}
