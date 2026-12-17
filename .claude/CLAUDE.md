@@ -16,9 +16,9 @@
 2. 本地检查修改后的内容、视觉效果和功能：用 Playwright 分别截取电脑端（1440×900）和手机端（iPhone 13）。页面打开时会弹出开场影片 `<dialog>`，截图前要先关掉它。
 3. 提交到 `main` 分支并推送。
 4. 用 `gh run list` 检查 GitHub Actions：
-   - `Deploy course to Tencent Cloud`（`.github/workflows/deploy-course-tencent.yml`）：`course/**` 有改动时自动触发，通过 SSH + rsync 同步到腾讯云服务器（覆盖前先备份到服务器的 `~/course-deploy-backups/`，从不删除文件），部署后自动核对正式官网是否已返回新的 `index.html`。服务器登录信息保存在 GitHub Secrets（`COURSE_TENCENT_HOST` / `COURSE_TENCENT_USER` / `COURSE_TENCENT_PASSWORD`），没配置时只给出警告、不部署。也可以用 `gh workflow run deploy-course-tencent.yml -f mode=check|dry-run|deploy` 手动执行（check 只读检查服务器）。
+   - `Deploy to Tencent Cloud COS (mainland China)`（`deploy-cos.yml`）是用户指定的部署方案，不要另行配置 SSH 服务器部署。`Deploy course to Tencent Cloud`（SSH，需 `COURSE_TENCENT_ENABLED=true`）保持原样、默认不执行。
    - 绝对不要让用户在聊天里发送密码，密钥只由用户本人填写到 GitHub Secrets。
-   - `Deploy to Tencent Cloud COS (mainland China)`（`deploy-cos.yml`）：未配置 COS 密钥时会跳过上传，但仍显示“成功”，必须看日志确认是否真的上传了。
+   - `deploy-cos.yml`：需要 Secrets `TENCENT_SECRET_ID` / `TENCENT_SECRET_KEY` / `COS_BUCKET` / `COS_REGION`；未配置 COS 密钥时会跳过上传，但仍显示“成功”，必须看日志确认是否真的上传了。
    - **“success”或“skipped”不等于已上线**，一定要看日志并到正式官网核实。
 5. 部署失败时主动排查并修复。
 6. 必要时刷新 CDN 缓存（正式官网前面是腾讯云 EdgeOne；HTML 返回 `Cache-Control: no-cache`，图片和视频改了同名文件时需要刷新）。
@@ -35,6 +35,6 @@
 
 ## 四、线上架构（2026-12-17 实测）
 
-- course.lidesheng.art → 腾讯云 EdgeOne → 源站 nginx/1.24.0（Ubuntu 服务器），静态文件，对应仓库 `course/` 目录。
+- course.lidesheng.art → 腾讯云 EdgeOne → 源站响应头为 nginx/1.24.0（Ubuntu），不是 COS（COS 源站会返回 `Server: tencent-cos`）。判断是否已切到 COS：看响应头 `Server` 和 `x-cos-request-id`。
 - lidesheng.art / www.lidesheng.art → EdgeOne，源站为 GitHub Pages。
 - 云端会话的网络白名单中需要有 `course.lidesheng.art`，才能直接核实正式官网。
