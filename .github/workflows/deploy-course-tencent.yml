@@ -1,5 +1,19 @@
 name: Deploy course to Tencent Cloud
 
+# Syncs the tracked files in course/ to the Tencent Cloud server behind
+# https://course.lidesheng.art/course/ (EdgeOne -> nginx). Never deletes files;
+# every overwritten file is backed up on the server first.
+#
+# Credentials (Settings -> Secrets and variables -> Actions -> Secrets):
+#   COURSE_TENCENT_HOST       server IP or host name
+#   COURSE_TENCENT_USER       SSH login user
+#   COURSE_TENCENT_PASSWORD   SSH password   (or COURSE_TENCENT_SSH_KEY: private key)
+#   COURSE_TENCENT_PORT       optional, default 22
+#   COURSE_TENCENT_KNOWN_HOSTS optional; when missing the host key is pinned
+#                              on first use and its fingerprint is printed
+# Optional repository variables override the same names (HOST/USER/PORT/PATH/BACKUP_PATH).
+# Without credentials the job only prints a warning and does nothing.
+
 on:
   push:
     branches: [main]
@@ -7,10 +21,11 @@ on:
       - 'course/**'
   workflow_dispatch:
     inputs:
-      dry_run:
-        description: 'Preview changes without writing to the server'
-        type: boolean
-        default: true
+      mode:
+        description: 'check = read-only server inspection, dry-run = preview, deploy = sync for real'
+        type: choice
+        options: [check, dry-run, deploy]
+        default: check
 
 permissions:
   contents: read
@@ -19,62 +34,127 @@ concurrency:
   group: course-tencent-production
   cancel-in-progress: false
 
+env:
+  # Web directory on the server that serves https://course.lidesheng.art/course/
+  DEFAULT_DEPLOY_PATH: ''
+  LIVE_URL: https://course.lidesheng.art/course/
+
 jobs:
   deploy:
-    # Explicitly enable only after the live course directory, data paths,
-    # SSH host fingerprint and limited deployment account are verified.
-    if: ${{ vars.COURSE_TENCENT_ENABLED == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     environment: course-tencent
     env:
-      DEPLOY_HOST: ${{ vars.COURSE_TENCENT_HOST }}
-      DEPLOY_PORT: ${{ vars.COURSE_TENCENT_PORT || '22' }}
-      DEPLOY_USER: ${{ vars.COURSE_TENCENT_USER }}
-      DEPLOY_PATH: ${{ vars.COURSE_TENCENT_PATH }}
-      BACKUP_PATH: ${{ vars.COURSE_TENCENT_BACKUP_PATH }}
-      DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+      MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.mode || 'deploy' }}
+      DEPLOY_HOST: ${{ vars.COURSE_TENCENT_HOST || secrets.COURSE_TENCENT_HOST }}
+      DEPLOY_PORT: ${{ vars.COURSE_TENCENT_PORT || secrets.COURSE_TENCENT_PORT || '22' }}
+      DEPLOY_USER: ${{ vars.COURSE_TENCENT_USER || secrets.COURSE_TENCENT_USER }}
+      VAR_DEPLOY_PATH: ${{ vars.COURSE_TENCENT_PATH }}
+      VAR_BACKUP_PATH: ${{ vars.COURSE_TENCENT_BACKUP_PATH }}
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-        with:
-          persist-credentials: false
-          sparse-checkout: course
-      - name: Validate deployment settings and SSH identity
+      - name: Check credentials
+        id: cfg
         shell: bash
         env:
           SSH_KEY: ${{ secrets.COURSE_TENCENT_SSH_KEY }}
+          SSH_PASSWORD: ${{ secrets.COURSE_TENCENT_PASSWORD }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$DEPLOY_HOST" || -z "$DEPLOY_USER" || ( -z "$SSH_KEY" && -z "$SSH_PASSWORD" ) ]]; then
+            echo "::warning::Course server credentials are not configured - nothing was deployed to course.lidesheng.art."
+            echo "ready=false" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          [[ "$DEPLOY_HOST" =~ ^[a-zA-Z0-9][a-zA-Z0-9.:-]*$ ]] || { echo "::error::Invalid host"; exit 1; }
+          [[ "$DEPLOY_PORT" =~ ^[0-9]{1,5}$ ]] && (( 10#$DEPLOY_PORT >= 1 && 10#$DEPLOY_PORT <= 65535 )) || { echo "::error::Invalid port"; exit 1; }
+          [[ "$DEPLOY_USER" =~ ^[a-z_][a-z0-9_-]*$ ]] || { echo "::error::Invalid user"; exit 1; }
+          echo "ready=true" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        if: steps.cfg.outputs.ready == 'true'
+        with:
+          persist-credentials: false
+          sparse-checkout: course
+
+      - name: Prepare SSH
+        if: steps.cfg.outputs.ready == 'true'
+        shell: bash
+        env:
+          SSH_KEY: ${{ secrets.COURSE_TENCENT_SSH_KEY }}
+          SSH_PASSWORD: ${{ secrets.COURSE_TENCENT_PASSWORD }}
           KNOWN_HOSTS: ${{ secrets.COURSE_TENCENT_KNOWN_HOSTS }}
         run: |
           set -euo pipefail
-          [[ "$DEPLOY_HOST" =~ ^[a-zA-Z0-9][a-zA-Z0-9.-]*$ ]]
-          [[ "$DEPLOY_PORT" =~ ^[0-9]{1,5}$ ]]
-          (( 10#$DEPLOY_PORT >= 1 && 10#$DEPLOY_PORT <= 65535 ))
-          [[ "$DEPLOY_USER" =~ ^[a-z_][a-z0-9_-]*$ && "$DEPLOY_USER" != root ]]
-          for p in "$DEPLOY_PATH" "$BACKUP_PATH"; do
-            [[ "$p" =~ ^(/[a-zA-Z0-9_-][a-zA-Z0-9_.-]*){2,}$ ]]
-          done
-          [[ "$DEPLOY_PATH" != "$BACKUP_PATH" && "$BACKUP_PATH/" != "$DEPLOY_PATH/"* && "$DEPLOY_PATH/" != "$BACKUP_PATH/"* ]]
-          [[ -n "$SSH_KEY" && -n "$KNOWN_HOSTS" ]]
           install -d -m 700 ~/.ssh
           umask 077
-          printf '%s\n' "$SSH_KEY" > ~/.ssh/course_deploy
-          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/course_known_hosts
-          test -f course/index.html
-      - name: Verify explicitly authorized server target
+          opts="-p $DEPLOY_PORT -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/course_known_hosts -o ConnectTimeout=15"
+          if [[ -n "$KNOWN_HOSTS" ]]; then
+            printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/course_known_hosts
+          else
+            ssh-keyscan -p "$DEPLOY_PORT" -T 15 "$DEPLOY_HOST" 2>/dev/null > ~/.ssh/course_known_hosts
+            test -s ~/.ssh/course_known_hosts
+            echo "::warning::COURSE_TENCENT_KNOWN_HOSTS not set - trusting the server's current host key:"
+            ssh-keygen -lf ~/.ssh/course_known_hosts
+          fi
+          if [[ -n "$SSH_KEY" ]]; then
+            printf '%s\n' "$SSH_KEY" > ~/.ssh/course_deploy
+            echo "SSH_CMD=ssh -i $HOME/.ssh/course_deploy -o BatchMode=yes $opts" >> "$GITHUB_ENV"
+          else
+            sudo apt-get install -y -qq sshpass >/dev/null
+            echo "SSHPASS=$SSH_PASSWORD" >> "$GITHUB_ENV"
+            echo "SSH_CMD=sshpass -e ssh -o PubkeyAuthentication=no -o PreferredAuthentications=password,keyboard-interactive $opts" >> "$GITHUB_ENV"
+          fi
+
+      - name: Inspect server (read-only)
+        if: steps.cfg.outputs.ready == 'true'
         shell: bash
         run: |
           set -euo pipefail
-          ssh -i ~/.ssh/course_deploy -p "$DEPLOY_PORT" -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$HOME/.ssh/course_known_hosts" -o ConnectTimeout=15 "$DEPLOY_USER@$DEPLOY_HOST" "test -d '$DEPLOY_PATH' && test -f '$DEPLOY_PATH/.course-deploy-target' && test -d '$BACKUP_PATH' && test -w '$BACKUP_PATH' && test -w '$DEPLOY_PATH' && command -v rsync >/dev/null"
+          curl -fsS "$LIVE_URL?v=$GITHUB_RUN_ID" -o /tmp/live.html
+          live_md5=$(md5sum < /tmp/live.html | cut -d' ' -f1); live_size=$(stat -c %s /tmp/live.html)
+          echo "Live index.html md5: $live_md5 size: $live_size"
+          $SSH_CMD "$DEPLOY_USER@$DEPLOY_HOST" "bash -s" <<EOF
+          echo "== whoami: \$(whoami)   rsync: \$(command -v rsync || echo MISSING)"
+          echo "== nginx config mentioning course.lidesheng.art"
+          for f in \$(grep -rIl 'course.lidesheng.art' /etc/nginx 2>/dev/null); do echo "-- \$f"; grep -nE 'server_name|listen|root|alias|location|return|rewrite|index' "\$f"; done
+          echo "== files identical to the live course page"
+          find / -xdev \( -path /proc -o -path /sys -o -path /dev \) -prune -o -type f -name index.html -size ${live_size}c -print 2>/dev/null | head -20 | while read -r f; do
+            m=\$(md5sum "\$f" | cut -d' ' -f1); w=no; [ -w "\$f" ] && [ -w "\$(dirname "\$f")" ] && w=yes
+            echo "\$f md5=\$m writable=\$w live_match=\$([ "\$m" = "$live_md5" ] && echo yes || echo no)"
+          done
+          EOF
+
       - name: Sync tracked course files with backups (never delete)
+        if: steps.cfg.outputs.ready == 'true' && env.MODE != 'check'
         shell: bash
         run: |
           set -euo pipefail
+          DEPLOY_PATH="${VAR_DEPLOY_PATH:-$DEFAULT_DEPLOY_PATH}"
+          if [[ -z "$DEPLOY_PATH" ]]; then echo "::warning::Deploy path not configured yet - run mode=check and set DEFAULT_DEPLOY_PATH."; exit 0; fi
+          [[ "$DEPLOY_PATH" =~ ^(/[a-zA-Z0-9_-][a-zA-Z0-9_.-]*){2,}$ ]] || { echo "::error::Invalid deploy path"; exit 1; }
+          remote_home=$($SSH_CMD "$DEPLOY_USER@$DEPLOY_HOST" 'printf %s "$HOME"')
+          BACKUP_PATH="${VAR_BACKUP_PATH:-$remote_home/course-deploy-backups}"
+          [[ "$BACKUP_PATH" =~ ^(/[a-zA-Z0-9_-][a-zA-Z0-9_.-]*){2,}$ ]] || { echo "::error::Invalid backup path"; exit 1; }
+          [[ "$DEPLOY_PATH" != "$BACKUP_PATH" && "$BACKUP_PATH/" != "$DEPLOY_PATH/"* && "$DEPLOY_PATH/" != "$BACKUP_PATH/"* ]]
+          # Only write to a directory proven to be the live site: its index.html must equal
+          # what https://course.lidesheng.art/course/ serves right now (or carry the marker file).
+          live_md5=$(curl -fsS "$LIVE_URL?v=$GITHUB_RUN_ID" | md5sum | cut -d' ' -f1)
+          $SSH_CMD "$DEPLOY_USER@$DEPLOY_HOST" "test -d '$DEPLOY_PATH' && test -w '$DEPLOY_PATH' && command -v rsync >/dev/null && mkdir -p '$BACKUP_PATH' && test -w '$BACKUP_PATH' && { test -f '$DEPLOY_PATH/.course-deploy-target' || [ \"\$(md5sum < '$DEPLOY_PATH/index.html' | cut -d' ' -f1)\" = '$live_md5' ]; }" \
+            || { echo "::error::$DEPLOY_PATH is not verified as the live course directory (or is not writable / rsync missing)."; exit 1; }
           stage="$(mktemp -d)"
           trap 'rm -rf "$stage"' EXIT
           git archive HEAD course | tar -xf - -C "$stage"
           options=(--recursive --times --safe-links --backup --backup-dir="$BACKUP_PATH/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" --itemize-changes --exclude='.course-deploy-target' --exclude='.env*' --exclude='*.db' --exclude='*.sqlite*' --exclude='data/' --exclude='uploads/' --exclude='logs/' --exclude='config/' --exclude='*.pem' --exclude='*.key')
-          if [[ "$DRY_RUN" == true ]]; then options+=(--dry-run); fi
-          rsync "${options[@]}" -e "ssh -i $HOME/.ssh/course_deploy -p $DEPLOY_PORT -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/course_known_hosts -o ConnectTimeout=15" "$stage/course/" "$DEPLOY_USER@$DEPLOY_HOST:$DEPLOY_PATH/"
+          if [[ "$MODE" == dry-run ]]; then options+=(--dry-run); fi
+          rsync "${options[@]}" -e "$SSH_CMD" "$stage/course/" "$DEPLOY_USER@$DEPLOY_HOST:$DEPLOY_PATH/"
+          if [[ "$MODE" == deploy ]]; then
+            sleep 5
+            want=$(md5sum < course/index.html | cut -d' ' -f1)
+            got=$(curl -fsS "$LIVE_URL?v=$GITHUB_RUN_ID-after" | md5sum | cut -d' ' -f1)
+            echo "repo md5=$want live md5=$got"
+            [[ "$want" == "$got" ]] || { echo "::error::course.lidesheng.art does not serve the new index.html yet"; exit 1; }
+            echo "Live site verified: course.lidesheng.art serves the new version."
+          fi
+
       - name: Clean up SSH credentials
         if: always()
         run: rm -f ~/.ssh/course_deploy ~/.ssh/course_known_hosts
