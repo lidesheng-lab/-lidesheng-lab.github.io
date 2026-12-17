@@ -6,12 +6,12 @@ import hashlib, mimetypes, os, subprocess, sys
 sid, skey = os.environ.get('TENCENT_SECRET_ID'), os.environ.get('TENCENT_SECRET_KEY')
 bucket, region = os.environ.get('COS_BUCKET'), os.environ.get('COS_REGION')
 if not all([sid, skey, bucket, region]):
-    print('Tencent Cloud secrets not configured yet - skipping COS deploy.'); sys.exit(0)
+    print('::warning::Tencent Cloud COS secrets not configured - nothing was uploaded to COS.'); sys.exit(0)
 
 from qcloud_cos import CosConfig, CosS3Client
 cos = CosS3Client(CosConfig(Region=region, SecretId=sid, SecretKey=skey, Scheme='https'))
 
-SKIP_PREFIX = ('.github/', '.git')
+SKIP_PREFIX = ('.github/', '.git', '.claude/')
 files = [f for f in subprocess.check_output(['git', 'ls-files', '-z']).decode().split('\0') if f and not f.startswith(SKIP_PREFIX)]
 mimetypes.add_type('image/webp', '.webp'); mimetypes.add_type('video/mp4', '.mp4'); mimetypes.add_type('text/plain', '.txt')
 
