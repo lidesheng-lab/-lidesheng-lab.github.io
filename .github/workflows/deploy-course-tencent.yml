@@ -1,80 +1,45 @@
-name: Deploy course to Tencent Cloud
+name: Verify mainland course deployment
 
 on:
   push:
     branches: [main]
     paths:
       - 'course/**'
+      - '.github/workflows/deploy-course-tencent.yml'
   workflow_dispatch:
-    inputs:
-      dry_run:
-        description: 'Preview changes without writing to the server'
-        type: boolean
-        default: true
 
 permissions:
   contents: read
 
 concurrency:
   group: course-tencent-production
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
-  deploy:
-    # Explicitly enable only after the live course directory, data paths,
-    # SSH host fingerprint and limited deployment account are verified.
-    if: ${{ vars.COURSE_TENCENT_ENABLED == 'true' }}
+  verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
-    environment: course-tencent
-    env:
-      DEPLOY_HOST: ${{ vars.COURSE_TENCENT_HOST }}
-      DEPLOY_PORT: ${{ vars.COURSE_TENCENT_PORT || '22' }}
-      DEPLOY_USER: ${{ vars.COURSE_TENCENT_USER }}
-      DEPLOY_PATH: ${{ vars.COURSE_TENCENT_PATH }}
-      BACKUP_PATH: ${{ vars.COURSE_TENCENT_BACKUP_PATH }}
-      DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
           sparse-checkout: course
-      - name: Validate deployment settings and SSH identity
+      - name: Verify the version and page served by the mainland site
         shell: bash
-        env:
-          SSH_KEY: ${{ secrets.COURSE_TENCENT_SSH_KEY }}
-          KNOWN_HOSTS: ${{ secrets.COURSE_TENCENT_KNOWN_HOSTS }}
         run: |
           set -euo pipefail
-          [[ "$DEPLOY_HOST" =~ ^[a-zA-Z0-9][a-zA-Z0-9.-]*$ ]]
-          [[ "$DEPLOY_PORT" =~ ^[0-9]{1,5}$ ]]
-          (( 10#$DEPLOY_PORT >= 1 && 10#$DEPLOY_PORT <= 65535 ))
-          [[ "$DEPLOY_USER" =~ ^[a-z_][a-z0-9_-]*$ && "$DEPLOY_USER" != root ]]
-          for p in "$DEPLOY_PATH" "$BACKUP_PATH"; do
-            [[ "$p" =~ ^(/[a-zA-Z0-9_-][a-zA-Z0-9_.-]*){2,}$ ]]
+          tree=$(git rev-parse HEAD:course)
+          page=$(git rev-parse HEAD:course/index.html)
+          url=https://course.lidesheng.art/course
+          for attempt in {1..30}; do
+            query="verify=$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-$attempt"
+            if version=$(curl -fsSL --max-time 12 "$url/deployment-version.txt?$query") && [[ "$version" == "$tree" ]]; then
+              if curl -fsSL --max-time 18 "$url/?$query" -o "$RUNNER_TEMP/course.html" && [[ "$(git hash-object "$RUNNER_TEMP/course.html")" == "$page" ]]; then
+                echo "Verified public course tree $tree on the mainland domain."
+                exit 0
+              fi
+            fi
+            sleep 20
           done
-          [[ "$DEPLOY_PATH" != "$BACKUP_PATH" && "$BACKUP_PATH/" != "$DEPLOY_PATH/"* && "$DEPLOY_PATH/" != "$BACKUP_PATH/"* ]]
-          [[ -n "$SSH_KEY" && -n "$KNOWN_HOSTS" ]]
-          install -d -m 700 ~/.ssh
-          umask 077
-          printf '%s\n' "$SSH_KEY" > ~/.ssh/course_deploy
-          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/course_known_hosts
-          test -f course/index.html
-      - name: Verify explicitly authorized server target
-        shell: bash
-        run: |
-          set -euo pipefail
-          ssh -i ~/.ssh/course_deploy -p "$DEPLOY_PORT" -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$HOME/.ssh/course_known_hosts" -o ConnectTimeout=15 "$DEPLOY_USER@$DEPLOY_HOST" "test -d '$DEPLOY_PATH' && test -f '$DEPLOY_PATH/.course-deploy-target' && test -d '$BACKUP_PATH' && test -w '$BACKUP_PATH' && test -w '$DEPLOY_PATH' && command -v rsync >/dev/null"
-      - name: Sync tracked course files with backups (never delete)
-        shell: bash
-        run: |
-          set -euo pipefail
-          stage="$(mktemp -d)"
-          trap 'rm -rf "$stage"' EXIT
-          git archive HEAD course | tar -xf - -C "$stage"
-          options=(--recursive --times --safe-links --backup --backup-dir="$BACKUP_PATH/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" --itemize-changes --exclude='.course-deploy-target' --exclude='.env*' --exclude='*.db' --exclude='*.sqlite*' --exclude='data/' --exclude='uploads/' --exclude='logs/' --exclude='config/' --exclude='*.pem' --exclude='*.key')
-          if [[ "$DRY_RUN" == true ]]; then options+=(--dry-run); fi
-          rsync "${options[@]}" -e "ssh -i $HOME/.ssh/course_deploy -p $DEPLOY_PORT -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/course_known_hosts -o ConnectTimeout=15" "$stage/course/" "$DEPLOY_USER@$DEPLOY_HOST:$DEPLOY_PATH/"
-      - name: Clean up SSH credentials
-        if: always()
-        run: rm -f ~/.ssh/course_deploy ~/.ssh/course_known_hosts
+          echo "::error::The production domain did not serve the expected course release in time."
+          exit 1
