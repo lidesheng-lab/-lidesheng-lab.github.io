@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 服装设计大师课 寒假班</title>
+<meta name="claude:search" content="AI 服装设计大师课寒假班的课程官网新版设计。白底墨字，竖排大标题与冰川时装大片，一条金色裂缝线贯穿七节课的日程，并有学员作品、三位主讲、学费与报名二维码。A winter fashion design course landing page with an editorial layout.">
+<meta name="description" content="七节课，完成一个服装系列。李德胜、范超、钟丽雯主讲，1月20日开课，线上直播。">
+<style>
+@font-face{font-family:WSerif;src:url(fonts/serif.woff2) format("woff2");font-weight:200 500;font-display:swap}
+@font-face{font-family:WSans;src:url(fonts/sans.woff2) format("woff2");font-weight:300 600;font-display:swap}
+:root{color-scheme:light;--snow:#fff;--ink:#10171c;--mute:#55616a;--ice:#bcd8e8;--gold:#dc9a1e;--line:#d9dfe3;--g:max(5vw,20px);--serif:WSerif,"Songti SC","Noto Serif SC",serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--snow);color:var(--ink);font:400 16px/1.8 WSans,"PingFang SC","Microsoft YaHei",sans-serif;overflow-x:clip}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3,p,ul,dl,dd,figure,blockquote{margin:0;padding:0}
+ul{list-style:none}
+h2{font:300 clamp(34px,4.6vw,68px)/1.25 var(--serif);text-wrap:balance}
+:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+
+/* hero */
+.hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 47vw;min-height:max(100svh,640px)}
+.hero>img{grid-column:2;grid-row:1;width:100%;height:100%;max-height:100svh;min-height:640px;object-fit:cover;object-position:60% 40%}
+nav{position:absolute;z-index:3;top:0;left:0;width:53vw;padding:22px var(--g);display:flex;gap:clamp(16px,2.2vw,34px);font-size:14px}
+nav a{text-decoration:none;padding:10px 0}
+nav a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-color:var(--gold)}
+.winter{position:absolute;z-index:2;top:max(12svh,84px);right:calc(47vw - .62em);font:200 clamp(110px,min(19svh,15vw),230px)/1 var(--serif);writing-mode:vertical-rl;letter-spacing:.02em}
+.intro{grid-column:1;grid-row:1;align-self:end;padding:0 0 clamp(28px,5svh,56px) var(--g);max-width:36vw}
+.intro h1{font:400 clamp(24px,2.3vw,36px)/1.4 var(--serif)}
+.intro p{margin-top:12px;color:var(--mute)}
+.intro dl{margin-top:26px;border-top:1px solid var(--ink)}
+.intro dl div{display:flex;gap:20px;padding:9px 0;border-bottom:1px solid var(--line)}
+dt{flex:0 0 3em;color:var(--mute)}
+.btn{display:inline-flex;align-items:center;min-height:50px;margin-top:26px;padding:0 30px;background:var(--ink);color:#fff;text-decoration:none;border:0;font:inherit;cursor:pointer;transition:background .2s,color .2s}
+.btn:hover{background:var(--gold);color:var(--ink)}
+
+/* statement */
+.say{padding:clamp(90px,13vw,200px) var(--g) clamp(60px,8vw,120px);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:40px 8vw;align-items:end}
+.say h2{font-size:clamp(40px,6.6vw,104px);font-weight:200;line-height:1.18}
+.say p{max-width:26em}
+
+/* seven lessons on the fissure */
+.path{position:relative;padding:0 var(--g) clamp(80px,10vw,150px)}
+.path svg{position:absolute;top:0;left:50%;width:150px;height:100%;transform:translateX(-50%);overflow:visible}
+.path polyline{fill:none;stroke:var(--gold);stroke-width:4;vector-effect:non-scaling-stroke;stroke-linejoin:miter}
+.les{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:210px;align-items:center;padding:clamp(34px,4.5vw,70px) 0}
+.les:nth-child(odd) .txt{order:2}
+.les:nth-child(even) .pic{justify-self:start}.les:nth-child(odd) .pic{justify-self:end}
+.les:nth-child(even) .txt{order:-1}.les:nth-child(even) .pic{order:2}
+.date{font:200 clamp(56px,7vw,112px)/1 var(--serif);font-variant-numeric:lining-nums;letter-spacing:-.03em}
+.date small{font:400 15px/1 WSans,sans-serif;letter-spacing:0;color:var(--mute);margin-left:14px}
+.les h3{margin:18px 0 10px;font:400 clamp(23px,2.1vw,32px)/1.4 var(--serif)}
+.les .txt p{max-width:25em;color:var(--mute)}
+.les .txt p.get{margin-top:14px;color:var(--ink);font-weight:500}
+.pic{width:min(100%,var(--w))}
+.pic img,.pic video{width:100%;height:auto}
+figcaption{margin-top:8px;font-size:13px;color:var(--mute)}
+
+/* wide picture */
+.wide{position:relative;margin:0}
+.wide img{width:100%;height:min(86svh,56vw);min-height:380px;object-fit:cover;object-position:50% 45%}
+.wide h2{position:absolute;left:var(--g);top:clamp(26px,5vw,76px);font-weight:300;color:var(--ink)}
+
+/* student work */
+.work{background:var(--ink);color:#fff;padding:clamp(80px,9vw,140px) 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:30px;padding:0 var(--g)}
+.head p{max-width:24em;color:#aebac2}
+.rail{display:flex;gap:clamp(14px,2vw,32px);overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-left:var(--g);padding:clamp(36px,5vw,70px) var(--g) 26px;scrollbar-color:#54616a transparent;align-items:flex-start}
+.rail img{flex:none;height:clamp(380px,62svh,640px);width:auto;max-width:none;scroll-snap-align:start}
+.rail img:nth-child(even){margin-top:clamp(30px,5vw,76px);height:clamp(320px,50svh,520px)}
+.arrows{padding:0 var(--g);display:flex;gap:10px}
+.arrows button{width:52px;height:52px;border:1px solid #6b7982;background:none;color:#fff;font:300 22px/1 WSans,sans-serif;cursor:pointer}
+.arrows button:hover{background:#fff;color:var(--ink)}
+
+/* tutors */
+.tut{padding:clamp(90px,11vw,170px) var(--g)}
+.three{display:grid;grid-template-columns:5fr 4fr 4fr;gap:clamp(24px,4vw,64px);margin-top:clamp(40px,6vw,90px);align-items:start}
+.three article:nth-child(2){margin-top:clamp(0px,9vw,140px)}
+.three article:nth-child(3){margin-top:clamp(0px,3vw,46px)}
+.face{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px}
+.face img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.face h3{writing-mode:vertical-rl;font:300 clamp(32px,3.2vw,50px)/1.1 var(--serif);letter-spacing:.12em}
+.three p{margin-top:16px;color:var(--mute)}
+.three p b{display:block;font-weight:500;color:var(--ink)}
+
+/* voices */
+.voice{padding:0 var(--g) clamp(90px,11vw,160px);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:50px 8vw;align-items:end}
+blockquote{font:300 clamp(22px,2vw,28px)/1.75 var(--serif)}
+.voice>blockquote{font-size:clamp(28px,3.7vw,56px);font-weight:200;line-height:1.5}
+cite{display:block;margin-top:14px;font:400 14px/1.6 WSans,sans-serif;color:var(--mute)}
+.voice div{display:grid;gap:40px}
+
+/* enrol */
+.join{background:var(--ice);padding:clamp(80px,9vw,140px) var(--g)}
+.fee{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:50px 7vw}
+.price{font:200 clamp(104px,18vw,290px)/.95 var(--serif);letter-spacing:-.05em;margin:18px 0 22px -.04em}
+.price small{font-size:.3em;vertical-align:1.65em;letter-spacing:0;margin-right:.1em}
+.two{font:400 clamp(20px,1.9vw,28px)/1.5 var(--serif)}
+.fee li{padding:13px 0;border-bottom:1px solid #10171c3d}
+.fee li:first-child{border-top:1px solid var(--ink)}
+.first{margin-top:28px;padding:24px 26px;background:var(--ink);color:#fff}
+.first b{display:block;font:400 clamp(21px,1.8vw,27px)/1.5 var(--serif)}
+.first span{color:#bccad3;font-size:15px}
+.scan{display:grid;grid-template-columns:repeat(2,minmax(0,180px)) minmax(0,1fr);gap:26px;margin-top:clamp(50px,6vw,90px);align-items:end}
+.scan img{width:100%;height:auto;background:#fff;padding:8px}
+.scan figcaption{color:var(--ink);font-size:14px}
+.scan .btn{margin:14px 0 0}
+
+/* questions */
+.ask{padding:clamp(80px,9vw,140px) var(--g);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:40px 8vw}
+details{border-bottom:1px solid var(--line)}details:first-child{border-top:1px solid var(--ink)}
+summary{padding:20px 36px 20px 0;font:400 20px/1.5 var(--serif);cursor:pointer;list-style:none;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;font:300 24px/1.3 WSans,sans-serif}
+[open] summary::after{content:"–"}
+details p{padding:0 0 24px;max-width:38em;color:var(--mute)}
+footer{padding:26px var(--g) 34px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;font-size:14px;color:var(--mute)}
+
+@media(max-width:820px){
+nav{width:100%;padding:12px var(--g);justify-content:space-between;gap:10px;position:static;grid-column:1;grid-row:1;height:56px}
+.hero{grid-template-columns:minmax(0,1fr);grid-template-rows:56px auto auto;min-height:0}
+.hero>img{grid-column:1;grid-row:2;height:72svh;min-height:460px;object-position:62% 30%}
+.winter{top:76px;right:auto;left:12px;font-size:min(17vw,10svh)}
+.intro{grid-row:3;max-width:none;padding:28px var(--g) 0}
+.intro .btn{width:100%;justify-content:center}
+.say,.voice,.fee,.ask{grid-template-columns:minmax(0,1fr)}
+.path svg{left:calc(var(--g) + 8px);width:26px}
+.les{grid-template-columns:minmax(0,1fr);row-gap:22px;padding:34px 0 34px 46px}
+.les .txt,.les:nth-child(odd) .txt,.les:nth-child(even) .txt{order:0}.les .pic,.les:nth-child(even) .pic,.les:nth-child(odd) .pic{order:1;justify-self:start}
+.wide img{height:64svh;object-position:52% 50%}
+.head{display:block}.head p{margin-top:16px}
+.three{grid-template-columns:minmax(0,1fr);gap:46px}.three article:nth-child(n){margin-top:0}
+.three article:nth-child(2){padding-left:14vw}.three article:nth-child(3){padding-right:14vw}
+.scan{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.scan div{grid-column:1/-1}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="hero" id="top">
+<nav aria-label="主导航"><a href="#lessons">课表</a><a href="#work">作品</a><a href="#tutors">主讲</a><a href="#join">学费</a><a href="#ask">问答</a></nav>
+<img src="img/ice.jpg" width="1024" height="1536" alt="李德胜解构系列作品：模特穿条纹解构西装走过冰川，身后黑色岩石上有一道金色裂缝" fetchpriority="high">
+<div class="winter" aria-hidden="true">寒假班</div>
+<div class="intro">
+<h1>AI 服装设计大师课<span style="position:absolute;clip-path:inset(50%)">寒假班</span></h1>
+<p>李德胜 × 范超 × 钟丽雯</p>
+<dl><div><dt>开课</dt><dd>1 月 20 日，隔天一课，19:00</dd></div><div><dt>形式</dt><dd>线上直播 18 小时，回放一年</dd></div><div><dt>学费</dt><dd>¥1980，两人同行每人 ¥1880</dd></div></dl>
+<a class="btn" href="#enrol">咨询报名</a>
+</div>
+</header>
+
+<main>
+<section class="say">
+<h2>七节课，<br>完成一个系列。</h2>
+<p>从一张灵感图开始，到廓形、面料、3D 试穿，再到时尚短片与个人网站。课程办到第 15 期，学员来自 50 余所院校。</p>
+</section>
+
+<section class="path" id="lessons" aria-label="七节课日程">
+<svg viewBox="0 0 100 1000" preserveAspectRatio="none" aria-hidden="true"><polyline/></svg>
+<div id="les"></div>
+</section>
+
+<figure class="wide"><img src="img/desert.jpg" width="1536" height="864" loading="lazy" alt="讲师作品：荒漠中的三套米白色概念服装"><h2>让设计，<br>走进画面。</h2></figure>
+
+<section class="work" id="work">
+<div class="head"><h2>学员作品</h2><p>学员用课程方法完成的时尚影像，从系列设计延伸到人物与场景。</p></div>
+<div class="rail" id="rail" tabindex="0" role="region" aria-label="学员作品，可左右滑动"></div>
+<div class="arrows"><button id="prev" aria-label="上一张">←</button><button id="next" aria-label="下一张">→</button></div>
+</section>
+
+<section class="tut" id="tutors">
+<h2>三位主讲，<br>都从赛场与秀场走来。</h2>
+<div class="three">
+<article><div class="face"><img src="img/li.jpg" loading="lazy" alt="李德胜肖像"><h3>李德胜</h3></div><p><b>釜山大学服装设计学博士</b>时装设计师、数字艺术创作者。韩国 ESG 服装设计大赛冠军，获汉帛奖、虎门杯、常熟杯等 20 余项大赛奖项。</p></article>
+<article><div class="face"><img src="img/fan.jpg" loading="lazy" alt="范超肖像"><h3>范超</h3></div><p><b>陸上無衣品牌创始人兼艺术总监</b>大浪杯、濮院杯、丝路长安三项金奖，30 余项设计大奖。</p></article>
+<article><div class="face"><img src="img/zhong.jpg" loading="lazy" alt="钟丽雯肖像"><h3>钟丽雯</h3></div><p><b>现迹服装设计工作室主理人</b>第 26 届虎门杯国际青年设计大赛金奖，2026 大浪杯十佳设计师。</p></article>
+</div>
+</section>
+
+<section class="voice" aria-label="学员反馈">
+<blockquote>我想跟着审美很好的老师再提高提高，不然自己摸索起来，真的要走很多弯路。<cite>服装品牌主理人</cite></blockquote>
+<div><blockquote>在款式廓形和面改的部分我都用到了老师教的制作方法，做起来比较顺利。<cite>往期学员，参加比赛</cite></blockquote>
+<blockquote>课程内容还是挺扎实的，课程是很有含金量的。<cite>从教多年的大学老师，节选</cite></blockquote></div>
+</section>
+
+<section class="join" id="join">
+<div class="fee">
+<div><h2>寒假班学费</h2><p class="price"><small>¥</small>1980</p><p class="two">两人及以上同行，每人 ¥1880</p></div>
+<div><ul><li>7 节直播课，共 18 小时</li><li>回放有效期一年，老生可以持续跟课</li><li>结业作品讲评会，讲师逐一点评</li><li>设计专题沙龙，学员免费参加</li><li>ÉLAN 时尚网高级会员一个月</li></ul>
+<p class="first"><b>前 10 名报名，加送 Midjourney 标准版会员一个月</b><span>领取方式请在报名时咨询老师</span></p></div>
+</div>
+<div class="scan" id="enrol">
+<figure><img src="img/qr-wechat.png" width="600" height="600" alt="老师微信二维码"><figcaption>加老师微信报名</figcaption></figure>
+<figure><img src="img/qr-group.png" width="600" height="600" alt="课程咨询群二维码"><figcaption>进课程咨询群</figcaption></figure>
+<div><p class="two">微信号 <span id="wx">LDSH557788</span></p><button class="btn" id="copy">复制微信号</button></div>
+</div>
+</section>
+
+<section class="ask" id="ask">
+<h2>报名前，<br>你可能想知道</h2>
+<div>
+<details open><summary>错过直播怎么办？</summary><p>全部课程有回放，有效期一年，可以按自己的进度复习。</p></details>
+<details><summary>学完有人帮我看作品吗？</summary><p>有。结业作品讲评会上，讲师会逐一点评每位学员的系列项目，并按参赛升学、企业开发、品牌创业给出下一步建议。</p></details>
+<details><summary>课程适合谁？</summary><p>设计专业学生，准备参赛、考研或留学的同学；企业设计师与设计团队；工作室主理人、独立品牌和准备创业的设计师。院校教师也可以把课程方法用于教学。</p></details>
+<details><summary>做 AI 视频费用高吗？</summary><p>第六节课会使用内部低成本 AI 视频制作平台。据课程团队估算，同等制作规格下，制作费比市场价低约 50%。</p></details>
+</div>
+</section>
+</main>
+<footer><span>AI 服装设计大师课 寒假班</span><a href="#top">回到顶部</a></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const L=[
+["1.20","周三","设计工作流与风格档案","搭建个人 AI 工作流，用提示词描述廓形、结构、材质与色彩，把风格整理成一张风格 DNA 卡。","个人或品牌提示词库","l1.jpg",[896,1344],"340px","讲师作品"],
+["1.22","周五","灵感获取与视觉表达","灵感溯源与素材采集，图生图、风格迁移与多图融合，绘制服装效果图。","灵感板和第一张效果图","l2.jpg",[1448,1086],"560px","学员作品《形态之间》灵感板"],
+["1.24","周日","款式开发与细节表现","从剪影到廓形，生成正侧背多视角，处理结构、工艺、图案与配色。","10 款以上款式和矢量款式图","l3.jpg",[1024,1536],"380px","讲师作品"],
+["1.26","周二","系列企划与设计方案册","建立系列概念与故事线，完成趋势、色彩、面料和商品企划。","设计方案册和系列开发表","l4.jpg",[1491,1055],"600px","讲师作品"],
+["1.28","周四","从设计到落地","AI 辅助纸样，导入 CLO3D 试穿，生成工艺单，与生产沟通。","3D 试穿和工艺单","l5.jpg",[1024,1536],"360px","讲师作品"],
+["1.30","周六","时尚视觉与内容","AI 模特、Lookbook 与电商上新图，再用分镜与镜头语言生成视频。","一组 Campaign 图和 15 秒短片","l6",[720,1280],"330px","讲师影像"],
+["2.1","周一","线上品牌与智能体","搭建作品集或工作室网站，制作自己的设计助理、询单客服或趋势调研助手。本节 3 小时。","一个上线的网站和一个能用的智能体","l7.jpg",[1024,1536],"380px","讲师作品"]
+];
+$("les").innerHTML=L.map(([d,w,t,p,g,f,s,m,c])=>`<article class="les"><div class="txt"><p class="date" style="color:var(--ink)">${d}<small>${w} 19:00</small></p><h3>${t}</h3><p>${p}</p><p class="get">当晚完成：${g}</p></div>${f?`<figure class="pic" style="--w:${m}">${f=="l6"?`<video src="img/l6.mp4" poster="img/l6.jpg" width="720" height="1280" muted loop playsinline preload="metadata" aria-label="讲师 AI 时尚影像"></video>`:`<img src="img/${f}" width="${s[0]}" height="${s[1]}" loading="lazy" alt="${c}">`}<figcaption>${c}</figcaption></figure>`:""}</article>`).join("");
+
+const A=[["03","黑白海岸，缎面长裙"],["12","海边岩石，黑纱刺绣"],["01","湖岸，灰绿缎面落腰长裙"],["02","白桦林，黑色皮革套装"],["11","高原河谷，刺绣外套与围巾"],["06","水池与松，褶裥长裙"],["10","木桩，扎染与流苏外套"],["04","林间光束，针织长裙"]];
+$("rail").innerHTML=A.map(([n,a])=>`<img src="img/s${n}.jpg" width="760" height="1140" loading="lazy" alt="学员作品：${a}">`).join("");
+const go=k=>$("rail").scrollBy({left:k*$("rail").clientWidth*.6,behavior:"smooth"});
+$("prev").onclick=()=>go(-1);$("next").onclick=()=>go(1);
+
+const line=document.querySelector(".path polyline"),svg=line.ownerSVGElement;
+let y=0,k=0,pts=["50,0"];const X=[22,30,58,66,40,12,34,80,62,48],Y=[52,34,71,18,60,44,83,26];
+while((y+=Y[k%8])<1000){pts.push(X[k%10]+","+y);k++}
+line.setAttribute("points",pts.join(" ")+" 50,1000");
+if(!matchMedia("(prefers-reduced-motion:reduce)").matches){
+const draw=()=>{const r=svg.getBoundingClientRect(),p=Math.max(0,Math.min(1,(innerHeight*.8-r.top)/r.height));svg.style.clipPath=`inset(0 -40px ${(1-p)*100}% -40px)`};
+addEventListener("scroll",draw,{passive:true});addEventListener("resize",draw);draw();
+const v=document.querySelector("video");new IntersectionObserver(e=>e[0].isIntersecting?v.play().catch(()=>{}):v.pause(),{threshold:.3}).observe(v);
+}else document.querySelector("video").controls=true;
+
+$("copy").onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText("LDSH557788");b.textContent="已复制"}catch{getSelection().selectAllChildren($("wx"));b.textContent="已选中，请长按复制"}setTimeout(()=>b.textContent="复制微信号",2500)};
+}
+</script>
+</body>
+</html>
