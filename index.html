@@ -658,13 +658,13 @@ void main(){vec2 P=vec2(gl_FragCoord.x,view.y*dpr-gl_FragCoord.y)/dpr,n=vec2(cos
  vec2 Q=P+n*(f-.5)*w*1.15*a;float ca=a*9.,m=l<=0.?0.:l>=1.?1.:1.-smoothstep(l-.012,l+.012,f);
  vec3 c=vec3(0.);if(m<1.)c+=(1.-m)*frame(A,aA,oA,rA,cA,Q,n,ca);if(m>0.)c+=m*frame(B,aB,oB,rB,cB,Q,n,ca);
  c+=a*(.16*exp(-abs(f-l)*26.)*step(.001,l)*step(l,.999)-.10*smoothstep(.12,0.,f));gl_FragColor=vec4(c,1.);}`;
-const cg=$('gl');let G,U,tex=new Map,W=0,H=0,D=1,pos=0,trans=null,grab=null,since=0,shown=-1,raf=0,open=null,lensV=0;
+const cg=$('gl');let G,U,tex=new Map,W=0,H=0,D=1,fine=1,slow=0,t0=0,pos=0,trans=null,grab=null,since=0,shown=-1,raf=0,open=null,lensV=0;
 const setup=()=>{G=cg.getContext('webgl',{alpha:false,antialias:false});if(!G)return false;const p=G.createProgram();for(const[t,x]of[[G.VERTEX_SHADER,VS],[G.FRAGMENT_SHADER,FS]]){const h=G.createShader(t);G.shaderSource(h,x);G.compileShader(h);G.attachShader(p,h)}G.bindAttribLocation(p,0,'q');G.linkProgram(p);if(!G.getProgramParameter(p,G.LINK_STATUS))return G=null,false;G.useProgram(p);
  U=k=>U[k]??=G.getUniformLocation(p,k);for(const k of Object.keys(U))delete U[k];G.bindBuffer(G.ARRAY_BUFFER,G.createBuffer());G.bufferData(G.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),G.STATIC_DRAW);G.enableVertexAttribArray(0);G.vertexAttribPointer(0,2,G.FLOAT,false,0,0);G.uniform1i(U('A'),0);G.uniform1i(U('B'),1);tex=new Map;W=0;return true};
 const need=n=>{if(!n)return null;let o=tex.get(n);if(o)return o;o={ar:0,on:0};tex.set(n,o);const im=new Image();im.onload=()=>{if(tex.get(n)!=o||!G)return;o.t=G.createTexture();G.activeTexture(G.TEXTURE2);G.bindTexture(G.TEXTURE_2D,o.t);for(const[a,b]of[[G.TEXTURE_WRAP_S,G.CLAMP_TO_EDGE],[G.TEXTURE_WRAP_T,G.CLAMP_TO_EDGE],[G.TEXTURE_MIN_FILTER,G.LINEAR]])G.texParameteri(G.TEXTURE_2D,a,b);G.texImage2D(G.TEXTURE_2D,0,G.RGB,G.RGB,G.UNSIGNED_BYTE,im);o.ar=im.naturalWidth/im.naturalHeight;dirty=true};im.src=picSrc(n);return o};
 const phone=()=>W<=820&&!flat();
 const flat=()=>W>H&&H<=480,rect=ar=>{if(flat())return[W*.29,60,W*.42,H-72];if(phone())return[16,60,W-32,H-60-(W>560?170:160)];const h=H-76-36,w=Math.min(h*Math.min(Math.max(ar||.72,.7),1.6),W-660);return[(W-w)/2,76,w,h]};
-const size=()=>{const w=deck.clientWidth,h=deck.clientHeight,r=Math.min(devicePixelRatio||1,w<=820?2:1.5);if(w==W&&h==H)return;W=w;H=h;D=r;cg.width=Math.round(w*r);cg.height=Math.round(h*r);if(G)G.viewport(0,0,cg.width,cg.height);front.style.setProperty('--bw',Math.max(W*.11,46)+'px');pos=deck.scrollTop/H;dirty=true};
+const size=()=>{const w=deck.clientWidth,h=deck.clientHeight,r=Math.min(devicePixelRatio||1,w<=820?2:1.5)*fine;if(w==W&&h==H&&r==D)return;W=w;H=h;D=r;cg.width=Math.round(w*r);cg.height=Math.round(h*r);if(G)G.viewport(0,0,cg.width,cg.height);front.style.setProperty('--bw',Math.max(W*.11,46)+'px');pos=deck.scrollTop/H;dirty=true};
 const put=(s,c,n)=>{const o=need(n),i=s=='A'?0:1;if(o&&o.t){G.activeTexture(i?G.TEXTURE1:G.TEXTURE0);G.bindTexture(G.TEXTURE_2D,o.t);if(o.on<1){o.on=Math.min(1,o.on+.07);dirty=true}}
  G.uniform1f(U('a'+s),o&&o.t?o.ar:0);G.uniform1f(U('o'+s),o?o.on:0);G.uniform4f(U('r'+s),...rect(o&&o.ar));G.uniform3f(U('c'+s),...c.c)};
 const paint=(a,an,b,bn,p,side,lens)=>{if(!G)return;dirty=false;put('A',a,an);put('B',b,bn);G.uniform2f(U('view'),W,H);G.uniform1f(U('dpr'),D);G.uniform1f(U('p'),p);G.uniform1f(U('side'),side);G.uniform1f(U('g'),(grain+(side?0:16*Math.sin(Math.PI*p)))*Math.PI/180);G.uniform1f(U('lens'),lens);G.uniform1f(U('phone'),phone()?1:0);G.drawArrays(G.TRIANGLE_STRIP,0,4)};
@@ -680,7 +680,7 @@ const compose=(()=>{const c=$('cut'),v=$('hero'),g=c.getContext('webgl',{premult
 /* 影片一屏：划过来的途中就开始静音播放 */
 let ready=false;const playClip=c=>{const n=c&&isFilm(c)?c.pics[c.k]:'';if(clip.dataset.n==n)return;ready=false;clip.dataset.n=n;clip.classList.remove('on');if(!n){clip.pause();return}
  const r=rect((need(n)||{}).ar);Object.assign(clip.style,{left:r[0]+'px',top:r[1]+'px',width:r[2]+'px',height:r[3]+'px',borderRadius:Math.min(r[2],r[3])*.065+'px'});clip.src=BASE+n+'.mp4';clip.onplaying=()=>{if(clip.dataset.n==n)ready=true};go(clip)};
-const loop=t=>{raf=0;if(open)return;size();const raw=deck.scrollTop/H;pos+=(raw-pos)*(calm?1:.38);if(Math.abs(raw-pos)<.0008)pos=raw;
+const loop=t=>{raf=0;if(open)return;const dt=Math.min(100,Math.max(4,t-t0)),fr=dt/16.7;if(t-t0<400&&!document.hidden){slow=slow*.9+dt*.1;if(slow>30&&fine>.4){fine*=.75;slow=16}}t0=t;size();const raw=deck.scrollTop/H;pos+=(raw-pos)*(calm?1:1-Math.pow(.62,fr));if(Math.abs(raw-pos)<.0008)pos=raw;
  const i=Math.min(NC-1,Math.max(0,Math.floor(pos))),p=pos-i,c=C[i],n=C[Math.min(NC-1,i+1)],moving=p>.001&&p<.999,here=Math.round(pos);
  if(moving&&trans)settle();
  if(here!=shown){shown=here;const x=C[here];bar.classList.toggle('lt',x.lt);$('dots').classList.toggle('lt',x.lt);all('#dots a').forEach((a,j)=>a.toggleAttribute('aria-current',j==here));all('#menu a').forEach((a,j)=>a.toggleAttribute('aria-current',j==here));since=t;[here,here+1,here-1].forEach(j=>C[j]&&need(C[j].pics[C[j].k]));need(x.pics[(x.k+1)%x.pics.length])}
@@ -688,7 +688,7 @@ const loop=t=>{raf=0;if(open)return;size();const raw=deck.scrollTop/H;pos+=(raw-
  /* 开场画面被条纹切开 */
  const f=i==0?p:1;if(front.f!=f){front.f=f;front.style.visibility=f>=1?'hidden':'';front.classList.toggle('cut',f>0);front.style.setProperty('--p',f);f>=.9?$('hero').pause():calm||go($('hero'))}
  const still=!moving&&!trans&&!grab&&!document.hidden&&!V.open&&$('menu').hidden;
- if(trans&&trans.run){trans.q+=Math.max(.012,(1-trans.q)*.05)*(trans.back?-3:1);if(trans.q>=1||trans.q<=0){settle()}dirty=true}
+ if(trans&&trans.run){trans.q+=Math.min(.3,Math.max(.012,(1-trans.q)*.05)*fr)*(trans.back?-3:1);if(trans.q>=1||trans.q<=0){settle()}dirty=true}
  const film_=C.find(isFilm),fi=C.indexOf(film_);
  if(Math.abs(raw-fi)<.95&&!trans)playClip(film_);else if(Math.abs(raw-fi)>=.95||trans)playClip(trans&&trans.c==film_&&trans.q>.5&&!trans.back?{el:film_.el,pics:[trans.c.pics[trans.b]],k:0}:null);
  clip.classList.toggle('on',ready&&!trans&&Math.abs(pos-fi)<.02);
@@ -703,13 +703,13 @@ setup();cg.addEventListener('webglcontextlost',e=>{e.preventDefault();G=null});c
 /* 左右拖：换图；在开场屏则是转动布纹 */
 const now=()=>C[Math.round(deck.scrollTop/H)];
 deck.onpointerdown=e=>{if(e.target.closest('a,button,input')||e.button)return;grab={x:e.clientX,y:e.clientY,g:grain,m:0,t:e.timeStamp}};
-addEventListener('pointermove',e=>{const c=now();if(!grab){if(e.pointerType=='mouse'&&!open&&$('menu').hidden&&e.target.type!='range')tilt((e.clientX/innerWidth-.5)*70);return}
+addEventListener('pointermove',e=>{const c=now();if(!grab){if(e.pointerType=='mouse'&&!open&&(fine==1||c==C[0])&&$('menu').hidden&&e.target.type!='range')tilt((e.clientX/innerWidth-.5)*70);return}
  const d=e.clientX-grab.x;grab.m=Math.max(grab.m,Math.abs(d),Math.abs(e.clientY-grab.y));if(Math.abs(d)<8)return;
  if(c==C[0]){tilt(grab.g+d/innerWidth*70);return}if(c.pics.length<2)return;const s=d<0?1:-1;if(!trans||trans.run||trans.d!=s){if(trans)settle();slide(c,s);trans.run=false}trans.q=Math.min(.98,Math.abs(d)/innerWidth*1.15);dirty=true});
 const drop=e=>{if(!grab)return;const h=grab;grab=null;since=performance.now();if(trans&&!trans.run){trans.run=true;trans.back=e.type=='pointercancel'||trans.q<.16&&e.timeStamp-h.t>260;return}
  if(e.type=='pointerup'&&h.m<8){const c=now();if(c.pics.length){const r=rect((tex.get(c.pics[c.k])||{}).ar);if(e.clientX>=r[0]&&e.clientX<=r[0]+r[2]&&e.clientY>=r[1]&&e.clientY<=r[1]+r[3])look(c)}}};
 addEventListener('pointerup',drop);addEventListener('pointercancel',drop);
-const look=c=>{if(isFilm(c)){const m=CLIP[c.pics[c.k]];want=[c.id,m[1]];location.hash='digital'}else{show(c.id);V.showModal()}};
+const look=c=>{if(isFilm(c)){const m=CLIP[c.pics[c.k]];want=[c.id,m[1]];nav('#digital')}else{show(c.id);V.showModal()}};
 C.forEach(c=>c.pt&&(c.pt.onclick=()=>look(c)));
 deck.onkeydown=e=>{const d=e.key=='ArrowRight'?1:e.key=='ArrowLeft'?-1:0;if(!d||e.target.type=='range')return;const c=now();if(trans)settle();slide(c,d)};
 
@@ -724,19 +724,21 @@ const enter=(s,at)=>{closeMenu();const old=open;if(old==s){if(at)at.scrollIntoVi
 const mark2=i=>all('#menu a').forEach((a,j)=>a.toggleAttribute('aria-current',j==i));
 const leave=()=>{const s=open;if(!s)return;open=null;s.classList.remove('set');void s.offsetWidth;s.classList.add('shut');s.querySelectorAll('video').forEach(v=>v.pause());setTimeout(()=>{if(open!=s)s.hidden=true},calm?0:720);bar.classList.remove('solid');$('bk').hidden=true;shown=-1;front.f=-1;clip.dataset.n='';dirty=true;wake()};
 all('.space').forEach(s=>{const nx=s.querySelector('.next');let y0=0;s.addEventListener('scroll',()=>{if(s.id=='off-grain')requestAnimationFrame(roll);if(!nx||open!=s)return;const r=nx.getBoundingClientRect(),f=Math.max(0,Math.min(1,(innerHeight-r.top)/r.height));nx.style.setProperty('--f',f.toFixed(3));
-  if(f>.985&&s.scrollTop>y0&&performance.now()>lock){lock=performance.now()+2000;setTimeout(()=>{if(open==s)location.replace(nx.hash)},260)}y0=s.scrollTop},{passive:true})});
+  if(f>.985&&s.scrollTop>y0&&performance.now()>lock){lock=performance.now()+2000;setTimeout(()=>{if(open==s)nav(nx.hash,true)},260)}y0=s.scrollTop},{passive:true})});
 
 /* 目录 */
 const M=$('menu'),mb=$('mb');
 const closeMenu=()=>{if(M.hidden)return;M.classList.add('shut');mb.setAttribute('aria-expanded',false);say(mb,'menu');bar.style.zIndex='';bar.classList.toggle('lt',open?open.classList.contains('lt'):C[Math.max(0,shown)].lt);bar.classList.toggle('solid',!!open);setTimeout(()=>{if(M.classList.contains('shut'))M.hidden=true},calm?0:620);since=performance.now()};
 mb.onclick=()=>{if(!M.hidden)return closeMenu();M.hidden=false;void M.offsetWidth;M.classList.remove('shut');mb.setAttribute('aria-expanded',true);say(mb,'close');bar.classList.add('lt');bar.classList.remove('solid')};
-M.onclick=e=>{const a=e.target.closest('a');if(a&&a.hash==location.hash){e.preventDefault();route()}};
-addEventListener('keydown',e=>{if(e.key!='Escape'||V.open)return;if(!M.hidden)closeMenu();else if(open)location.hash=$('bk').hash});
+addEventListener('keydown',e=>{if(e.key!='Escape'||V.open)return;if(!M.hidden)closeMenu();else if(open)nav($('bk').hash)});
 
 /* 网址 # 决定在哪里 */
-const route=()=>{const id=location.hash.slice(1).replace(/^(c-)?films$/,'$1digital');if(/^(zh|en|ko)$/.test(id))return;const el=id&&$(id),s=el&&el.closest('.space');if(s)return enter(s,el==s?null:el);
+const route=h=>{const id=(typeof h=='string'?h:location.hash).slice(1).replace(/^(c-)?films$/,'$1digital');if(/^(zh|en|ko)$/.test(id)){if(open){closeMenu();leave()}return}const el=id&&$(id),s=el&&el.closest('.space');if(s)return enter(s,el==s?null:el);
  closeMenu();const i=id=='work'?1:Math.max(0,chs.findIndex(x=>x.id==id));deckTo(i);leave()};
 addEventListener('hashchange',route);
+/* 站内跳转：点击就走，不依赖网址是否变化 */
+const nav=(h,swap)=>{try{if(h!=location.hash)history[swap?'replaceState':'pushState'](null,'',h)}catch{}route(h)};
+document.addEventListener('click',e=>{if(e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey)return;const a=e.target.closest('a[href^="#"]');if(a){e.preventDefault();nav(a.getAttribute('href'))}});
 
 /* 语言：网址末尾 #en / #ko / #zh 优先，其次上次选择，再次浏览器语言 */
 $('lang').onclick=e=>{const b=e.target.closest('button');if(b)speak(+b.dataset.l,true)};
