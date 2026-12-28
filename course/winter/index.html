@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI 服装设计大师课 寒假班</title>
-<meta name="claude:search" content="AI 服装设计大师课寒假班的互动课程官网。首屏是可以用手指擦开的结霜玻璃，玻璃后站着一排时装模特；可以把八套解构造型拆成头、上装、下装重新拼合；院校织标可以抛掷；学员作品是可拨动的旋转展厅。An interactive fashion course landing page.">
+<meta name="claude:search" content="AI 服装设计大师课寒假班的互动课程官网。首屏是一条可以拉开的大拉链，西装呢布后面是五套解构造型；可以把八套解构造型拆成头、上装、下装重新拼合；院校织标可以抛掷；学员作品是可拨动的旋转展厅。An interactive fashion course landing page.">
 <meta name="description" content="七节课，完成一个服装系列。李德胜、范超、钟丽雯主讲，1月20日开课，线上直播。">
 <style>
 @font-face{font-family:WSerif;src:url(fonts/serif.woff2) format("woff2");font-weight:200 500;font-display:swap}
@@ -25,16 +25,20 @@ h2{font:300 clamp(34px,4.8vw,72px)/1.22 var(--serif);text-wrap:balance}
 .btn.alt{background:none;box-shadow:inset 0 0 0 1px currentColor;color:var(--ink)}
 .btn.alt:hover{background:var(--ink);color:#fff}
 
-/* frosted glass */
-.hero{height:100svh;min-height:600px;display:flex;flex-direction:column;background:var(--frost)}
-.glass{position:relative;flex:1;overflow:hidden;background:#cfdde5 url(img/hero-b.jpg) 70% 50%/cover;touch-action:pan-y;cursor:crosshair;user-select:none;-webkit-user-select:none}
-.glass canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.flat{display:none;position:absolute;left:5vw;top:30%;font:clamp(90px,15vw,240px)/1 WHand,var(--serif)}
-.nogl .flat{display:block}.nogl canvas{display:none}.nogl .glass{background-image:linear-gradient(#e7f0f4b0,#e7f0f4b0),url(img/hero.jpg)}
-nav{position:absolute;z-index:2;inset:0 0 auto;padding:16px var(--g);display:flex;gap:clamp(18px,2.4vw,38px);font-size:15px}
+/* zipper */
+.hero{height:100svh;min-height:600px;display:flex;flex-direction:column}
+.glass{position:relative;flex:1;overflow:hidden;background:linear-gradient(#cfd9de 0,#eef2f3 62%,#d7dfe3 78%,#eef1f2 100%);user-select:none;-webkit-user-select:none;--o:1;--mx:0}
+.glass canvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:3;pointer-events:none}
+.word{position:absolute;left:0;right:0;top:4%;display:flex;justify-content:space-around;padding:0 1%;font:min(36vw,70svh)/1 WHand,var(--serif);color:#1f46a6;transform:translate3d(calc(var(--mx)*-14px),calc((1 - var(--o))*8%),0)}
+.cast img{position:absolute;bottom:3%;left:calc(var(--l) - 50%);right:calc(50% - var(--l));margin:0 auto;height:var(--h);width:auto;max-width:none;transform:translate3d(calc(var(--mx)*var(--d)*1px),calc((1 - var(--o))*var(--d)*.4%),0) scale(calc(.9 + var(--o)*.1));transform-origin:50% 100%;-webkit-user-drag:none}
+.pull{position:absolute;z-index:5;left:50%;top:0;width:88px;height:190px;margin:-34px 0 0 -44px;border:0;background:none;padding:0;cursor:grab;touch-action:none;transform-origin:50% 34px;will-change:transform}
+.pull:active{cursor:grabbing}.pull svg{display:block;width:100%;height:100%;filter:drop-shadow(0 8px 8px #0009)}
+.hint{position:absolute;z-index:5;left:50%;margin-left:54px;pointer-events:none;color:#fff;font-size:15px;white-space:nowrap;transition:opacity .4s}
+.open .hint{opacity:0}
+.again{position:absolute;z-index:7;right:var(--g);top:14px;min-height:44px;padding:0;border:0;background:none;font-size:15px;text-decoration:underline;text-underline-offset:6px;opacity:0;visibility:hidden;transition:opacity .4s}
+.done .again{opacity:1;visibility:visible}
+nav{position:absolute;z-index:6;inset:0 0 auto;padding:16px var(--g);display:flex;gap:clamp(18px,2.4vw,38px);font-size:15px;color:#fff;mix-blend-mode:difference;pointer-events:none}nav a{pointer-events:auto}
 nav a{padding:8px 0;text-decoration:none}nav a:hover{text-decoration:underline;text-underline-offset:6px}
-.hint{position:absolute;left:var(--g);bottom:24px;pointer-events:none;transition:opacity .8s;font-size:15px;background:#eef5f8e6;padding:6px 14px}
-.used .hint{opacity:0}
 .bar{display:flex;align-items:center;gap:20px clamp(24px,4vw,64px);padding:20px var(--g);background:#fff}
 .bar h1{font:400 clamp(21px,2vw,30px)/1.3 var(--serif);margin-right:auto}
 .bar p{line-height:1.5}.bar p span{display:block;font-size:14px;color:var(--mute)}
@@ -86,19 +90,28 @@ section{padding:clamp(76px,9vw,150px) 0}
 .duo .big{font:300 clamp(25px,3.3vw,52px)/1.55 var(--serif)}
 
 /* agent */
-.mind{--x:62%;--y:46%;position:relative;height:100svh;min-height:600px;padding:0;overflow:hidden;background:#05090c;color:#fff;touch-action:pan-y}
-.mind picture,.mind img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.mind picture:first-child{opacity:.5}
-.mind picture:nth-child(2){-webkit-mask-image:radial-gradient(circle max(46vw,330px) at var(--x) var(--y),#000 12%,#0000 100%);mask-image:radial-gradient(circle max(46vw,330px) at var(--x) var(--y),#000 12%,#0000 100%)}
-.mind::after{content:"";position:absolute;inset:0;background:linear-gradient(#05090c00 40%,#05090cd9 85%)}
-.mind>div{position:absolute;z-index:2;left:var(--g);right:var(--g);bottom:clamp(36px,6vw,84px)}
-.mind h2{font-size:clamp(17px,1.4vw,22px);font-weight:400;line-height:1.6}
-.line{font:200 clamp(37px,6.3vw,104px)/1.24 var(--serif);margin:12px 0 26px;min-height:2.5em}
-.line span{display:block}.line .slot{overflow:hidden}.line .slot b{display:block;font-weight:200}
-.line .slot b.in{animation:rise .8s cubic-bezier(.2,.8,.2,1)}@keyframes rise{from{transform:translateY(105%)}}
-.mind .foot{display:flex;flex-wrap:wrap;gap:4px 34px}
-.mind button{background:none;border:0;border-bottom:1px solid #ffffff59;min-height:46px;padding:0;color:#c3ced5;transition:color .2s,border-color .2s}
-.mind button:hover,.mind button[aria-pressed=true]{color:#fff;border-color:#fff}
+.mind{--sx:9vw;position:relative;height:100svh;min-height:640px;padding:0;overflow:hidden;background:radial-gradient(circle at 50% 38%,#f6f8f8 0,#dfe4e7 60%,#c6d0d6 100%)}
+.mind h2{position:absolute;z-index:3;left:var(--g);top:clamp(26px,5vw,64px);font-size:clamp(26px,3vw,46px);line-height:1.3}
+.mind .tip{position:absolute;z-index:3;right:var(--g);top:clamp(30px,5vw,70px);font-size:14px;color:var(--mute)}
+.act,.act .main,.act .kin{position:absolute;inset:0}
+.main{transition:transform 1.3s cubic-bezier(.2,.75,.2,1)}
+.main img,.kin img{position:absolute;left:0;right:0;margin:0 auto;bottom:calc(clamp(20px,3vw,40px) + 146px);height:calc(94% - clamp(20px,3vw,40px) - 146px);width:auto;max-width:none}
+.main img+img{opacity:0;transition:opacity .9s}.main img.on{opacity:1}
+.kin img{height:calc(83% - clamp(20px,3vw,40px) - 130px);bottom:calc(clamp(20px,3vw,40px) + 154px);opacity:0;transition:transform 1.2s cubic-bezier(.2,.75,.2,1) calc(var(--n)*90ms),opacity .8s calc(var(--n)*90ms)}
+.mind[data-s="1"] .kin img{opacity:1;transform:translateX(calc(var(--x) + var(--sx)))}.mind[data-s="1"] .main{transform:translateX(var(--sx))}
+.mind[data-s="2"] .main{transform:translateX(24vw)}
+.mind[data-s="3"] .main{transform:translate(13vw,62%) scale(2.7)}
+.reply{position:absolute;z-index:3;left:var(--g);top:50%;transform:translateY(-62%);width:min(40vw,600px);font:300 clamp(22px,2.5vw,40px)/1.55 var(--serif)}
+.reply span{display:block;opacity:0;transform:translateY(16px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}.reply.on span{opacity:1;transform:none}
+.reply span:nth-child(2){transition-delay:.18s}.reply span:nth-child(3){transition-delay:.36s}
+.mind[data-s="1"] .reply{width:min(22vw,340px);top:34%}
+.ask1{position:absolute;z-index:4;left:var(--g);right:var(--g);bottom:clamp(20px,3vw,40px);background:var(--ink);color:#fff;padding:20px clamp(18px,2vw,30px) 12px}
+.cmd{font:300 clamp(20px,2vw,30px)/1.5 var(--serif);min-height:1.5em}
+.cmd::after{content:"";display:inline-block;width:2px;height:1.05em;margin-left:5px;vertical-align:-.15em;background:#9dbcf5;animation:bl 1s steps(2) infinite}@keyframes bl{50%{opacity:0}}
+.run{height:1px;background:#ffffff40;margin:12px 0 4px}.run i{display:block;height:100%;width:0;background:#9dbcf5}
+.go .run i{width:100%;transition:width 1s linear}
+.quick{display:flex;flex-wrap:wrap;gap:0 30px}
+.quick button{min-height:46px;padding:0;background:none;border:0;font-size:15px;color:#a9bac4;transition:color .2s}.quick button:hover,.quick button[aria-pressed=true]{color:#fff}
 
 /* routes */
 .who{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:0 7vw;padding:0 var(--g);align-items:center}
@@ -169,7 +182,7 @@ section{padding:clamp(76px,9vw,150px) 0}
 .label dl{margin:26px 0 0;border-top:1px solid var(--ink)}.label dl div{display:flex;justify-content:space-between;gap:20px;padding:9px 0;border-bottom:1px solid var(--line)}.label dt{white-space:nowrap}.label dd{margin:0;text-align:right;color:var(--mute)}
 .care{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:26px;text-align:center;font-size:14px;line-height:1.5}
 .care svg{display:block;width:44px;height:44px;margin:0 auto 6px;fill:none;stroke:var(--ink);stroke-width:2}
-.scan{background:#fff;padding:28px}.scan>div{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0}
+.scan{background:#fff;padding:28px}.scan figure{margin:18px 0}
 .scan img{width:100%;height:auto}.scan figcaption{font-size:14px;text-align:center;color:var(--mute);padding-top:6px}
 .scan h3{font:400 25px/1.4 var(--serif)}.scan .btn{width:100%}
 .ask{padding-left:var(--g);padding-right:var(--g);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:36px 8vw}
@@ -181,11 +194,16 @@ details p{padding:0 0 24px;max-width:38em;color:var(--mute)}
 footer{padding:26px var(--g) 34px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;font-size:14px;color:var(--mute)}
 
 footer div{display:flex;flex-wrap:wrap;gap:6px 22px}footer a{padding:8px 0}
-@media(max-width:1100px){.care{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 8px}}
+@media(max-width:1100px){.kin img:nth-child(odd){display:none}.care{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 8px}}
 @media(max-width:820px){
 nav{justify-content:space-between;gap:8px;padding:8px var(--g)}
-.glass{background-image:url(img/hero-m-b.jpg);background-position:50%}
-.hint{bottom:14px}
+.word{top:11%;font-size:35vw}.cast img:nth-child(-n+2){display:none}
+.mind{--sx:0px}.mind h2{top:26px;right:var(--g)}.mind .tip{top:34px}
+.main img{height:46%;bottom:35%}.kin img{height:41%;bottom:36%}.again{top:auto;bottom:14px;right:14px;width:44px;height:44px;overflow:hidden;border-radius:50%;background:#fff;color:transparent;font-size:0}.again::after{content:"↑";font-size:20px;color:var(--ink)}
+.reply,.mind[data-s="1"] .reply{top:auto;bottom:150px;width:auto;right:var(--g);transform:none;font-size:20px;line-height:1.6}
+.mind[data-s="2"] .main{transform:translateY(-4%) scale(.9)}.mind[data-s="3"] .main{transform:translate(0,46%) scale(2.2)}
+.mind[data-s="3"] .reply{background:#f1f4f5;padding:14px var(--g) 18px;left:0;right:0;bottom:118px;padding-bottom:30px}
+.ask1{left:0;right:0;bottom:0}.quick{justify-content:space-between;gap:0 12px}
 .bar{display:grid;grid-template-columns:1fr auto;gap:8px 16px;padding:14px var(--g)}.bar h1{grid-column:1/-1}.bar .when{display:none}
 .lead{display:block}.lead p{margin-top:14px}
 .rack{--h:min(68svh,160vw)}.care{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 8px}
@@ -205,9 +223,12 @@ footer{display:block}
 </head>
 <body>
 <header class="hero" id="top">
-<div class="glass" id="glass"><canvas id="gl" aria-hidden="true"></canvas><div class="flat" aria-hidden="true">寒假班</div>
-<nav aria-label="主导航"><a href="#lessons">课表</a><a href="#work">作品</a><a href="#tutors">主讲</a><a href="#schools">院校</a><a href="#join">学费</a></nav>
-<p class="hint">玻璃结霜了，擦开看看</p></div>
+<div class="glass" id="glass"><div class="word" aria-hidden="true"><span>寒</span><span>假</span><span>班</span></div>
+<div class="cast"><img src="img/f1.webp" width="383" height="1150" alt="" style="--l:12%;--h:60%;--d:10"><img src="img/f2.webp" width="334" height="1150" alt="" style="--l:88%;--h:60%;--d:10"><img src="img/f5.webp" width="388" height="1150" alt="" style="--l:27%;--h:70%;--d:20" class="k5"><img src="img/f3.webp" width="352" height="1150" alt="" style="--l:73%;--h:70%;--d:20" class="k3"><img src="img/f4.webp" width="498" height="1500" alt="李德胜解构系列新作，五套造型" style="--l:50%;--h:82%;--d:34"></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<button class="pull" id="pull" type="button" aria-label="拉开拉链"><svg viewBox="0 0 88 190" aria-hidden="true"><defs><linearGradient id="mt" x1="0" x2="1"><stop offset="0" stop-color="#7b858b"/><stop offset=".3" stop-color="#f4f7f8"/><stop offset=".55" stop-color="#a7b1b7"/><stop offset="1" stop-color="#59636a"/></linearGradient></defs><path d="M22 6h44l6 26-16 34H32L16 32z" fill="url(#mt)" stroke="#39434a"/><path d="M38 18h12v34H38z" fill="#dfe6e9" stroke="#59636a"/><path d="M36 44h16v26a8 8 0 0 1-16 0z" fill="none" stroke="url(#mt)" stroke-width="5"/><path d="M32 74h24l5 96a9 9 0 0 1-9 9H36a9 9 0 0 1-9-9z" fill="#1f46a6"/><path d="M36 82h16l4 86a4 4 0 0 1-4 4H36a4 4 0 0 1-4-4z" fill="none" stroke="#dfe8f6" stroke-width="1.5" stroke-dasharray="4 3"/></svg></button>
+<p class="hint" id="hint">往下拉</p><button class="again" id="again" type="button">拉上，再来一次</button>
+<nav aria-label="主导航"><a href="#lessons">课表</a><a href="#work">作品</a><a href="#tutors">主讲</a><a href="#schools">院校</a><a href="#join">学费</a></nav></div>
 <div class="bar"><h1><span class="vh">寒假班 </span>AI 服装设计大师课</h1><p class="when">李德胜 × 范超 × 钟丽雯<span>线上直播，回放一年</span></p><p>1 月 20 日开课<span>七节课，¥1980</span></p><a class="btn" href="#enrol">咨询报名</a></div>
 </header>
 <main>
@@ -224,9 +245,11 @@ footer{display:block}
 
 <section class="keep"><div class="duo"><h2>结业时，<br>你手里会有</h2><p class="big">一套完整系列作品，一本设计方案册，可编辑的 PSD 与 AI 源文件，3D 试穿与工艺单，一组 Campaign 大片和 15 秒短片，一个上线的网站，还有一份个人提示词库。</p></div></section>
 
-<section class="mind" id="mind">
-<picture><source media="(max-width:820px)" srcset="img/agent-m.jpg"><img src="img/agent.jpg" loading="lazy" alt="雕塑圆袖与拉绒前片的面料特写"></picture><picture aria-hidden="true"><source media="(max-width:820px)" srcset="img/agent-m.jpg"><img src="img/agent.jpg" loading="lazy" alt=""></picture>
-<div><h2>还有，一个属于你的设计智能体</h2><p class="line"><span>它懂你的风格，</span><span class="slot" id="slot" aria-live="off"></span></p><div class="foot" id="foot"></div></div>
+<section class="mind" id="mind" data-s="0"><h2>一句话，<br>交给你的设计智能体</h2><p class="tip">效果示意</p>
+<div class="act"><div class="kin"><img src="img/f1.webp" width="383" height="1150" loading="lazy" alt="" style="--x:-37vh;--n:1"><img src="img/f5.webp" width="388" height="1150" loading="lazy" alt="" style="--x:-19vh;--n:0"><img src="img/f2.webp" width="334" height="1150" loading="lazy" alt="" style="--x:37vh;--n:1"><img src="img/f3.webp" width="352" height="1150" loading="lazy" alt="" style="--x:19vh;--n:0"></div>
+<div class="main" id="main"><img src="img/f4.webp" width="498" height="1500" loading="lazy" alt="手绘蝶形翻领与抽褶条纹半裙造型"><img src="img/c1.webp" width="498" height="1500" loading="lazy" alt=""><img src="img/c2.webp" width="498" height="1500" loading="lazy" alt=""><img src="img/c3.webp" width="498" height="1500" loading="lazy" alt=""></div></div>
+<p class="reply" id="reply" aria-live="polite"></p>
+<div class="ask1" id="ask1"><p class="cmd" id="cmd"></p><div class="run"><i></i></div><div class="quick" id="quick"></div></div>
 </section>
 
 <section class="who"><div class="pic" id="pic"></div><div><h2 style="font-size:clamp(20px,1.9vw,28px)">选你的身份，看课程怎么帮你</h2><div class="am" id="am"></div><p class="say1" id="say1" aria-live="polite"></p></div></section>
@@ -261,7 +284,7 @@ footer{display:block}
 <div class="label" id="label"><h2>寒假班学费</h2><p class="price"><small>¥</small>1980</p><p class="two">两人及以上同行，每人 ¥1880</p>
 <dl><div><dt>直播课</dt><dd>7 节，18 小时，腾讯会议</dd></div><div><dt>结业讲评会</dt><dd>讲师逐一点评你的系列</dd></div><div><dt>报名即赠</dt><dd>ÉLAN 时尚网高级会员一个月</dd></div><div><dt>前 10 名加送</dt><dd>Midjourney 标准版会员一个月</dd></div></dl>
 <div class="care"><span><svg viewBox="0 0 44 44"><path d="M4 12l5 24h26l5-24M4 14c6 5 6-3 12 0s6 3 12 0 6 5 12 0"/></svg>可反复回放<br>有效期一年</span><span><svg viewBox="0 0 44 44"><path d="M6 6h32v32H6z"/><circle cx="22" cy="22" r="12"/></svg>老生可以<br>持续跟课</span><span><svg viewBox="0 0 44 44"><path d="M22 6l18 32H4z"/></svg>作品<br>逐一点评</span><span><svg viewBox="0 0 44 44"><path d="M4 34h36L34 16H15M4 34c0-8 6-12 12-12h20"/></svg>设计沙龙<br>免费参加</span></div></div>
-<div class="scan" id="enrol"><h3 id="left"></h3><div><figure><img src="img/qr-wechat.png" width="600" height="600" alt="老师微信二维码"><figcaption>加老师微信报名</figcaption></figure><figure><img src="img/qr-group.png" width="600" height="600" alt="课程咨询群二维码"><figcaption>进课程咨询群</figcaption></figure></div><p style="margin-bottom:12px">微信号 LDSH557788。群二维码失效时，加老师微信拉你进群。</p><button class="btn" id="wx" type="button">复制微信号</button></div>
+<div class="scan" id="enrol"><h3 id="left"></h3><figure><img src="img/qr-wechat.png" width="600" height="600" alt="老师微信二维码"><figcaption>扫码加老师微信，咨询与报名</figcaption></figure><p style="margin-bottom:12px">微信号 LDSH557788</p><button class="btn" id="wx" type="button">复制微信号</button></div>
 </section>
 
 <section class="ask" id="ask"><h2>报名前，<br>你可能想知道</h2><div>
@@ -323,14 +346,18 @@ const show=i=>{if(i===day)return;const old=day;day=i;ev.forEach((l,k)=>{l.classL
 $("eve").onclick=e=>{const b=e.target.closest("button");if(b){show(ev.indexOf(b.parentNode));setTimeout(()=>{const t=b.getBoundingClientRect().top;if(t<0||t>innerHeight*.7)scrollBy({top:t-70,behavior:calm?"auto":"smooth"})},540)}};show(0);
 
 /* ---------- agent ---------- */
-const G=[["画款式","替你画出下一季。"],["写说明","替你讲清为什么。"],["看趋势","替你先看一步。"],["回客户","替你回答客户。"]],mind=$("mind");let gi=-1,gt=0,seenM=false,mv=0;
-$("foot").innerHTML=G.map((g,i)=>`<button type="button" data-i="${i}">${g[0]}</button>`).join("");
-const speak=i=>{gi=i;pick($("foot"),i);$("slot").innerHTML=`<b class="${calm?"":"in"}">${G[i][1]}</b>`};speak(0);
-const auto=()=>{clearInterval(gt);if(!calm)gt=setInterval(()=>{if(seenM)speak((gi+1)%4)},3800)};auto();
-$("foot").onclick=e=>{const b=e.target.closest("button");if(b){speak(+b.dataset.i);clearInterval(gt)}};
-let lx=62,ly=40,tx=62,ty=40;mind.addEventListener("pointermove",e=>{const r=mind.getBoundingClientRect();tx=(e.clientX-r.left)/r.width*100;ty=Math.min(48,(e.clientY-r.top)/r.height*100);mv=performance.now()});
-const glow=t=>{if(!seenM)return;if(!calm&&t-mv>2500){tx=52+30*Math.sin(t/2600);ty=36+16*Math.sin(t/1900)}lx+=(tx-lx)*.06;ly+=(ty-ly)*.06;mind.style.setProperty("--x",lx+"%");mind.style.setProperty("--y",ly+"%");requestAnimationFrame(glow)};
-new IntersectionObserver(e=>{const v=e[0].isIntersecting;if(v&&!seenM){seenM=true;requestAnimationFrame(glow)}else seenM=v}).observe(mind);
+const G=[["换配色","条纹布换三个颜色，灰呢和皮革不动",0,["酒红、墨绿、赭黄。","只动条纹，其余保持原样。"]],["做系列","把它延伸成一个系列",1,["同一种拆解方式，","长出一整个系列。"]],["写说明","替我写一段设计说明",2,["把男装西服拆成衣片，再用衬衫条纹重新缝合。","笔触留在前襟，像还没收起的草稿。"]],["看细节","客户想看翻领的做法",3,["蝶形翻领，手绘笔触，","外层皮革，内衬条纹衬衫布。"]]];
+const mind=$("mind"),rep=$("reply"),tint=[...$("main").children].slice(1);let job=0,seenM=false,gi=-1,mine=false;
+$("quick").innerHTML=G.map((g,i)=>`<button type="button" data-i="${i}">${g[0]}</button>`).join("");
+const wait=ms=>new Promise(r=>setTimeout(r,ms)),paint=n=>tint.forEach((t,i)=>t.classList.toggle("on",i===n));
+async function play(i){const me=++job,ok=()=>me===job;gi=i;const g=G[i];pick($("quick"),i);rep.classList.remove("on");$("ask1").classList.remove("go");
+ if(calm)$("cmd").textContent=g[1];else for(let n=0;n<=g[1].length;n++){$("cmd").textContent=g[1].slice(0,n);await wait(62);if(!ok())return}
+ void $("ask1").offsetWidth;$("ask1").classList.add("go");await wait(calm?0:900);if(!ok())return;
+ paint(-1);mind.dataset.s=g[2];rep.innerHTML=g[3].map(x=>`<span>${x}</span>`).join("");void rep.offsetWidth;rep.classList.add("on");
+ if(i===0){for(let n=0;n<3;n++){paint(n);await wait(1500);if(!ok())return}}else await wait(5200);
+ if(!ok()||mine||calm)return;while(!seenM){await wait(500);if(!ok())return}play((i+1)%4)}
+$("quick").onclick=e=>{const b=e.target.closest("button");if(b){mine=true;play(+b.dataset.i)}};
+new IntersectionObserver(e=>{seenM=e[0].isIntersecting;if(seenM&&gi<0)play(0)},{threshold:.35}).observe(mind);
 
 /* ---------- routes ---------- */
 const W3=[["求职、升学、参赛","作品拿得出手","完成参赛系列提案和作品集网站。投简历、申请考研或留学时发一个链接，对方看到的是从灵感到成衣的完整系列。适合设计专业学生，和准备比赛、考研、留学的同学。"],["在企业做设计","出方案更快、更专业","完成季度开发提案，系列开发表、配色延伸、3D 试穿和工艺单可以直接和版房沟通，再把团队风格写成统一的提示词规范。适合企业设计师、设计主管与设计团队。"],["创业、接单","少花钱，多做事","完成胶囊系列、电商上新图和短视频，工作室网站配上询单智能体，客户随时能看作品、问价格。适合工作室主理人、独立品牌和内容创作者。"],["在院校教书","方法可以直接带回课堂","三条路线都可以作为教学案例，课程方法可直接用于数字教学。适合院校教师与教研人员。"]];
@@ -381,62 +408,34 @@ if(!calm)$("join").onpointermove=e=>{if(e.pointerType==="mouse"){const r=$("join
 const days=Math.ceil((Date.parse("2027-01-20T19:00:00+08:00")-Date.now())/864e5);$("left").textContent=days>0?`距开课还有 ${days} 天`:"咨询报名";
 $("wx").onclick=e=>copy(e.currentTarget,"LDSH557788");
 
-/* ---------- frosted glass ---------- */
-const box=$("glass"),cvs=$("gl"),gl=cvs.getContext("webgl",{antialias:false,alpha:false});
-const VS="attribute vec2 a;varying vec2 p;void main(){p=vec2(a.x*.5+.5,.5-a.y*.5);gl_Position=vec4(a,0.,1.);}";
-const FS=`precision highp float;varying vec2 p;uniform sampler2D img,blr,msk;uniform vec2 res,sc,of;uniform float top;
-float h(vec2 q){q=fract(q*vec2(123.34,456.21));q+=dot(q,q+45.32);return fract(q.x*q.y);}
-float n(vec2 q){vec2 i=floor(q),f=fract(q);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
-float fb(vec2 q){float s=0.,a=.5;for(int i=0;i<5;i++){s+=a*n(q);q=mat2(1.6,1.2,-1.2,1.6)*q+3.7;a*=.5;}return s;}
-void main(){vec2 q=p*res/res.y;float a=fb(q*5.),b=fb(q*70.);
-vec2 e=vec2(2.5)/res;float m=texture2D(msk,p).r;
-vec2 g=vec2(texture2D(msk,p+vec2(e.x,0)).r-texture2D(msk,p-vec2(e.x,0)).r,texture2D(msk,p+vec2(0,e.y)).r-texture2D(msk,p-vec2(0,e.y)).r);
-float keep=smoothstep(top*.8,top*1.25,p.y);
-float c=smoothstep(.34,.6,m+(a-.5)*.2+(b-.5)*.16)*keep;
-vec2 u=p*sc+of;vec3 s=texture2D(img,u+g*.03).rgb;s=s*1.12+.01;
-vec3 f=texture2D(blr,u+(a-.5)*.03).rgb;
-float ed=1.-smoothstep(0.,.34,min(min(p.x,1.-p.x)*res.x/res.y,min(p.y,1.-p.y)));
-float t=clamp(.52+a*.2+ed*.2,0.,.95);
-vec3 w=mix(f*1.35+.1,vec3(.875,.925,.95),t);
-float r1=1.-abs(2.*fb(q*9.+vec2(a*4.,b*.6))-1.),r2=1.-abs(2.*fb(q*24.+a*6.)-1.);
-float cr=smoothstep(.05,1.,ed*(.55+a));float r3=1.-abs(2.*n(q*90.+vec2(a*14.,r2*5.))-1.);w+=(pow(r2,5.)*.05+pow(r3,4.)*.13*(.4+a)+pow(r1,3.)*.02)*cr+cr*.05;w+=(b-.5)*.10+(fb(q*210.)-.5)*.07;
-float k=c*(1.-c)*4.;vec3 o=mix(w,s,c);o+=k*(.10+clamp(-(g.x+g.y)*1.6,-.25,.35));
-gl_FragColor=vec4(o,1.);}`;
-let ok=false,pr,U={};
-if(gl){const mk=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.warn(gl.getShaderInfoLog(o));return o};
- pr=gl.createProgram();gl.attachShader(pr,mk(gl.VERTEX_SHADER,VS));gl.attachShader(pr,mk(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);ok=gl.getProgramParameter(pr,gl.LINK_STATUS)}
-if(!ok){box.parentNode.classList.add("nogl")}else{
- gl.useProgram(pr);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const al=gl.getAttribLocation(pr,"a");gl.enableVertexAttribArray(al);gl.vertexAttribPointer(al,2,gl.FLOAT,false,0,0);
- for(const k of ["img","blr","msk","res","sc","of","top"])U[k]=gl.getUniformLocation(pr,k);
- const tex=(i,s)=>{gl.activeTexture(gl.TEXTURE0+i);const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);for(const [a,b] of [[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,a,b);if(s)gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,s);return t};
- ["img","blr","msk"].forEach((n,i)=>gl.uniform1i(U[n],i));
- const wip=document.createElement("canvas"),let3=document.createElement("canvas"),mix2=document.createElement("canvas"),wc=wip.getContext("2d"),lc=let3.getContext("2d"),mc=mix2.getContext("2d");
- let W,H,K,ar=1.7778,drops=[],last=null,wrote=calm?1:0,used=0,ready=false,soft=0,vis=true,run=false,t0=0,ghost=null,fadeT=0;
- const tall=()=>box.clientHeight>box.clientWidth*1.05;let mode=null;
- const load=async()=>{mode=tall();const s=mode?"hero-m":"hero";const [a,b]=await Promise.all([img(s+".jpg"),img(s+"-b.jpg")]);ar=a.width/a.height;tex(0,a);tex(1,b);tex(2);ready=true;fit()};
- const letters=p=>{lc.clearRect(0,0,W,H);const f=mode?Math.min(W*.31,H*.3):Math.min(W*(W/H<1.62?.113:.158),H*.52),x0=mode?W*.06:W*.045,y=mode?H*.25:H*.47;lc.font=`${f}px WHand`;lc.textBaseline="middle";lc.fillStyle=lc.strokeStyle="#fff";lc.lineWidth=f*.022;lc.lineJoin="round";
-  [..."寒假班"].forEach((ch,i)=>{const q=clamp(p*3-i),x=x0+i*f*.96;if(q<=0)return;lc.save();lc.beginPath();lc.rect(x-f*.08,0,f*1.12*q,H);lc.clip();lc.fillText(ch,x,y);lc.strokeText(ch,x,y);lc.restore()});return{f,x0,y}};
- const fit=()=>{const cw=box.clientWidth,chh=box.clientHeight;if(tall()!==mode){load();return}const d=Math.min(devicePixelRatio||1,1.5);cvs.width=cw*d;cvs.height=chh*d;gl.viewport(0,0,cvs.width,cvs.height);K=Math.min(1,900/cw);W=Math.round(cw*K);H=Math.round(chh*K);for(const o of [wip,let3,mix2]){o.width=W;o.height=H}
-  const v=cw/chh;let sx=1,sy=1,ox=0,oy=0;if(v>ar){sy=ar/v;oy=(1-sy)*(mode?.05:.55)}else{sx=v/ar;ox=(1-sx)*(mode?.5:.78)}
-  gl.uniform2f(U.sc,sx,sy);gl.uniform2f(U.of,ox,oy);gl.uniform2f(U.res,cvs.width,cvs.height);gl.uniform1f(U.top,58/chh);letters(wrote);go()};
- const rub=(x,y,x2,y2,r)=>{wc.globalCompositeOperation="source-over";const n=Math.max(1,Math.ceil(Math.hypot(x2-x,y2-y)/(r*.25)));for(let i=0;i<=n;i++){const a=x+(x2-x)*i/n,b=y+(y2-y)*i/n,g=wc.createRadialGradient(a,b,0,a,b,r);g.addColorStop(0,"#ffff");g.addColorStop(.62,"#ffffffb0");g.addColorStop(1,"#fff0");wc.fillStyle=g;wc.fillRect(a-r,b-r,r*2,r*2)}};
- const drip=(x,y)=>{if(drops.length<14)drops.push({x,y,v:.3+Math.random()*.9,l:H*(.12+Math.random()*.26),r:Math.max(1.8,W*.0024)*(1+Math.random()*.6)})};
- const frame=t=>{run=false;if(!vis)return;let busy=false;const dt=Math.min(120,t-t0||16);t0=t;
-  if(wrote<1){wrote=Math.min(1,wrote+dt/1900);const g=letters(wrote);busy=true;if(wrote===1){for(let i=0;i<4;i++)drip(g.x0+g.f*(.3+Math.random()*2.3),g.y+g.f*.3);ghost=calm?null:{p:0}}}
-  else if(ghost&&!used){ghost.p+=dt/2100;const P=q=>mode?[W*(.5+.2*Math.min(1,q*q*9)*Math.sin(q*11)),H*(.44+q*.44)]:[W*(.725+.08*Math.min(1,q*q*9)*Math.sin(q*13)),H*(.14+q*.62)],a=P(Math.max(0,ghost.p-.02)),b=P(ghost.p);rub(...a,...b,mode?W*.11:H*.075);busy=true;if(ghost.p>=1)ghost=null}
-  if(drops.length){busy=true;drops=drops.filter(d=>{rub(d.x,d.y,d.x+Math.sin(d.y*.09)*.3,d.y+d.v,d.r);d.y+=d.v;d.l-=d.v;return d.l>0&&d.y<H})}
-  if(fadeT){soft=setTimeout(go,120);if(t>fadeT&&t-(frame.k||0)>110){frame.k=t;wc.globalCompositeOperation="destination-out";wc.fillStyle="#00000014";wc.fillRect(0,0,W,H);if(t>fadeT+16000){fadeT=0;wc.clearRect(0,0,W,H);used=0;ghost=calm?null:{p:0};go()}}}
-  mc.globalCompositeOperation="source-over";mc.fillStyle="#000";mc.fillRect(0,0,W,H);mc.drawImage(wip,0,0);mc.drawImage(let3,0,0);
-  gl.activeTexture(gl.TEXTURE2);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,mix2);gl.drawArrays(gl.TRIANGLES,0,3);if(busy)go()};
- const go=()=>{clearTimeout(soft);if(!run&&vis&&ready){run=true;requestAnimationFrame(frame)}};
- const at=e=>{const r=box.getBoundingClientRect();return[(e.clientX-r.left)*K,(e.clientY-r.top)*K]};
- box.addEventListener("pointermove",e=>{if(e.pointerType!=="mouse"&&!last)return;const p=at(e);if(last){const d=Math.hypot(p[0]-last[0],p[1]-last[1]);rub(...last,...p,e.pointerType==="mouse"?H*.085:W*.095);used+=d;if(used>W*.25)box.classList.add("used");if(d>3&&Math.random()<.05)drip(p[0],p[1]);fadeT=performance.now()+6000;go()}last=p});
- box.addEventListener("pointerdown",e=>{last=at(e);rub(...last,...last,W*.05);used++;fadeT=performance.now()+6000;go()});
- for(const n of ["pointerleave","pointercancel"])box.addEventListener(n,()=>last=null);box.addEventListener("pointerup",e=>{if(e.pointerType!=="mouse")last=null});
- new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis)go()}).observe(box);
- cvs.addEventListener("webglcontextlost",()=>box.parentNode.classList.add("nogl"));
- let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{if(Math.abs(box.clientWidth*K-W)>2||Math.abs(box.clientHeight*K-H)>60)fit()},150)});
- (document.fonts?document.fonts.load("100px WHand","寒假班").catch(()=>{}):Promise.resolve()).then(load).catch(()=>box.parentNode.classList.add("nogl"));
+/* ---------- zipper ---------- */
+{
+const box=$("glass"),cv=$("gl"),cx=cv.getContext("2d"),pull=$("pull"),hint=$("hint"),hero=box.parentNode;
+let W=0,H=0,D=1,Z=0,goal=null,L1,R1,held=null,ease=0,swing=0,sv1=0,busy=false,touched=false,last=0;const shade=r=>{const c=document.createElement("canvas");c.width=40;c.height=1;const g=c.getContext("2d"),q=g.createLinearGradient(r?40:0,0,r?0:40,0);q.addColorStop(0,"#0a1822a0");q.addColorStop(.35,"#0a182240");q.addColorStop(1,"#0a182200");g.fillStyle=q;g.fillRect(0,0,40,1);return c},SL=shade(0),SR=shade(1);const OV=7,END=1.62,REST=.13;
+const cloth=(t,side)=>{const w=Math.ceil(W/2)+OV,c=document.createElement("canvas");c.width=w*D;c.height=H*D;const g=c.getContext("2d");g.scale(D,D);const k=.5;g.save();g.scale(k,k);if(side){g.translate(-((W/2-OV)/k%720),0)}g.fillStyle=g.createPattern(t,"repeat");g.fillRect(0,0,w/k+1440,H/k);g.restore();
+ const lit=g.createLinearGradient(0,0,w,H);lit.addColorStop(0,"#9fc0e61f");lit.addColorStop(.5,"#0000");lit.addColorStop(1,"#00000066");g.fillStyle=lit;g.fillRect(0,0,w,H);
+ for(let i=0;i<4;i++){const x=w*(.12+i*.24),q=g.createLinearGradient(x-50,0,x+60,0);q.addColorStop(0,"#0000");q.addColorStop(.45,"#00000042");q.addColorStop(.6,"#cfe0f51a");q.addColorStop(1,"#0000");g.fillStyle=q;g.save();g.transform(1,0,side?-.06:.06,1,0,0);g.fillRect(x-90,0,200,H);g.restore()}
+ const k1=document.createElement("canvas");k1.width=c.width;k1.height=c.height;const u=k1.getContext("2d");u.scale(D,D);u.translate(side?-(W/2-OV):0,0);
+ const f=Math.min(W*.3,H*.56),y=H*(W<700?.4:.47);u.font=`${f}px WHand`;u.textAlign="center";u.textBaseline="middle";u.fillStyle="#f1f5f6";[..."寒假班"].forEach((ch,i)=>u.fillText(ch,W/2+(i-1)*f*1.02,y));
+ u.strokeStyle="#f1f5f6";u.lineWidth=2;u.setLineDash([14,9]);const a=Math.min(W*.44,f*1.62);u.strokeRect(W/2-a,y-f*.66,a*2,f*1.28);u.setLineDash([]);for(const [X,Y] of [[-a,-f*.66],[a,-f*.66],[-a,f*.62],[a,f*.62]]){u.beginPath();u.moveTo(W/2+X-13,y+Y);u.lineTo(W/2+X+13,y+Y);u.moveTo(W/2+X,y+Y-13);u.lineTo(W/2+X,y+Y+13);u.stroke()}
+ u.globalCompositeOperation="destination-out";let sd=7;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;const n=Math.min(26000,W*H/38);for(let i=0;i<n;i++){u.fillStyle=`rgba(0,0,0,${.35+rnd()*.6})`;const X=rnd()*W,Y=rnd()*H;u.fillRect(X,Y,1+rnd()*4,.6+rnd()*1.3)}
+ g.globalAlpha=.9;g.drawImage(k1,0,0,w,H);g.globalAlpha=1;
+ const e=side?OV:w-OV,s=side?1:-1;g.fillStyle="#0a1017";g.fillRect(side?e:e-20,0,20,H);g.strokeStyle="#8fa7cc99";g.setLineDash([6,4]);g.lineWidth=1.2;g.beginPath();g.moveTo(e+s*26,0);g.lineTo(e+s*26,H);g.stroke();g.setLineDash([]);
+ g.clearRect(side?0:e,0,OV+1,H);for(let y2=side?7:0;y2<H;y2+=14){const x=side?0:e-9,m=g.createLinearGradient(x,y2,x,y2+7);m.addColorStop(0,"#f5f8f9");m.addColorStop(.5,"#a5b0b6");m.addColorStop(1,"#4d575e");g.fillStyle=m;g.fillRect(x,y2,16,7)}return c};
+const gap=y=>{const u=(Z*H-y)/(H*.58);if(u<=0)return 0;const q=Math.min(1,u);return (W*.5-(W<700?9:26))*Math.pow(q,1.5)*(2.5-1.5*q)/1};
+const draw=()=>{cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,cv.width,cv.height);const st=2,hw=W/2;for(let y=0;y<H;y+=st){const g=gap(y),h=Math.min(st,H-y);if(g>2){cx.globalAlpha=Math.min(1,g/60);cx.drawImage(SL,0,0,40,1,(hw-g)*D,y*D,40*D,h*D);cx.drawImage(SR,0,0,40,1,(hw+g-40)*D,y*D,40*D,h*D);cx.globalAlpha=1}
+  cx.drawImage(L1,0,y*D,L1.width,h*D,-g*D,y*D,L1.width,h*D);cx.drawImage(R1,0,y*D,R1.width,h*D,(hw-OV+g)*D,y*D,R1.width,h*D)}
+ const y=Z*H;pull.style.transform=`translate3d(0,${y}px,0) rotate(${swing}deg)`;pull.style.visibility=y>H+60?"hidden":"visible";hint.style.transform=`translate3d(0,${y+70}px,0)`;box.style.setProperty("--o",clamp((Z-.1)/1.1).toFixed(3));hero.classList.toggle("open",Z>.26);hero.classList.toggle("done",Z>1.5)};
+const step=t=>{const dt=Math.min(40,t-last||16);last=t;const z0=Z;if(goal!==null&&!held){ease=Math.min(1,ease+dt/380);const d=goal-Z;Z+=Math.sign(d)*Math.min(Math.abs(d),dt*(goal>1?.00072:.0017)*ease*(1+Math.min(1,Math.abs(d))));if(Math.abs(goal-Z)<.0005){Z=goal;goal=null}}
+ sv1+=(-swing*.03-(Z-z0)*40*(held?.4:.12)*Math.sin(t/170))*dt/16;sv1*=.94;swing=clamp(swing+sv1,-14,14);draw();if(goal!==null||held||Math.abs(swing)>.05||Math.abs(sv1)>.02)requestAnimationFrame(step);else busy=false};
+const kick=()=>{if(!busy){busy=true;last=performance.now();requestAnimationFrame(step)}},aim=v=>{goal=v;ease=0;kick()};
+const size2=t=>{const w=box.clientWidth,h=box.clientHeight;if(w===W&&Math.abs(h-H)<70&&L1)return;W=w;H=h;D=Math.min(devicePixelRatio||1,W>1500?1.25:2);cv.width=W*D;cv.height=H*D;L1=cloth(t,0);R1=cloth(t,1);draw()};
+pull.addEventListener("pointerdown",e=>{touched=true;goal=null;held={y:e.clientY,z:Z};pull.setPointerCapture(e.pointerId);kick()});
+pull.addEventListener("pointermove",e=>{if(held){Z=clamp(held.z+(e.clientY-held.y)/H,.06,1.05);held.m=Math.max(held.m||0,Math.abs(e.clientY-held.y))}});
+const free=()=>{if(!held)return;const tap=(held.m||0)<6;held=null;aim(tap||Z>.4?END:REST)};pull.addEventListener("pointerup",free);pull.addEventListener("pointercancel",free);pull.onclick=e=>{if(e.detail===0){touched=true;aim(END)}};
+$("again").onclick=()=>{touched=true;aim(REST)};
+box.addEventListener("pointermove",e=>{if(e.pointerType==="mouse"&&!calm)box.style.setProperty("--mx",((e.clientX/W-.5)*-2).toFixed(3))});
+Promise.all([img("cloth.jpg"),document.fonts?document.fonts.load("100px WHand","寒假班").catch(()=>{}):0]).then(([t])=>{Z=calm?END:REST;size2(t);if(!calm)setTimeout(()=>{if(!touched)aim(END)},2300);let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>size2(t),160)})}).catch(()=>{Z=END;hero.classList.add("open")});
 }
 }
 </script>
