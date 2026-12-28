@@ -191,6 +191,13 @@ section{padding:clamp(76px,9vw,150px) 0}
 .salon .free{color:#fff;font:400 22px/1.5 var(--serif)}
 
 /* care label */
+.keep{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px 8vw;padding-left:var(--g);padding-right:var(--g);align-items:start}
+.keep h2{font-size:clamp(32px,3.7vw,62px)}
+.keep .in{margin-top:24px;font-size:18px;line-height:1.8;max-width:27em;color:var(--mute)}
+.keep ul{position:relative;padding-left:34px}.keep ul::before{content:"";position:absolute;left:5px;top:16px;bottom:0;border-left:3px dashed var(--red)}
+.keep li{position:relative;padding-bottom:36px}.keep li::before{content:"";position:absolute;left:-34px;top:12px;width:13px;height:13px;border-radius:50%;background:var(--red)}
+.keep h3{font:300 clamp(23px,2.3vw,34px)/1.45 var(--serif)}.keep li p{color:var(--mute);margin-top:4px}
+.keep dl{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:0 8vw;margin:0}.keep dl div{border-top:1px solid var(--ink);padding-top:16px}.keep dt{color:var(--mute)}.keep dd{margin:2px 0 0;font:300 clamp(23px,2.3vw,34px)/1.45 var(--serif)}
 .join{background:var(--pin);display:grid;grid-template-columns:minmax(0,600px) minmax(0,440px);justify-content:center;gap:50px 7vw;padding-left:var(--g);padding-right:var(--g);align-items:center;perspective:1200px}
 .label{position:relative;background:#fdfdfb;padding:58px clamp(24px,4vw,54px) 40px;box-shadow:0 30px 60px -26px #0e1a2299;transform-origin:50% 0;transition:transform .35s ease-out}
 .label::before{content:"";position:absolute;left:14px;right:14px;top:16px;border-top:3px dashed #1f46a6}
@@ -215,6 +222,7 @@ footer{padding:26px var(--g) 34px;border-top:1px solid var(--line);display:flex;
 footer div{display:flex;flex-wrap:wrap;gap:6px 22px}footer a{padding:8px 0}
 @media(max-width:1100px){.kin img:nth-child(odd){display:none}.care{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 8px}}
 @media(max-width:820px){
+.keep{grid-template-columns:minmax(0,1fr)}.keep dl{gap:0 20px}
 .film h2{top:16px;font-size:21px}.film h2 span{font-size:15px;margin-top:2px}.kit{top:auto;bottom:78px;left:calc(var(--g) - 12px);right:auto}.cuts #hold{flex-basis:44px}
 nav{justify-content:space-between;gap:8px;padding:8px var(--g)}
 .word{top:11%;font-size:35vw}.cast img:nth-child(-n+2){display:none}
@@ -307,16 +315,21 @@ footer{display:block}
 
 <section class="salon" id="salon"><img src="img/salon.jpg" width="1000" height="1300" loading="lazy" alt="李德胜解构系列影像，霓虹装置与玻璃卷材"><div><h2>把设计大师，<br>请进课堂</h2><p>设计专题沙龙定期举办，围绕创作方法、行业前沿与赛事经验，和学员面对面交流。</p><ul><li>业内知名设计师，讲品牌与系列背后的创作逻辑</li><li>金鼎奖获得者，解读获奖作品的思路与细节</li><li>设计大赛评委，从评审视角剖析参赛作品</li></ul><p class="free">学员参加，全程免费</p><p>每期嘉宾与时间以学员群内通知为准。</p></div></section>
 
+<section class="keep" id="keep"><div><h2>报一次名，<br>以后每期都能来上</h2><p class="in">这门课每月开两期直播。学完寒假班，你就是老生：往后每一期开课，都可以回到直播间接着上，不用再交一次学费。</p></div>
+<ul><li><h3>这期太忙，落下了几节</h3><p>下一期开课，再从第一节跟起。</p></li><li><h3>3D 试穿那节没吃透</h3><p>等下一期讲到这一节，进来再听一遍，当场提问。</p></li><li><h3>想做下一个系列</h3><p>带着新的题目，跟着老师重新走一遍流程。</p></li></ul>
+<dl><div><dt>直播课</dt><dd>往后每期都能跟</dd></div><div><dt>课程回放</dt><dd>一年内反复看</dd></div></dl></section>
+
 <section class="join" id="join">
 <div class="label" id="label"><h2>寒假班学费</h2><p class="price"><small>¥</small>1980</p><p class="two">两人及以上同行，每人 ¥1880</p>
 <dl><div><dt>直播课</dt><dd>7 节，18 小时，腾讯会议</dd></div><div><dt>结业讲评会</dt><dd>讲师逐一点评你的系列</dd></div><div><dt>报名即赠</dt><dd>ÉLAN 时尚网高级会员一个月</dd></div><div><dt>前 10 名加送</dt><dd>Midjourney 标准版会员一个月</dd></div></dl>
-<div class="care"><span><svg viewBox="0 0 44 44"><path d="M4 12l5 24h26l5-24M4 14c6 5 6-3 12 0s6 3 12 0 6 5 12 0"/></svg>可反复回放<br>有效期一年</span><span><svg viewBox="0 0 44 44"><path d="M6 6h32v32H6z"/><circle cx="22" cy="22" r="12"/></svg>老生可以<br>持续跟课</span><span><svg viewBox="0 0 44 44"><path d="M22 6l18 32H4z"/></svg>作品<br>逐一点评</span><span><svg viewBox="0 0 44 44"><path d="M4 34h36L34 16H15M4 34c0-8 6-12 12-12h20"/></svg>设计沙龙<br>免费参加</span></div></div>
+<div class="care"><span><svg viewBox="0 0 44 44"><path d="M4 12l5 24h26l5-24M4 14c6 5 6-3 12 0s6 3 12 0 6 5 12 0"/></svg>可反复回放<br>有效期一年</span><span><svg viewBox="0 0 44 44"><path d="M6 6h32v32H6z"/><circle cx="22" cy="22" r="12"/></svg>报一次名<br>期期可跟</span><span><svg viewBox="0 0 44 44"><path d="M22 6l18 32H4z"/></svg>作品<br>逐一点评</span><span><svg viewBox="0 0 44 44"><path d="M4 34h36L34 16H15M4 34c0-8 6-12 12-12h20"/></svg>设计沙龙<br>免费参加</span></div></div>
 <div class="scan" id="enrol"><h3 id="left"></h3><figure><img src="img/qr-wechat.png" width="600" height="600" alt="老师微信二维码"><figcaption>扫码加老师微信，咨询与报名</figcaption></figure><p style="margin-bottom:12px">微信号 LDSH557788</p><button class="btn" id="wx" type="button">复制微信号</button></div>
 </section>
 
 <section class="ask" id="ask"><h2>报名前，<br>你可能想知道</h2><div>
 <details open><summary>怎么上课？</summary><p>腾讯会议直播。1 月 20 日开课，隔天一课，19:00 开始，共 7 节。前六节每节 2.5 小时，第七节 3 小时。</p></details>
-<details><summary>白天上班上课，错过直播怎么办？</summary><p>全部课程有回放，有效期一年，可以按自己的进度复习。老生可以持续跟课。</p></details>
+<details><summary>白天上班上课，错过直播怎么办？</summary><p>全部课程有回放，有效期一年，可以按自己的进度复习。也可以等下一期开课，回到直播间把落下的几节补上。</p></details>
+<details><summary>报一次名，可以学多久？</summary><p>直播课可以一直跟：以后每一期开课，老生都能回来上，不用再交学费。课程回放的有效期是一年。</p></details>
 <details><summary>学完有人帮我看作品吗？</summary><p>有。结业作品讲评会上，讲师会逐一点评每位学员的系列项目，并按参赛升学、企业开发、品牌创业给出下一步建议。</p></details>
 <details><summary>报名的赠礼怎么领？</summary><p>报名即赠 ÉLAN 时尚网高级会员一个月，可以浏览品牌秀场与趋势专题。前 10 名报名的学员另送 Midjourney 标准版会员一个月，领取方式请在报名时咨询老师。</p></details>
 <details><summary>做 AI 视频费用高吗？</summary><p>第六节课会使用内部低成本 AI 视频制作平台。据课程团队估算，同等制作规格下，制作费比市场价低约 50%。</p></details>
