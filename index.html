@@ -38,6 +38,13 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-he
 .go{display:inline-flex;align-items:center;min-height:44px;border:1.5px solid;border-radius:99px;padding:0 20px;white-space:nowrap;text-decoration:none;font-size:15px;transition:background .2s,color .2s}
 @media(hover:hover){.go:hover{background:var(--ink);color:#fff;border-color:var(--ink)}.lt .go:hover{background:#fff;color:var(--ink);border-color:#fff}}
 
+/* 数字影像艺术：专题、段落、小图 */
+#clist button[data-film]>span{min-width:0;flex:1}#clist button[data-film]>i{flex:none;margin-left:16px}#clist button[data-film]{box-sizing:border-box;width:100%}
+#clist h3{font-size:17px;font-weight:600;margin:0;padding:30px 0 12px}#clist li:first-child h3{padding-top:0}
+#clist button[data-film]>span small{display:block;font-size:13px;font-weight:400;line-height:1.45;opacity:.72;margin-top:3px}
+.ct{display:flex;flex-wrap:wrap;gap:8px;padding:12px 0 14px;border-top:0!important}#clist .ct button{width:auto;display:inline-flex;min-height:36px;align-items:center;border:1px solid #ffffff66;border-radius:99px;padding:0 13px;font-size:14px;opacity:1}#clist .ct button[aria-current]{background:#fff;color:var(--ink)}
+#clist .wall{display:flex;flex-wrap:nowrap;gap:8px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;padding:14px 0 6px}#clist .wall::-webkit-scrollbar{display:none}#clist .wall::after{content:none}#clist .wall button{flex:none;width:auto;height:132px;aspect-ratio:var(--r);padding:0;border:0;opacity:1;display:block}#clist .wall img{width:100%;height:100%;object-fit:cover}#clist .wall span{display:none}
+@media(min-width:821px){.cine .big{position:sticky;top:76px}}
 /* 顶栏 */
 #bar{position:fixed;z-index:30;inset:0 0 auto;height:56px;display:flex;align-items:center;gap:6px;padding:0 max(3vw,16px);color:var(--ink);transition:color .35s,background .35s}
 #bar.lt{color:#fff}#bar.solid{background:var(--bg)}
@@ -228,9 +235,8 @@ footer a{display:inline-block;padding:8px 0}
 <section class="ch" id="c-unfixed" data-c="#dfe7f7"><div class="hit"></div><div class="cap"><h2 data-t="k0">未定之形 UNFIXED FORM</h2><button class="pt"></button><div class="bars"><i></i><i></i><i></i><i></i></div><a class="go" href="#unfixed" data-n="12" data-t="all"></a></div></section>
 <section class="ch lt" id="c-fashion" data-c="#29282d"><div class="hit"></div><div class="cap"><h2 data-t="k1">服装设计</h2><button class="pt"></button><div class="bars"><i></i><i></i><i></i><i></i></div><a class="go" href="#fashion" data-n="37" data-t="all"></a></div></section>
 <section class="ch lt" id="c-runway" data-c="#121216"><div class="hit"></div><div class="cap"><h2 data-t="k2">实物秀场</h2><button class="pt"></button><div class="bars"><i></i><i></i><i></i></div><a class="go" href="#runway" data-n="7" data-t="all"></a></div></section>
-<section class="ch lt" id="c-digital" data-c="#070606"><div class="hit"></div><div class="cap"><h2 data-t="k3">中国时装周​数字艺术</h2><button class="pt"></button><div class="bars"><i></i><i></i><i></i><i></i></div><a class="go" href="#digital" data-n="18" data-t="all"></a></div></section>
+<section class="ch lt" id="c-digital" data-c="#070a14"><div class="hit"></div><div class="cap"><h2 data-t="n_dig">数字影像艺术</h2><button class="pt"></button><div class="bars"><i></i><i></i><i></i><i></i></div><a class="go" href="#digital" data-n="14" data-t="allf"></a></div></section>
 <section class="ch lt" id="c-portrait" data-c="#8d1418"><div class="hit"></div><div class="cap"><h2 data-t="k4">AI 虚拟模特</h2><button class="pt"></button><div class="bars"><i></i><i></i><i></i><i></i></div><a class="go" href="#portrait" data-n="16" data-t="all"></a></div></section>
-<section class="ch lt" id="c-films" data-c="#101728"><div class="hit"></div><div class="cap"><h2 data-t="n_films">影片</h2><button class="pt"></button><div class="bars"><i></i><i></i><i></i><i></i></div><a class="go" href="#films" data-n="11" data-t="allf"></a></div></section>
 <section class="ch" id="c-about" data-c="#e6e7ec"><p class="big-name" aria-hidden="true">LI DESHENG</p>
 <div class="card"><img src="assets/avatar.jpg" alt="李德胜" data-a="alt:a_me"><div><h3 data-t="name">李德胜</h3><p data-t="lead">时装设计师，数字艺术创作者</p><a class="go" href="#about" data-t="abt">简历与研究</a></div>
 <dl><dt data-t="mail">邮箱</dt><dd><a href="mailto:pnu.pusan@gmail.com">pnu.pusan@gmail.com</a></dd><dt data-t="wechat">微信</dt><dd><button class="wx" aria-live="polite" data-t="wx0">LDSH557788，点击复制</button></dd></dl></div></section>
@@ -254,10 +260,9 @@ footer a{display:inline-block;padding:8px 0}
 <a class="next" href="#unfixed"><img src="thumbs/deck-unfixed-form-06.webp" alt="" loading="lazy"><span><small data-t="more">继续上滑，进入</small><b data-t="k0">未定之形 UNFIXED FORM</b><i></i></span></a></section>
 <section class="space" id="unfixed" data-ch="1" style="--bg:#dfe7f7" hidden><header><h2 data-t="k0">未定之形 UNFIXED FORM</h2><p>12</p></header><div class="wall" data-set="0"></div><a class="next" href="#fashion"><img src="thumbs/deck-silver-transit.webp" alt="" loading="lazy"><span><small data-t="more">继续上滑，进入</small><b data-t="k1">服装设计</b><i></i></span></a></section>
 <section class="space lt" id="fashion" data-ch="2" style="--bg:#29282d" hidden><header><h2 data-t="k1">服装设计</h2><p>37</p></header><div class="wall" data-set="1"></div><a class="next" href="#runway"><img src="thumbs/deck-runway-phvalue-2025-03.webp" alt="" loading="lazy"><span><small data-t="more">继续上滑，进入</small><b data-t="k2">实物秀场</b><i></i></span></a></section>
-<section class="space lt" id="runway" data-ch="3" style="--bg:#121216" hidden><header><h2 data-t="k2">实物秀场</h2><p>7</p></header><div class="wall" data-set="2"></div><a class="next" href="#digital"><img src="thumbs/deck-work-42.webp" alt="" loading="lazy"><span><small data-t="more">继续上滑，进入</small><b data-t="k3">中国时装周​数字艺术</b><i></i></span></a></section>
-<section class="space lt" id="digital" data-ch="4" style="--bg:#070606" hidden><header><h2 data-t="k3">中国时装周​数字艺术</h2><p>18</p></header><div class="wall" data-set="3"></div><a class="next" href="#portrait"><img src="thumbs/deck-work-64.webp" alt="" loading="lazy"><span><small data-t="more">继续上滑，进入</small><b data-t="k4">AI 虚拟模特</b><i></i></span></a></section>
-<section class="space lt" id="portrait" data-ch="5" style="--bg:#8d1418" hidden><header><h2 data-t="k4">AI 虚拟模特</h2><p>16</p></header><div class="wall" data-set="4"></div><a class="next" href="#films"><img src="thumbs/deck-film-04.webp" alt="" loading="lazy"><span><small data-t="more">继续上滑，进入</small><b data-t="n_films">影片</b><i></i></span></a></section>
-<section class="space lt" id="films" data-ch="6" style="--bg:#101728" hidden><header><h2 data-t="n_films">影片</h2><p>11</p></header><div class="cine"><div class="big"><video id="cv" controls playsinline preload="none"></video><p class="err" id="cerr" role="status" hidden></p></div><div class="list"><ul id="clist"></ul></div></div><a class="next" href="#about"><img src="assets/avatar.jpg" alt="" loading="lazy"><span><small data-t="more">继续上滑，进入</small><b data-t="n_about">关于</b><i></i></span></a></section>
+<section class="space lt" id="runway" data-ch="3" style="--bg:#121216" hidden><header><h2 data-t="k2">实物秀场</h2><p>7</p></header><div class="wall" data-set="2"></div><a class="next" href="#digital"><img src="thumbs/deck-film-04.webp" alt="" loading="lazy"><span><small data-t="more">继续上滑，进入</small><b data-t="n_dig">数字影像艺术</b><i></i></span></a></section>
+<section class="space lt" id="digital" data-ch="4" style="--bg:#070a14" hidden><header><h2 data-t="n_dig">数字影像艺术</h2><p>14</p></header><div class="cine"><div class="big"><video id="cv" controls playsinline preload="none"></video><p class="err" id="cerr" role="status" hidden></p></div><div class="list"><ul id="clist"></ul></div></div><a class="next" href="#portrait"><img src="thumbs/deck-work-64.webp" alt="" loading="lazy"><span><small data-t="more">继续上滑，进入</small><b data-t="k4">AI 虚拟模特</b><i></i></span></a></section>
+<section class="space lt" id="portrait" data-ch="5" style="--bg:#8d1418" hidden><header><h2 data-t="k4">AI 虚拟模特</h2><p>16</p></header><div class="wall" data-set="4"></div><a class="next" href="#about"><img src="assets/avatar.jpg" alt="" loading="lazy"><span><small data-t="more">继续上滑，进入</small><b data-t="n_about">关于</b><i></i></span></a></section>
 <section class="space lt" id="about" data-ch="7" hidden>
  <section class="me">
   <img src="assets/avatar.jpg" alt="李德胜" data-a="alt:a_me">
@@ -299,7 +304,7 @@ footer a{display:inline-block;padding:8px 0}
 <nav id="bar" aria-label="主导航" data-a="aria-label:a_nav"><a class="word" href="#top">Li Desheng</a>
 <p id="lang" role="group" aria-label="语言 Language 언어"><button data-l="0" lang="zh-CN">中文</button><button data-l="1" lang="en">EN</button><button data-l="2" lang="ko">한국어</button></p>
 <a class="bk" id="bk" href="#top" data-t="back2" hidden>返回</a><button id="mb" aria-expanded="false" aria-controls="menu" data-t="menu">目录</button></nav>
-<div id="menu" class="shut" hidden><a href="#c-top">OFF GRAIN<i>5</i></a><a href="#c-unfixed"><span data-t="k0">未定之形 UNFIXED FORM</span><i>12</i></a><a href="#c-fashion"><span data-t="k1">服装设计</span><i>37</i></a><a href="#c-runway"><span data-t="k2">实物秀场</span><i>7</i></a><a href="#c-digital"><span data-t="k3">中国时装周​数字艺术</span><i>18</i></a><a href="#c-portrait"><span data-t="k4">AI 虚拟模特</span><i>16</i></a><a href="#c-films"><span data-t="n_films">影片</span><i>11</i></a><a href="#c-about"><span data-t="n_about">关于</span></a></div>
+<div id="menu" class="shut" hidden><a href="#c-top">OFF GRAIN<i>5</i></a><a href="#c-unfixed"><span data-t="k0">未定之形 UNFIXED FORM</span><i>12</i></a><a href="#c-fashion"><span data-t="k1">服装设计</span><i>37</i></a><a href="#c-runway"><span data-t="k2">实物秀场</span><i>7</i></a><a href="#c-digital"><span data-t="n_dig">数字影像艺术</span><i>14</i></a><a href="#c-portrait"><span data-t="k4">AI 虚拟模特</span><i>16</i></a><a href="#c-about"><span data-t="n_about">关于</span></a></div>
 
 <dialog id="view" aria-labelledby="vt"><div class="in"><div class="pic"><img id="vi" alt=""></div><div class="bar"><p><span id="vt"></span><small id="vs"></small></p><button id="vp" data-a="aria-label:prev" aria-label="上一张">←</button><button id="vn" data-a="aria-label:next" aria-label="下一张">→</button><button id="vx" data-t="close">关闭</button></div></div></dialog>
 
@@ -433,6 +438,11 @@ s3:['空中击掌','Mid-air high five','공중 하이파이브'],
 s4:['人字起跳','V formation','V자 대형'],
 s5:['逼近镜头','Closing in','카메라 앞으로'],
 s6:['集体腾空','All off the ground','모두 함께 점프'],
+n_dig:['数字影像艺术','Digital Moving Image','디지털 영상 예술'],
+g0:['中国时装周专题','China Fashion Week','중국패션위크 특집'],
+g1:['时尚影像','Fashion films','패션 영상'],
+g2:['釜山大学','Pusan National University','부산대학교'],
+k5:['美妆概念视觉','Beauty concepts','뷰티 콘셉트 비주얼'],
 menu:['目录','Menu','메뉴'],
 back2:['返回','Back','돌아가기'],
 all:['全部 # 件','See all #','전체 #점'],
@@ -506,20 +516,11 @@ const WORKS=[
 [3,"work-36.jpg",0.704,"白昼与夜色 · 红色造型","Day & Night · Red Look","낮과 밤 · 붉은 룩"],
 [3,"work-37.jpg",1.779,"白昼与夜色 · 暗场","Day & Night · Dark Scene","낮과 밤 · 어두운 장면"],
 [3,"work-38.jpg",1.77,"白昼与夜色 · 群像","Day & Night · Ensemble","낮과 밤 · 군상"],
-[3,"work-39.jpg",2.106,"白昼与夜色 · 影像变体","Day & Night · Variation","낮과 밤 · 변주"],
 [3,"work-40.jpg",1.778,"数字服装 · 荒原","Digital Fashion · Wilderness","디지털 의상 · 황야"],
-[3,"work-41.jpg",1.778,"数字服装 · 森林","Digital Fashion · Forest","디지털 의상 · 숲"],
-[3,"work-42.jpg",1.778,"数字服装 · 深海","Digital Fashion · Deep Sea","디지털 의상 · 심해"],
-[3,"work-43.jpg",1.778,"深蓝海洋 · 概念视觉","Deep Blue Ocean","짙푸른 바다 · 콘셉트 비주얼"],
-[3,"work-44.jpg",1.778,"数字服装 · 生物形态","Digital Fashion · Biological Forms","디지털 의상 · 생물 형태"],
-[3,"work-45.jpg",1.778,"数字服装 · 林间光影","Digital Fashion · Forest Light","디지털 의상 · 숲의 빛"],
-[3,"work-46.jpg",1.78,"海洋与虚拟感知","Ocean & Virtual Perception","바다와 가상 지각"],
-[3,"work-47.jpg",1.792,"云海与超现实植物","Cloudscapes & Surreal Plants","운해와 초현실 식물"],
-[3,"work-48.jpg",1.5,"屏幕中的目光","Gaze Through a Screen","화면 속의 시선"],
-[3,"work-49.jpg",1.172,"美妆概念视觉 I","Beauty Concept I","뷰티 콘셉트 비주얼 I"],
-[3,"work-50.jpg",1.172,"美妆概念视觉 II","Beauty Concept II","뷰티 콘셉트 비주얼 II"],
-[3,"work-51.jpg",1.25,"美妆概念视觉 III","Beauty Concept III","뷰티 콘셉트 비주얼 III"],
-[3,"work-52.jpg",1.25,"美妆概念视觉 IV","Beauty Concept IV","뷰티 콘셉트 비주얼 IV"],
+[5,"work-49.jpg",1.172,"美妆概念视觉 I","Beauty Concept I","뷰티 콘셉트 비주얼 I"],
+[5,"work-50.jpg",1.172,"美妆概念视觉 II","Beauty Concept II","뷰티 콘셉트 비주얼 II"],
+[5,"work-51.jpg",1.25,"美妆概念视觉 III","Beauty Concept III","뷰티 콘셉트 비주얼 III"],
+[5,"work-52.jpg",1.25,"美妆概念视觉 IV","Beauty Concept IV","뷰티 콘셉트 비주얼 IV"],
 [4,"work-53.jpg",0.667,"人物研究 · 自然雀斑","Natural Freckles","인물 연구 · 자연스러운 주근깨"],
 [4,"work-55.jpg",0.667,"人物研究 · 透明镜片","Clear Lenses","인물 연구 · 투명 렌즈"],
 [4,"work-56.jpg",0.667,"人物研究 · 自然肌理","Natural Skin Texture","인물 연구 · 자연스러운 피부결"],
@@ -538,27 +539,35 @@ const WORKS=[
 [4,"work-70.jpg",0.753,"户外人物 · 粉色造型","Outdoor · Pink Look","야외 인물 · 분홍색 룩"]];
 /* 影片：[文件名, 时长, 中, 英, 韩] */
 const FILMS=[
-["film-04","00:07","生物形态 · 时尚影像","Biological Forms","생물 형태 · 패션 영상"],
-["film-off-balance-20261014","00:15","失衡瞬间","Off Balance","균형을 잃는 순간"],
-["film-silver-transit-20261005","00:51","银灰解构 · 未来时尚","Silver Grey Deconstruction","실버 그레이 해체 · 미래 패션"],
-["film-01","01:13","荒原叙事 · 概念短片","Wilderness Narrative","황야의 서사 · 콘셉트 필름"],
-["film-02","00:25","暗场人物 · 叙事影像","Figures in the Dark","어둠 속의 인물 · 서사 영상"],
-["film-03","00:10","深海共生 · 数字时装","Deep Sea Symbiosis","심해 공생 · 디지털 패션"],
-["film-05","00:10","展柜中的时装","Fashion in a Display Case","진열장 속의 옷"],
-["film-06","02:50","釜山大学服装学科宣传片","Pusan National University Promo","부산대학교 의류학과 홍보 영상"],
-["film-07","00:25","时装秀场 · 动态呈现","Runway · Moving Image","런웨이 · 움직이는 장면"],
-["film-08","00:10","建筑空间 · 服装影像","Architectural Space","건축 공간 · 의상 영상"],
-["film-10","00:07","羽翼形态 · 时尚短片","Wing Forms","날개의 형태 · 패션 필름"]];
+["film-tropical-ocean","03:00","热带海洋","Tropical Ocean","열대 해양",0,"2026 中国时装周，数字艺术共创","China Fashion Week 2026, digital art collaboration","2026 중국패션위크 디지털 아트 공동 창작"],
+["film-virtual-ocean","02:52","海洋与虚拟感知","Ocean & Virtual Perception","바다와 가상 지각",0],
+["film-daydream","00:25","白昼残梦","Remnants of a Daydream","백주의 잔몽",1,"第 26 届虎门杯国际青年女装设计大赛","26th Humen Cup International Youth Womenswear Design Contest","제26회 후먼컵 국제 청년 여성복 디자인 대회"],
+["film-black-sun","00:41","黑日","Black Sun","검은 태양",1],
+["film-black-lion","00:29","黑狮与水境","Black Lion, Still Water","검은 사자와 물의 풍경",1],
+["film-off-balance-20261014","00:15","失衡瞬间","Off Balance","균형을 잃는 순간",1],
+["film-silver-transit-20261005","00:51","银灰解构 · 未来时尚","Silver Grey Deconstruction","실버 그레이 해체 · 미래 패션",1],
+["film-10","00:07","羽翼形态","Wing Forms","날개의 형태",1],
+["film-01","01:13","荒原叙事","Wilderness Narrative","황야의 서사",1],
+["film-02","00:25","暗场人物","Figures in the Dark","어둠 속의 인물",1],
+["film-05","00:10","展柜中的时装","Fashion in a Display Case","진열장 속의 옷",1],
+["film-08","00:10","建筑空间","Architectural Space","건축 공간",1],
+["film-pnu-diary","06:46","釜山大日记","PNU Diary","부산대 일기",2,"釜山大学宣传动画，AI 创作挑战赛大奖","Animated film for Pusan National University, grand prize, AI Creation Challenge","부산대학교 홍보 애니메이션, AI 창작 챌린지 공모전 대상"],
+["film-06","02:50","服装学科宣传片","Clothing & Textiles Department Film","의류학과 홍보 영상",2]];
+/* 《热带海洋》里可以直接跳到的段落：秒数、中文、English、한국어 */
+const CHAP=[[12,"第一章 潮汐花园","I. Tidal Garden","1장 조석의 정원"],[75,"第二章 深海异生","II. Abyssal Genesis","2장 심해의 탄생"],[113,"生物形态","Biological Forms","생물 형태"],[164,"林间光影","Forest Light","숲의 빛"]];
+/* 首页片段 → 对应的完整影片和开始秒数 */
+const CLIP={'film-04':['film-tropical-ocean',113],'film-clip-virtual-ocean':['film-virtual-ocean',0],'film-clip-daydream':['film-daydream',0],'film-clip-pnu-diary':['film-pnu-diary',0]};
+
 const BASE='';
 /* 首页每类精选：想换图，改这里的文件名（并在 thumbs/ 放一张 deck-文件名.webp） */
-const PICK=[['unfixed-form-01', 'unfixed-form-06', 'unfixed-form-10', 'unfixed-form-09'], ['look-01', 'silver-transit', 'work-33', 'work-34'], ['runway-keqiao-2025-03', 'runway-phvalue-2025-03', 'runway-keqiao-2025-02'], ['work-44', 'work-42', 'work-46', 'work-41'], ['work-53', 'work-64', 'work-55', 'work-70'], ['film-04', 'film-10', 'film-05', 'film-03']];
+const PICK=[['unfixed-form-01', 'unfixed-form-06', 'unfixed-form-10', 'unfixed-form-09'], ['look-01', 'silver-transit', 'work-33', 'work-34'], ['runway-keqiao-2025-03', 'runway-phvalue-2025-03', 'runway-keqiao-2025-02'], ['film-04', 'film-clip-virtual-ocean', 'film-clip-daydream', 'film-clip-pnu-diary'], ['work-53', 'work-64', 'work-55', 'work-70']];
 const LANG=['zh-CN','en','ko'];let L=0;const tr=k=>T[k][L];
 const say=(e,k)=>{e.dataset.t=k;e.textContent=tr(k)};
 const speak=(n,keep)=>{L=n;document.documentElement.lang=LANG[n];document.title=tr('title');
  all('[data-t]').forEach(e=>e.textContent=tr(e.dataset.t).replace('#',e.dataset.n||''));
  all('[data-a]').forEach(e=>{const[a,k]=e.dataset.a.split(':');e.setAttribute(a,tr(k))});
  all('[data-look]').forEach(e=>e.alt=tr('look')+' '+e.dataset.look+', '+tr(e.dataset.k));
- all('[data-w]').forEach(e=>e.textContent=WORKS[e.dataset.w][3+n]);all('[data-f]').forEach(e=>e.textContent=FILMS[e.dataset.f][2+n]);
+ all('[data-w]').forEach(e=>e.textContent=WORKS[e.dataset.w][3+n]);all('[data-f]').forEach(e=>e.textContent=FILMS[e.dataset.f][2+n]);all('[data-fs]').forEach(e=>e.textContent=FILMS[e.dataset.fs][6+n]);all('[data-at]').forEach(e=>e.textContent=CHAP[e.dataset.at][1+n]);
  all('#lang button').forEach((b,i)=>b.setAttribute('aria-pressed',i==n));
  if(keep)try{localStorage.setItem('offgrain-lang',LANG[n])}catch{}};
 const go=v=>v.play().catch(()=>{});
@@ -603,6 +612,7 @@ mark(0);
 
 /* 各类空间：作品墙、看图、影片 */
 const thumb=p=>'thumbs/'+p.split('/').pop().replace(/\.\w+$/,'')+'.webp',idx=n=>WORKS.findIndex(w=>w[1].includes(n));
+$('clist').innerHTML=[0,2,1,3].map(g=>`<li><h3 data-t="${g<3?'g'+g:'k5'}"></h3></li>`+FILMS.map((f,i)=>f[5]!=g?'':`<li><button data-film="${i}"><span><span data-f="${i}"></span>${f[6]?`<small data-fs="${i}"></small>`:''}</span><i>${f[1]}</i></button></li>`+(i?'':`<li class="ct">${CHAP.map((c,k)=>`<button data-at="${k}"></button>`).join('')}</li>`)).join('')+(g==0||g==3?`<li><div class="wall" data-set="${g?5:3}"></div></li>`:'')).join('');
 all('[data-set]').forEach(box=>box.innerHTML=WORKS.map((w,i)=>w[0]!=box.dataset.set?'':`<button data-open="${i}" style="--r:${w[2]}"><img src="${thumb(w[1])}" alt="" loading="lazy"><span data-w="${i}"></span></button>`).join(''));
 const V=$('view');let cur=0;
 const show=i=>{cur=i;const w=WORKS[i],g=WORKS.filter(x=>x[0]==w[0]);$('vt').textContent=w[3+L];$('vs').textContent=`${tr('k'+w[0])}, ${g.indexOf(w)+1} / ${g.length}`;
@@ -613,10 +623,10 @@ $('vp').onclick=()=>move(-1);$('vn').onclick=()=>move(1);$('vx').onclick=()=>V.c
 V.onkeydown=e=>{if(e.key=='ArrowLeft')move(-1);if(e.key=='ArrowRight')move(1)};
 let x0=null;V.querySelector('.pic').onpointerdown=e=>x0=e.clientX;V.querySelector('.pic').onpointerup=e=>{if(x0==null)return;const d=e.clientX-x0;x0=null;if(Math.abs(d)>50)move(d<0?1:-1);else if(e.target.className=='pic')V.close()};
 $('vi').draggable=false;
-$('clist').innerHTML=FILMS.map((f,i)=>`<li><button data-film="${i}"><span data-f="${i}"></span><i>${f[1]}</i></button></li>`).join('');
-const cv=$('cv'),film=(i,play)=>{$('cerr').hidden=true;cv.poster='thumbs/'+FILMS[i][0]+'.webp';cv.src=BASE+FILMS[i][0]+'.mp4';$('clist').querySelectorAll('button').forEach((b,j)=>{b.classList.toggle('now',i==j);b.toggleAttribute('aria-current',i==j)});if(play)go(cv)};
+const cv=$('cv');let fnow=-1;const film=(i,play,at=0)=>{$('cerr').hidden=true;if(fnow!=i){fnow=i;cv.poster='thumbs/'+FILMS[i][0]+'.webp';cv.src=BASE+FILMS[i][0]+'.mp4'+(at?'#t='+at:'')}else cv.currentTime=at;$('clist').querySelectorAll('[data-film]').forEach(b=>{const o=b.dataset.film==i;b.classList.toggle('now',o);b.toggleAttribute('aria-current',o)});if(play)go(cv)};
+cv.ontimeupdate=()=>{const k=fnow?-1:CHAP.findLastIndex?.(c=>c[0]<=cv.currentTime+.3);$('clist').querySelectorAll('[data-at]').forEach((b,j)=>b.toggleAttribute('aria-current',j==k))};
 cv.onerror=()=>{$('cerr').hidden=false;say($('cerr'),'verr')};
-$('clist').onclick=e=>{const b=e.target.closest('button');if(b)film(+b.dataset.film,true)};film(0,false);
+$('clist').onclick=e=>{const b=e.target.closest('[data-film],[data-at]');if(!b)return;cv.muted=false;b.dataset.at?film(0,true,CHAP[b.dataset.at][0]):film(+b.dataset.film,true);if(innerWidth<=820)$('digital').scrollTo({top:0,behavior:calm?'auto':'smooth'})};
 
 
 const near=new IntersectionObserver(es=>es.forEach(({target:v,isIntersecting:s})=>{if(s){near.unobserve(v);v.preload='auto';v.load()}}),{rootMargin:'120% 0px'});
@@ -626,8 +636,8 @@ all('#off-grain video').forEach(v=>near.observe(v));
 const deck=$('deck'),chs=all('.ch'),front=$('front'),clip=$('clip'),bar=$('bar'),NC=chs.length;
 const hex=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16)/255);
 const C=chs.map((el,i)=>({el,c:hex(el.dataset.c),lt:el.classList.contains('lt'),pics:PICK[i-1]||[],k:0,bars:[...el.querySelectorAll('.bars i')],pt:el.querySelector('.pt'),cap:el.querySelector('.cap,.card,.tilt')}));
-const isFilm=c=>c.el.id=='c-films',picSrc=n=>'thumbs/deck-'+n+'.webp';
-const title=c=>{const n=c.pics[c.k];if(!n)return;const film=isFilm(c),i=film?FILMS.findIndex(f=>f[0]==n):idx(n);delete c.pt.dataset.w;delete c.pt.dataset.f;c.pt.dataset[film?'f':'w']=i;c.pt.textContent=film?FILMS[i][2+L]:WORKS[i][3+L];c.id=i};
+const isFilm=c=>c.el.id=='c-digital',picSrc=n=>'thumbs/deck-'+n+'.webp';
+const title=c=>{const n=c.pics[c.k];if(!n)return;const film=isFilm(c),i=film?FILMS.findIndex(f=>f[0]==CLIP[n][0]):idx(n);delete c.pt.dataset.w;delete c.pt.dataset.f;c.pt.dataset[film?'f':'w']=i;c.pt.textContent=film?FILMS[i][2+L]:WORKS[i][3+L];c.id=i};
 C.forEach(title);
 $('dots').innerHTML=chs.map(e=>`<a href="#${e.id}" tabindex="-1"></a>`).join('');
 const VS='attribute vec2 q;void main(){gl_Position=vec4(q,0.,1.);}';
@@ -699,16 +709,16 @@ addEventListener('pointermove',e=>{const c=now();if(!grab){if(e.pointerType=='mo
 const drop=e=>{if(!grab)return;const h=grab;grab=null;since=performance.now();if(trans&&!trans.run){trans.run=true;trans.back=e.type=='pointercancel'||trans.q<.16&&e.timeStamp-h.t>260;return}
  if(e.type=='pointerup'&&h.m<8){const c=now();if(c.pics.length){const r=rect((tex.get(c.pics[c.k])||{}).ar);if(e.clientX>=r[0]&&e.clientX<=r[0]+r[2]&&e.clientY>=r[1]&&e.clientY<=r[1]+r[3])look(c)}}};
 addEventListener('pointerup',drop);addEventListener('pointercancel',drop);
-const look=c=>{if(isFilm(c)){want=c.id;location.hash='films'}else{show(c.id);V.showModal()}};
+const look=c=>{if(isFilm(c)){const m=CLIP[c.pics[c.k]];want=[c.id,m[1]];location.hash='digital'}else{show(c.id);V.showModal()}};
 C.forEach(c=>c.pt&&(c.pt.onclick=()=>look(c)));
 deck.onkeydown=e=>{const d=e.key=='ArrowRight'?1:e.key=='ArrowLeft'?-1:0;if(!d||e.target.type=='range')return;const c=now();if(trans)settle();slide(c,d)};
 
 /* 空间：点进来看全部；划到底自动进入下一类 */
-let lock=0,want=0;
+let lock=0;const first=[0,CHAP[2][0]];let want=first;
 const deckTo=i=>{size();deck.style.scrollBehavior='auto';if(Math.abs(i-pos)>1.2)pos=i-Math.sign(i-pos);deck.scrollTop=i*H;deck.style.scrollBehavior='';wake()};
 const enter=(s,at)=>{closeMenu();const old=open;if(old==s){if(at)at.scrollIntoView();return}
- if(s.id!='films')cv.pause();clip.pause();clip.dataset.n='-';clip.classList.remove('on');all('main video,#front video').forEach(v=>v.pause());all('.space').forEach(x=>x.style.zIndex=x==old?10:x==s?11:'');
- open=s;s.hidden=false;if(s.id=='films'){film(want,false);want=0;cv.muted=false;cv.play().catch(()=>{cv.muted=true;go(cv)})}s.classList.remove('set');s.classList.add('shut');s.scrollTop=0;s.style.overflow='hidden';lock=performance.now()+1500;void s.offsetWidth;s.classList.remove('shut');
+ if(s.id!='digital')cv.pause();clip.pause();clip.dataset.n='-';clip.classList.remove('on');all('main video,#front video').forEach(v=>v.pause());all('.space').forEach(x=>x.style.zIndex=x==old?10:x==s?11:'');
+ open=s;s.hidden=false;if(s.id=='digital'){film(want[0],false,want[1]);want=first;cv.muted=false;cv.play().catch(()=>{cv.muted=true;go(cv)})}s.classList.remove('set');s.classList.add('shut');s.scrollTop=0;s.style.overflow='hidden';lock=performance.now()+1500;void s.offsetWidth;s.classList.remove('shut');
  setTimeout(()=>{if(open!=s)return;s.classList.add('set');s.style.overflow='';if(old)old.hidden=true;deckTo(+s.dataset.ch);if(at)at.scrollIntoView()},calm?0:720);
  bar.classList.toggle('lt',s.classList.contains('lt'));bar.classList.add('solid');bar.style.setProperty('--bg',getComputedStyle(s).backgroundColor);$('bk').hidden=false;$('bk').href='#'+chs[s.dataset.ch].id;mark2(+s.dataset.ch)};
 const mark2=i=>all('#menu a').forEach((a,j)=>a.toggleAttribute('aria-current',j==i));
@@ -724,7 +734,7 @@ M.onclick=e=>{const a=e.target.closest('a');if(a&&a.hash==location.hash){e.preve
 addEventListener('keydown',e=>{if(e.key!='Escape'||V.open)return;if(!M.hidden)closeMenu();else if(open)location.hash=$('bk').hash});
 
 /* 网址 # 决定在哪里 */
-const route=()=>{const id=location.hash.slice(1);if(/^(zh|en|ko)$/.test(id))return;const el=id&&$(id),s=el&&el.closest('.space');if(s)return enter(s,el==s?null:el);
+const route=()=>{const id=location.hash.slice(1).replace(/^(c-)?films$/,'$1digital');if(/^(zh|en|ko)$/.test(id))return;const el=id&&$(id),s=el&&el.closest('.space');if(s)return enter(s,el==s?null:el);
  closeMenu();const i=id=='work'?1:Math.max(0,chs.findIndex(x=>x.id==id));deckTo(i);leave()};
 addEventListener('hashchange',route);
 
