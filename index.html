@@ -79,8 +79,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-he
 .cap .pt{grid-area:1/3;text-align:right;font-size:17px;line-height:1.4;padding:8px 0}
 .cap .bars{grid-area:2/3;display:flex;gap:5px;margin:0 0 18px;pointer-events:none}
 .cap .go{grid-area:3/3;justify-self:end}
-.bars i{flex:1;height:3px;border-radius:3px;background:linear-gradient(currentColor,currentColor) 0/calc(var(--f,0)*100%) 100% no-repeat;position:relative}
-.bars i::before{content:"";position:absolute;inset:0;border-radius:3px;background:currentColor;opacity:.28}
+.bars button{pointer-events:auto;cursor:pointer;flex:1;min-width:0;min-height:0;padding:0;border:0;height:3px;color:inherit;border-radius:3px;background:linear-gradient(currentColor,currentColor) 0/calc(var(--f,0)*100%) 100% no-repeat;position:relative}
+.bars button::after{content:"";position:absolute;inset:-15px -2.5px}
+@media(hover:hover){.bars button:hover::before{opacity:.65!important}}
+.bars button::before{content:"";position:absolute;inset:0;border-radius:3px;background:currentColor;opacity:.28}
 #c-top .tilt{position:absolute;left:max(3vw,16px);right:max(3vw,16px);bottom:26px;display:flex;align-items:end;justify-content:space-between;gap:24px}
 .tilt label{display:grid;width:min(300px,48vw);font-size:14px}.tilt output{font:500 32px/1 Bodoni,serif}
 .tilt .say{display:grid;gap:12px;justify-items:start;font-size:15px;line-height:1.6}
@@ -197,7 +199,7 @@ footer a{display:inline-block;padding:8px 0}
 #film,.screen{background:var(--ink)}
 @media(max-width:820px){
  .cap{grid-template-columns:minmax(0,1fr) auto;bottom:max(20px,env(safe-area-inset-bottom));align-items:center;column-gap:16px}
- .cap .bars{grid-area:1/1/2/3;margin:0 0 12px}.cap h2{grid-area:2/1;font-size:clamp(24px,6.8vw,34px)}.cap .pt{grid-area:3/1;text-align:left;font-size:15px;min-height:44px}.cap .go{grid-area:2/2/4/3;align-self:center}
+ .cap .bars{grid-area:1/1/2/3;margin:0 0 12px}.bars button::after{inset:-22px -2.5px -20px}.cap h2{grid-area:2/1;font-size:clamp(24px,6.8vw,34px)}.cap .pt{grid-area:3/1;text-align:left;font-size:15px;min-height:44px}.cap .go{grid-area:2/2/4/3;align-self:center}
  #dots{display:none}
  #idea .pin{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}#idea .txt{order:2;padding:20px 16px 28px;gap:12px}#idea .txt .grain{display:none}#idea .txt p{font-size:16px;line-height:1.6}#idea video{width:100%;max-width:none;object-position:50% 25%}
  .reel{grid-template-columns:1fr}.screen{height:auto;width:100%}.side li button{font-size:19px;padding:4px 0}.time{height:84px}
@@ -232,11 +234,11 @@ footer a{display:inline-block;padding:8px 0}
 <div class="tilt"><label for="angle"><span><span data-t="angle">布纹偏离</span> <output id="deg" for="angle">12°</output></span><input id="angle" type="range" min="-45" max="45" value="12"></label>
 <p class="hint"><span data-t="hint">上滑看作品</span><i></i></p>
 <div class="say"><p><b data-t="name">李德胜</b><br><span data-t="comp">2027 汉帛奖中国女装设计大赛</span></p><a class="go" href="#off-grain" data-t="into">看这个系列</a></div></div></section>
-<section class="ch" id="c-unfixed" data-c="#dfe7f7"><div class="hit"></div><div class="cap"><h2 data-t="k0">未定之形 UNFIXED FORM</h2><button class="pt"></button><div class="bars"><i></i><i></i><i></i><i></i></div><a class="go" href="#unfixed" data-n="12" data-t="all"></a></div></section>
-<section class="ch lt" id="c-fashion" data-c="#29282d"><div class="hit"></div><div class="cap"><h2 data-t="k1">服装设计</h2><button class="pt"></button><div class="bars"><i></i><i></i><i></i><i></i></div><a class="go" href="#fashion" data-n="37" data-t="all"></a></div></section>
-<section class="ch lt" id="c-runway" data-c="#121216"><div class="hit"></div><div class="cap"><h2 data-t="k2">实物秀场</h2><button class="pt"></button><div class="bars"><i></i><i></i><i></i></div><a class="go" href="#runway" data-n="7" data-t="all"></a></div></section>
-<section class="ch lt" id="c-digital" data-c="#070a14"><div class="hit"></div><div class="cap"><h2 data-t="n_dig">数字影像艺术</h2><button class="pt"></button><div class="bars"><i></i><i></i><i></i><i></i></div><a class="go" href="#digital" data-n="14" data-t="allf"></a></div></section>
-<section class="ch lt" id="c-portrait" data-c="#8d1418"><div class="hit"></div><div class="cap"><h2 data-t="k4">AI 虚拟模特</h2><button class="pt"></button><div class="bars"><i></i><i></i><i></i><i></i></div><a class="go" href="#portrait" data-n="16" data-t="all"></a></div></section>
+<section class="ch" id="c-unfixed" data-c="#dfe7f7"><div class="hit"></div><div class="cap"><h2 data-t="k0">未定之形 UNFIXED FORM</h2><button class="pt"></button><div class="bars"><button data-go="0" aria-label="1 / 4"></button><button data-go="1" aria-label="2 / 4"></button><button data-go="2" aria-label="3 / 4"></button><button data-go="3" aria-label="4 / 4"></button></div><a class="go" href="#unfixed" data-n="12" data-t="all"></a></div></section>
+<section class="ch lt" id="c-fashion" data-c="#29282d"><div class="hit"></div><div class="cap"><h2 data-t="k1">服装设计</h2><button class="pt"></button><div class="bars"><button data-go="0" aria-label="1 / 4"></button><button data-go="1" aria-label="2 / 4"></button><button data-go="2" aria-label="3 / 4"></button><button data-go="3" aria-label="4 / 4"></button></div><a class="go" href="#fashion" data-n="37" data-t="all"></a></div></section>
+<section class="ch lt" id="c-runway" data-c="#121216"><div class="hit"></div><div class="cap"><h2 data-t="k2">实物秀场</h2><button class="pt"></button><div class="bars"><button data-go="0" aria-label="1 / 3"></button><button data-go="1" aria-label="2 / 3"></button><button data-go="2" aria-label="3 / 3"></button></div><a class="go" href="#runway" data-n="7" data-t="all"></a></div></section>
+<section class="ch lt" id="c-digital" data-c="#070a14"><div class="hit"></div><div class="cap"><h2 data-t="n_dig">数字影像艺术</h2><button class="pt"></button><div class="bars"><button data-go="0" aria-label="1 / 4"></button><button data-go="1" aria-label="2 / 4"></button><button data-go="2" aria-label="3 / 4"></button><button data-go="3" aria-label="4 / 4"></button></div><a class="go" href="#digital" data-n="14" data-t="allf"></a></div></section>
+<section class="ch lt" id="c-portrait" data-c="#8d1418"><div class="hit"></div><div class="cap"><h2 data-t="k4">AI 虚拟模特</h2><button class="pt"></button><div class="bars"><button data-go="0" aria-label="1 / 4"></button><button data-go="1" aria-label="2 / 4"></button><button data-go="2" aria-label="3 / 4"></button><button data-go="3" aria-label="4 / 4"></button></div><a class="go" href="#portrait" data-n="16" data-t="all"></a></div></section>
 <section class="ch" id="c-about" data-c="#e6e7ec"><p class="big-name" aria-hidden="true">LI DESHENG</p>
 <div class="card"><img src="assets/avatar.jpg" alt="李德胜" data-a="alt:a_me"><div><h3 data-t="name">李德胜</h3><p data-t="lead">时装设计师，数字艺术创作者</p><a class="go" href="#about" data-t="abt">简历与研究</a></div>
 <dl><dt data-t="mail">邮箱</dt><dd><a href="mailto:pnu.pusan@gmail.com">pnu.pusan@gmail.com</a></dd><dt data-t="wechat">微信</dt><dd><button class="wx" aria-live="polite" data-t="wx0">LDSH557788，点击复制</button></dd></dl></div></section>
@@ -635,7 +637,7 @@ all('#off-grain video').forEach(v=>near.observe(v));
 /* ===== 首页：上下滑换类别，左右滑换图，条纹玻璃负责转场 ===== */
 const deck=$('deck'),chs=all('.ch'),front=$('front'),clip=$('clip'),bar=$('bar'),NC=chs.length;
 const hex=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16)/255);
-const C=chs.map((el,i)=>({el,c:hex(el.dataset.c),lt:el.classList.contains('lt'),pics:PICK[i-1]||[],k:0,bars:[...el.querySelectorAll('.bars i')],pt:el.querySelector('.pt'),cap:el.querySelector('.cap,.card,.tilt')}));
+const C=chs.map((el,i)=>({el,c:hex(el.dataset.c),lt:el.classList.contains('lt'),pics:PICK[i-1]||[],k:0,bars:[...el.querySelectorAll('.bars button')],pt:el.querySelector('.pt'),cap:el.querySelector('.cap,.card,.tilt')}));
 const isFilm=c=>c.el.id=='c-digital',picSrc=n=>'thumbs/deck-'+n+'.webp';
 const title=c=>{const n=c.pics[c.k];if(!n)return;const film=isFilm(c),i=film?FILMS.findIndex(f=>f[0]==CLIP[n][0]):idx(n);delete c.pt.dataset.w;delete c.pt.dataset.f;c.pt.dataset[film?'f':'w']=i;c.pt.textContent=film?FILMS[i][2+L]:WORKS[i][3+L];c.id=i};
 C.forEach(title);
@@ -671,6 +673,9 @@ const paint=(a,an,b,bn,p,side,lens)=>{if(!G)return;dirty=false;put('A',a,an);put
 const slide=(c,d,from=0)=>{const N=c.pics.length;if(N<2)return;trans={c,a:c.k,b:(c.k+d+N)%N,d,q:from,run:true};need(c.pics[trans.b])};
 const settle=()=>{const t=trans;trans=null;if(t&&t.q>.5){t.c.k=t.b;title(t.c)}since=performance.now();dirty=true};
 const HOLD=3600;
+/* 点横条：直接换到那一张 */
+const jump=(c,j)=>{if(trans)settle();c.bars.forEach((b,i)=>b.style.setProperty('--f',i<j?1:0));if(j!=c.k){trans={c,a:c.k,b:j,d:j>c.k?1:-1,q:0,run:true};need(c.pics[j])}since=performance.now();dirty=true};
+C.forEach(c=>c.bars.forEach((b,j)=>b.onclick=()=>jump(c,j)));
 /* 开场：视频左半是画面，右半是人物轮廓；合成后字标落在模特身后 */
 const compose=(()=>{const c=$('cut'),v=$('hero'),g=c.getContext('webgl',{premultipliedAlpha:true,antialias:false});if(!g)return()=>{};let ok=false,last=-1;
  const init=()=>{const p=g.createProgram();for(const[t,x]of[[g.VERTEX_SHADER,'attribute vec2 q;varying vec2 u;void main(){u=vec2(q.x+1.,1.-q.y)*.5;gl_Position=vec4(q,0.,1.);}'],[g.FRAGMENT_SHADER,'precision highp float;varying vec2 u;uniform sampler2D t;void main(){float x=clamp(u.x,.003,.997)*.5;vec3 c=texture2D(t,vec2(x,u.y)).rgb;float a=smoothstep(.03,.97,texture2D(t,vec2(x+.5,u.y)).g),l=mix(1.,dot(c,vec3(.3333))*1.012,smoothstep(0.,.2,u.x)*smoothstep(1.,.8,u.x));gl_FragColor=vec4(max(c-(1.-a),0.),1.-(1.-a)*min(l,1.));}']]){const s=g.createShader(t);g.shaderSource(s,x);g.compileShader(s);g.attachShader(p,s)}
