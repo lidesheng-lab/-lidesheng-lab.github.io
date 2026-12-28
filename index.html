@@ -152,24 +152,19 @@ footer a{display:inline-block;padding:8px 0}
 /* ===== 作品集首页 ===== */
 [hidden]{display:none!important}
 .word{font:600 clamp(20px,1.7vw,24px)/1 Bodoni,serif;white-space:nowrap}
-#home{height:100vh;height:100svh;min-height:600px;display:flex;flex-direction:column;overflow:hidden;padding-top:64px}
-#home h1{margin:0;padding:0 3vw;font:700 14.4vw/.98 Bodoni,serif;white-space:nowrap;color:transparent;background:repeating-linear-gradient(calc(90deg + var(--g)),#5677bd 0 .42vw,#fff .42vw .56vw);-webkit-background-clip:text;background-clip:text}
-#home .role{display:flex;justify-content:space-between;align-items:end;gap:24px;padding:4px max(3vw,16px) 18px;font-size:17px}
-#home .role label{display:grid;width:min(280px,46vw);font-size:14px}
-#home .role output{font:500 26px/1 Bodoni,serif}
-.slats{flex:1;position:relative;overflow:hidden;min-height:0}
-.slats div{position:absolute;inset:0 -170px;display:flex;gap:5px}
-.slats button{flex:1;overflow:hidden;padding:0;height:100%;transform:skewX(calc(var(--g)*-.55));transition:flex-grow .5s cubic-bezier(.2,.8,.2,1)}
-.slats button:hover,.slats button:focus-visible{flex-grow:2.1}
-.slats img{height:100%;width:420px;max-width:none;object-fit:cover;object-position:50% 12%;margin-left:50%;transform:translateX(-50%) skewX(calc(var(--g)*.55)) scale(1.02)}
-.lead-in{display:block;width:100%;padding:0;position:relative;background:#39383d;color:#fff;text-align:left;text-decoration:none;overflow:hidden}
-.lead-in img{width:100%;height:min(92vh,64vw);min-height:460px;object-fit:cover;object-position:50% 30%;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
-.lead-in:hover img{transform:scale(1.025)}
-.lead-in .cap{position:absolute;inset:auto 0 0;padding:120px max(3vw,16px) 34px;display:flex;justify-content:space-between;align-items:end;gap:28px;background:linear-gradient(transparent,#070606 78%)}
-.lead-in svg{width:min(46vw,620px);fill:#fff;display:block}
-.lead-in p{font-size:17px;margin-top:14px}
-.go{display:inline-block;border:1.5px solid;padding:10px 22px;white-space:nowrap}
-.lead-in:hover .go,.go:hover{background:#fff;color:var(--ink)}
+/* 玻璃轮播 */
+.open{padding-top:clamp(64px,6vw,96px);background:var(--studio)}
+.big-name{padding:0 3vw;font:700 14.4vw/.98 Bodoni,serif;white-space:nowrap;color:transparent;background:repeating-linear-gradient(calc(90deg + var(--g)),#5677bd 0 .42vw,#fff .42vw .56vw);-webkit-background-clip:text;background-clip:text}
+.ring{padding-bottom:clamp(40px,5vw,72px);text-align:center}
+.ring canvas{display:block;width:100%;height:clamp(380px,55vh,700px);touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.ring canvas:active{cursor:grabbing}
+.ring .name{font-size:clamp(20px,2vw,28px);font-weight:600;line-height:1.4;padding:4px 16px;min-height:48px;max-width:100%;text-wrap:balance}
+.ring .name:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1.5px}
+.ring .step{display:flex;justify-content:center;align-items:center;gap:18px;margin-top:10px}
+.ring .step button{width:48px;height:48px;border-radius:50%;background:#12121614;transition:background .2s}
+.ring .step button:hover{background:#12121629}.wine .ring .step button{background:#ffffff24}.wine .ring .step button:hover{background:#ffffff40}
+.ring output{font:500 20px/1 Bodoni,serif;min-width:64px}
+.ring .flat{display:flex;gap:8px;overflow-x:auto;padding:0 16px 16px}.ring .flat button{flex:none;width:min(66vw,320px);padding:0}
 .set{padding-bottom:0}.set header{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:clamp(56px,7vw,100px) max(3vw,16px) 24px}
 .set header p{font:500 clamp(30px,4.4vw,52px)/1.2 Bodoni,serif}
 .set.ink,.set.night{background:var(--ink);color:#f1f0f2}.set.night{background:#070606}.set.wine{background:var(--red);color:#fff}
@@ -193,7 +188,6 @@ footer a{display:inline-block;padding:8px 0}
 .cine li button:hover,.cine li .now{color:#fff}.cine li .now{font-weight:600}
 .cine li i{font:500 18px Bodoni,serif}
 .cine .err{padding:12px max(3vw,16px);font-size:15px}
-.back{padding:36px max(3vw,16px) 0;display:flex;gap:14px;flex-wrap:wrap}.back .go{text-decoration:none;color:#fff}
 #study{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(20px,3vw,48px);padding:clamp(56px,7vw,110px) max(3vw,16px) 0;align-items:start}
 #study h3{font-size:26px;line-height:1.35;color:#fff;margin-bottom:14px}
 #study li{list-style:none;border-top:1px solid #ffffff30;padding:12px 0}#study li small{display:block;font-size:14px;color:#a5a5ac}#study li b{font-weight:500;color:#fff}
@@ -215,8 +209,7 @@ footer a{display:inline-block;padding:8px 0}
  .wall{--h:210px}.cine{grid-template-columns:1fr}
  #study .pp,#study .cv,#study .ex{grid-column:1/-1}
 }
-@media(max-width:560px){.finale figcaption{top:182px}.finale figure{padding-top:232px}#home{padding-top:96px}#home h1{font-size:14.2vw}#home .role{display:block;font-size:16px}#home .role label{width:100%;margin-top:8px}.slats button:nth-child(n+7){display:none}
- .lead-in .cap{display:block}.lead-in svg{width:74vw}.lead-in .go{margin-top:18px}.set header{padding-top:64px}.wall{--h:170px}#view .bar{flex-wrap:wrap}#view .bar p{flex-basis:100%}}
+@media(max-width:560px){.finale figcaption{top:182px}.finale figure{padding-top:232px}.ring canvas{height:min(62vh,470px)}.set header{padding-top:64px}.wall{--h:170px}#view .bar{flex-wrap:wrap}#view .bar p{flex-basis:100%}}
 </style>
 </head>
 <body>
@@ -225,33 +218,12 @@ footer a{display:inline-block;padding:8px 0}
 </defs></svg>
 
 <nav aria-label="主导航" data-a="aria-label:a_nav">
- <a class="word" href="#home">Li Desheng</a>
- <div><a href="#work" data-t="n_work">作品</a><a href="#off-grain">OFF GRAIN</a><a href="#films" data-t="n_films">影片</a><a href="#about" data-t="n_about">关于</a><a href="#contact" data-t="n_contact">联系</a></div>
+ <a class="word" href="#top">Li Desheng</a>
+ <div><a href="#looks" data-t="n_looks">造型</a><a href="#work" data-t="n_work">作品</a><a href="#films" data-t="n_films">影片</a><a href="#about" data-t="n_about">关于</a><a href="#contact" data-t="n_contact">联系</a></div>
  <p id="lang" role="group" aria-label="语言 Language 언어"><button data-l="0" lang="zh-CN">中文</button><button data-l="1" lang="en">EN</button><button data-l="2" lang="ko">한국어</button></p>
 </nav>
 
 <main>
-<div class="view" id="v-home">
-<header id="home">
- <h1>LI DESHENG</h1>
- <div class="role"><p><b data-t="name">李德胜</b><br><span data-t="lead">时装设计师，数字艺术创作者</span></p>
- <label for="angle0"><span><span data-t="angle">布纹偏离</span> <output id="deg0" for="angle0">12°</output></span><input id="angle0" type="range" min="-45" max="45" value="12"></label></div>
- <div class="slats"><div id="slats"></div></div>
-</header>
-<a class="lead-in" href="#off-grain"><img src="assets/lineup.jpg" alt="红格配色的系列全景，六个站姿立于烟与余烬之前" data-a="alt:a_line">
- <span class="cap"><span><svg viewBox="10 6 750 148" role="img" aria-label="OFF GRAIN"><use href="#w"/></svg><p data-t="comp">2027 汉帛奖中国女装设计大赛</p></span><span class="go" data-t="enter">进入系列</span></span></a>
-<div id="work">
-<section class="set " id="unfixed"><header><h2 data-t="k0">未定之形 UNFIXED FORM</h2><p>12</p></header><div class="strip many" data-set="0"></div></section>
-<section class="set " id="fashion"><header><h2 data-t="k1">服装设计</h2><p>37</p></header><div class="wall" data-set="1"></div></section>
-<section class="set ink" id="runway"><header><h2 data-t="k2">实物秀场</h2><p>7</p></header><div class="strip many" data-set="2"></div></section>
-<section class="set night" id="digital"><header><h2 data-t="k3">中国时装周数字艺术</h2><p>18</p></header><div class="wall" data-set="3"></div></section>
-<section class="set wine" id="portrait"><header><h2 data-t="k4">AI 虚拟模特</h2><p>16</p></header><div class="strip many" data-set="4"></div></section>
-</div>
-<section class="cine" id="films"><div class="big"><video id="cv" controls playsinline preload="none"></video><p class="err" id="cerr" role="status" hidden></p></div>
- <div class="list"><h2 data-t="n_films">影片</h2><ul id="clist"></ul></div></section>
-</div>
-
-<div class="view" id="v-og" hidden>
 <div id="off-grain"></div>
 <header id="top">
  <h1 style="position:absolute;clip-path:inset(50%)">OFF GRAIN</h1>
@@ -263,7 +235,7 @@ footer a{display:inline-block;padding:8px 0}
  <div class="tilt">
   <label for="angle"><span><span data-t="angle">布纹偏离</span> <output id="deg" for="angle">12°</output></span>
   <input id="angle" type="range" min="-45" max="45" value="12"></label>
-  <p><span data-t="comp">2027 汉帛奖中国女装设计大赛</span><br><span data-t="sum">五个造型，两组配色</span></p>
+  <p><b data-t="name">李德胜</b><br><span data-t="comp">2027 汉帛奖中国女装设计大赛</span><br><span data-t="sum">五个造型，两组配色</span></p>
  </div>
 </header>
 
@@ -293,9 +265,18 @@ footer a{display:inline-block;padding:8px 0}
 <div class="finale">
  <figure><svg class="mark" viewBox="10 6 750 148" role="img" aria-label="OFF GRAIN"><use href="#w"/></svg>
   <figcaption data-t="comp">2027 汉帛奖中国女装设计大赛</figcaption>
-  <div class="wide" tabindex="0" role="region" aria-label="系列全景，可横向滑动" data-a="aria-label:a_wide"><img src="assets/lineup.jpg" alt="红格配色的系列全景，六个站姿立于烟与余烬之前" data-a="alt:a_line"></div></figure>
- <div class="back"><a class="go" href="#work" data-t="back">返回全部作品</a></div></div>
+  <div class="wide" tabindex="0" role="region" aria-label="系列全景，可横向滑动" data-a="aria-label:a_wide"><img src="assets/lineup.jpg" alt="红格配色的系列全景，六个站姿立于烟与余烬之前" data-a="alt:a_line"></div></figure></div>
+<div id="work">
+<section class="open"><h2 class="big-name">LI DESHENG</h2><div class="ring" id="ring0"></div></section>
+<section class="set " id="unfixed"><header><h2 data-t="k0">未定之形 UNFIXED FORM</h2><p>12</p></header><div class="strip many" data-set="0"></div></section>
+<section class="set " id="fashion"><header><h2 data-t="k1">服装设计</h2><p>37</p></header><div class="wall" data-set="1"></div></section>
+<section class="set ink" id="runway"><header><h2 data-t="k2">实物秀场</h2><p>7</p></header><div class="strip many" data-set="2"></div></section>
+<section class="set night" id="digital"><header><h2 data-t="k3">中国时装周数字艺术</h2><p>18</p></header><div class="wall" data-set="3"></div></section>
+<section class="set wine" id="portrait"><header><h2 data-t="k4">AI 虚拟模特</h2><p>16</p></header><div class="ring" id="ring1"></div></section>
 </div>
+<section class="cine" id="films"><div class="big"><video id="cv" controls playsinline preload="none"></video><p class="err" id="cerr" role="status" hidden></p></div>
+ <div class="list"><h2 data-t="n_films">影片</h2><ul id="clist"></ul></div></section>
+
 </main>
 
 <div id="end">
@@ -587,9 +568,9 @@ const speak=(n,keep)=>{L=n;document.documentElement.lang=LANG[n];document.title=
 const looks=['a','','b','a','c'],cuts=[0,2.417,3.625,6,8.958,11.375,12.75],END=15.1;
 
 /* 布纹角度：同时转动字标与页面上的条纹 */
-const tilt=a=>{document.documentElement.style.setProperty('--g',a+'deg');$('p').setAttribute('patternTransform',`rotate(${a})`);$('deg').textContent=$('deg0').textContent=Math.abs(a)+'°';$('angle').value=$('angle0').value=a};
-$('angle').oninput=$('angle0').oninput=e=>tilt(+e.target.value);tilt(12);
-$('top').onpointermove=$('home').onpointermove=e=>{if(e.pointerType!='mouse'||e.target.type=='range')return;const a=Math.round((e.clientX/innerWidth-.5)*70);tilt(a)};
+let grain=12;const tilt=a=>{document.documentElement.style.setProperty('--g',a+'deg');$('p').setAttribute('patternTransform',`rotate(${a})`);$('deg').textContent=Math.abs(a)+'°';$('angle').value=grain=a};
+$('angle').oninput=e=>tilt(+e.target.value);tilt(12);
+$('top').onpointermove=document.querySelector('.open').onpointermove=e=>{if(e.pointerType!='mouse'||e.target.type=='range')return;const a=Math.round((e.clientX/innerWidth-.5)*70);tilt(a)};
 
 const go=v=>v.play().catch(()=>{});
 /* 逐帧拖动：等上一帧解码完再跳下一帧 */
@@ -644,7 +625,6 @@ mark(0);
 /* ===== 首页：作品、看图、影片 ===== */
 const thumb=p=>'thumbs/'+p.split('/').pop().replace(/\.\w+$/,'')+'.webp',idx=n=>WORKS.findIndex(w=>w[1].includes(n));
 const shot=(i,lazy=1)=>`<img src="${thumb(WORKS[i][1])}" alt=""${lazy?' loading="lazy"':''}>`;
-$('slats').innerHTML=['work-33','unfixed-form-01','unfixed-form-06','look-01','silver-transit','unfixed-form-07','runway-keqiao-2025-02','unfixed-form-09','14306','unfixed-form-12','work-34'].map(k=>{const i=idx(k);return `<button data-open="${i}">${shot(i,0)}<span data-w="${i}" style="position:absolute;clip-path:inset(50%)"></span></button>`}).join('');
 document.querySelectorAll('[data-set]').forEach(box=>{const wall=box.classList.contains('wall');let first=true;
  box.innerHTML=WORKS.map((w,i)=>{if(w[0]!=box.dataset.set)return'';const f=first;first=false;return `<button data-open="${i}" ${wall?`style="--r:${w[2]}"`:`aria-expanded="${f}"`}>${shot(i)}<span data-w="${i}"></span></button>`}).join('');
  if(!wall){const grow=b=>b&&[...box.children].forEach(x=>x.setAttribute('aria-expanded',x==b));box.onpointerover=e=>{if(e.pointerType=='mouse')grow(e.target.closest('button'))};box.onfocusin=e=>grow(e.target.closest('button'))}});
@@ -662,12 +642,62 @@ const cv=$('cv'),film=(i,play)=>{$('cerr').hidden=true;cv.poster='thumbs/'+FILMS
 cv.onerror=()=>{$('cerr').hidden=false;say($('cerr'),'verr')};
 $('clist').onclick=e=>{const b=e.target.closest('button');if(b)film(+b.dataset.film,true)};film(1,false);
 
-/* 两个视图：首页与 OFF GRAIN，由网址 # 决定 */
-let ogReady=false;
-const route=()=>{const id=location.hash.slice(1);if(/^(zh|en|ko)$/.test(id))return;const el=id&&$(id),v=el?el.closest('.view'):id?null:$('v-home');
- if(v&&v.hidden){document.querySelectorAll('.view').forEach(x=>x.hidden=x!=v);cv.pause();if(v.id=='v-og'&&!ogReady){ogReady=true;v.querySelectorAll('video').forEach(x=>{x.preload='auto';x.load()})}
-  (el||document.body).scrollIntoView({behavior:'instant'})}};
-addEventListener('hashchange',route);route();
+/* 视频临近时才下载 */
+const near=new IntersectionObserver(es=>es.forEach(({target:v,isIntersecting:s})=>{if(s){near.unobserve(v);v.preload='auto';v.load()}}),{rootMargin:'120% 0px'});
+document.querySelectorAll('main video:not(#cv)').forEach(v=>near.observe(v));
+
+/* 玻璃轮播：画面排成弧形，两侧经过一层随布纹倾斜的棱纹玻璃 */
+const rim=p=>'thumbs/ring-'+p.split('/').pop().replace(/\.\w+$/,'')+'.webp';
+const VQ=`attribute vec2 q;uniform vec4 box;uniform vec2 rot,view;varying vec2 u;void main(){u=q+.5;float X=box.x+q.x*box.z*rot.x,Z=box.y-q.x*box.z*rot.y;gl_Position=vec4(X*2./view.x,-q.y*box.w*2./view.y,0.,1.-Z/(view.x*.35+900.));}`;
+const FQ=`precision highp float;varying vec2 u;uniform sampler2D t;uniform vec4 box;uniform float on;void main(){vec2 s=box.zw,p=abs(u-.5)*s;float r=s.x*.14,d=length(max(p-s*.5+r,0.))-r;float a=clamp(.5-d,0.,1.)*on;gl_FragColor=vec4(texture2D(t,u).rgb*a,a);}`;
+const VS=`attribute vec2 q;varying vec2 u;void main(){u=q+.5;gl_Position=vec4(q*2.,0.,1.);}`;
+const FS=`precision highp float;varying vec2 u;uniform sampler2D t;uniform vec2 view;uniform vec3 bg;uniform float g,v;
+void main(){float x=u.x*2.-1.,k=view.x<700.?.7:.56,e=smoothstep(k,1.,abs(x)+min(abs(v)*.05,.16));
+if(e<=0.){vec4 c=texture2D(t,u);gl_FragColor=vec4(c.rgb+bg*(1.-c.a),1.);return;}
+vec2 p=(u-.5)*view,n=vec2(cos(g),-sin(g));float w=clamp(view.x*.026,16.,40.),f=fract(dot(p,n)/w)-.5;
+vec2 o=n*(-f*w*2.6*e)+vec2(-sign(x)*e*e*view.x*.09,p.y*-.16*e*e);vec3 sum=vec3(0.),ws=vec3(0.);
+for(int i=0;i<14;i++){float h=float(i)/13.;vec3 m=max(vec3(1.-abs(h-.12)*2.6,1.-abs(h-.5)*2.6,1.-abs(h-.88)*2.6),0.);vec4 c=texture2D(t,clamp(u+o*(1.+(h-.5)*1.1*e)/view,0.,1.));sum+=m*(c.rgb+bg*(1.-c.a));ws+=m;}
+vec3 c=sum/ws;float line=smoothstep(.40,.5,abs(f));c=mix(c,c*vec3(.44,.56,.82)+vec3(.0,.02,.08),line*e*.55);c+=e*.10*smoothstep(.22,.0,abs(f+.16));gl_FragColor=vec4(c,1.);}`;
+const ring=(box,list)=>{
+ box.innerHTML=`<canvas aria-hidden="true"></canvas><button class="name"></button><div class="step"><button data-a="aria-label:prev">←</button><output></output><button data-a="aria-label:next">→</button></div>`;
+ const c=box.firstChild,name=box.querySelector('.name'),out=box.querySelector('output'),[prev,next]=box.querySelectorAll('.step button'),N=list.length,G=c.getContext('webgl',{alpha:false,antialias:false});
+ if(!G){box.innerHTML='<div class="flat">'+list.map(i=>`<button data-open="${i}">${shot(i)}<span data-w="${i}"></span></button>`).join('')+'</div>';return}
+ let pos=calm?0:-1.6,to=0,W=1,H=1,D=1,seen=false,raf=0,now=-1,drag=null,vel=0,over=false,last=0,auto=!calm,old='',P1,P2,fb,ft,tex,U1,U2;
+ const wrap=(a,n)=>((a%n)+n)%n;
+ const label=()=>{const k=wrap(Math.round(to),N);if(k==now)return;now=k;name.dataset.w=name.dataset.open=list[k];name.textContent=WORKS[list[k]][3+L];out.textContent=`${k+1} / ${N}`;if(!calm)name.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:350,easing:'cubic-bezier(.2,.8,.2,1)'})};
+ const prog=(a,b)=>{const p=G.createProgram();for(const[t,x]of[[G.VERTEX_SHADER,a],[G.FRAGMENT_SHADER,b]]){const h=G.createShader(t);G.shaderSource(h,x);G.compileShader(h);G.attachShader(p,h)}G.bindAttribLocation(p,0,'q');G.linkProgram(p);return p};
+ const loc=(p,...k)=>Object.fromEntries(k.map(x=>[x,G.getUniformLocation(p,x)]));
+ const blank=()=>{const t=G.createTexture();G.bindTexture(G.TEXTURE_2D,t);for(const[a,b]of[[G.TEXTURE_WRAP_S,G.CLAMP_TO_EDGE],[G.TEXTURE_WRAP_T,G.CLAMP_TO_EDGE],[G.TEXTURE_MIN_FILTER,G.LINEAR]])G.texParameteri(G.TEXTURE_2D,a,b);return t};
+ const setup=()=>{P1=prog(VQ,FQ);P2=prog(VS,FS);U1=loc(P1,'box','rot','view','on');U2=loc(P2,'view','bg','g','v');
+  G.bindBuffer(G.ARRAY_BUFFER,G.createBuffer());G.bufferData(G.ARRAY_BUFFER,new Float32Array([-.5,-.5,.5,-.5,-.5,.5,.5,.5]),G.STATIC_DRAW);G.enableVertexAttribArray(0);G.vertexAttribPointer(0,2,G.FLOAT,false,0,0);
+  G.enable(G.BLEND);G.blendFunc(G.ONE,G.ONE_MINUS_SRC_ALPHA);ft=blank();fb=G.createFramebuffer();tex=list.map(()=>null);W=0};
+ const load=k=>{if(tex[k])return;const o=tex[k]={on:0};const im=new Image();im.onload=()=>{if(tex[k]!=o)return;o.t=blank();G.texImage2D(G.TEXTURE_2D,0,G.RGB,G.RGB,G.UNSIGNED_BYTE,im);wake()};im.src=rim(WORKS[list[k]][1])};
+ const size=()=>{const r=Math.min(devicePixelRatio||1,2),w=Math.round(c.clientWidth*r),h=Math.round(c.clientHeight*r);if(w==W&&h==H||!w)return;c.width=W=w;c.height=H=h;D=r;G.bindTexture(G.TEXTURE_2D,ft);G.texImage2D(G.TEXTURE_2D,0,G.RGBA,W,H,0,G.RGBA,G.UNSIGNED_BYTE,null);G.bindFramebuffer(G.FRAMEBUFFER,fb);G.framebufferTexture2D(G.FRAMEBUFFER,G.COLOR_ATTACHMENT0,G.TEXTURE_2D,ft,0);old=''};
+ const pw=()=>Math.min(H/D*.86*.75,W/D*.6),gapX=()=>pw()*1.16;
+ const paint=()=>{const vw=W/D,vh=H/D,w=pw(),h=w/.75,st=.3,Rr=gapX()/Math.sin(st);
+  G.bindFramebuffer(G.FRAMEBUFFER,fb);G.viewport(0,0,W,H);G.clearColor(0,0,0,0);G.clear(G.COLOR_BUFFER_BIT);G.useProgram(P1);G.uniform2f(U1.view,vw,vh);
+  for(let j=Math.floor(pos)-4;j<=Math.ceil(pos)+4;j++){const a=(j-pos)*st;if(Math.abs(a)>1.25)continue;const k=wrap(j,N);load(k);const x=tex[k];if(!x.t)continue;if(x.on<1)x.on=Math.min(1,x.on+.08);
+   G.bindTexture(G.TEXTURE_2D,x.t);G.uniform4f(U1.box,Math.sin(a)*Rr,-Rr*(1-Math.cos(a)),w,h);G.uniform2f(U1.rot,Math.cos(a),Math.sin(a));G.uniform1f(U1.on,x.on);G.drawArrays(G.TRIANGLE_STRIP,0,4)}
+  G.bindFramebuffer(G.FRAMEBUFFER,null);G.useProgram(P2);G.bindTexture(G.TEXTURE_2D,ft);G.uniform2f(U2.view,vw,vh);G.uniform1f(U2.g,grain*Math.PI/180);G.uniform1f(U2.v,vel);
+  G.uniform3f(U2.bg,...getComputedStyle(box.closest('section')).backgroundColor.match(/[\d.]+/g).slice(0,3).map(x=>x/255));G.disable(G.BLEND);G.drawArrays(G.TRIANGLE_STRIP,0,4);G.enable(G.BLEND)};
+ const loop=t=>{raf=0;if(!seen)return;size();if(auto&&!over&&!drag&&!document.hidden&&!V.open&&t-last>5000){last=t;to=Math.round(to)+1;label()}
+  const a=pos;pos+=(to-pos)*(calm?1:drag?.35:.085);if(Math.abs(to-pos)<.0005)pos=to;vel=vel*.8+(pos-a)*60*.2;if(Math.abs(vel)<.002)vel=0;
+  const key=[pos,vel,grain,W,H,tex.map(x=>x&&x.t?x.on:0)].join();if(key!=old){old=key;paint()}raf=requestAnimationFrame(loop)};
+ const wake=()=>{if(seen&&!raf)raf=requestAnimationFrame(loop)};
+ const step=k=>{auto=false;to=Math.round(to)+k;label();wake()};
+ prev.onclick=()=>step(-1);next.onclick=()=>step(1);
+ c.onpointerdown=e=>{drag={x:e.clientX,to,m:0};c.setPointerCapture(e.pointerId)};
+ c.onpointermove=e=>{if(!drag)return;const d=e.clientX-drag.x;drag.m=Math.max(drag.m,Math.abs(d));to=drag.to-d/gapX();label()};
+ c.onpointerup=e=>{if(!drag)return;const g=drag,d=e.clientX-g.x;drag=null;if(g.m<6){const r=c.getBoundingClientRect(),x=(e.clientX-r.left-r.width/2)/gapX();if(Math.abs(x)<.5){auto=false;show(list[wrap(Math.round(to),N)]);V.showModal()}else step(Math.sign(x)*Math.max(1,Math.round(Math.abs(x))));return}
+  auto=false;to=Math.round(to-(Math.abs(d)>30&&Math.abs(to-g.to)<.5?Math.sign(d)*.5:0));label()};
+ c.onpointercancel=()=>{drag=null;to=Math.round(to);label()};
+ let wt=0;c.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)<=Math.abs(e.deltaY)||Math.abs(e.deltaX)<6)return;e.preventDefault();if(e.timeStamp-wt>260){wt=e.timeStamp;step(Math.sign(e.deltaX))}},{passive:false});
+ box.onpointerenter=e=>{over=e.pointerType=='mouse'};box.onpointerleave=()=>{over=false;last=performance.now()};box.onfocusin=()=>auto=false;
+ c.addEventListener('webglcontextlost',e=>{e.preventDefault();cancelAnimationFrame(raf);raf=0;seen=false});c.addEventListener('webglcontextrestored',()=>{setup();seen=true;wake()});
+ setup();label();
+ new IntersectionObserver(es=>{seen=es[0].isIntersecting;last=performance.now();if(seen)wake()},{rootMargin:'10% 0px'}).observe(c)};
+ring($('ring0'),['unfixed-form-01','silver-transit','unfixed-form-06','look-01','runway-keqiao-2025-02','unfixed-form-10','work-33','unfixed-form-07','14306','unfixed-form-09','work-34'].map(idx));
+ring($('ring1'),WORKS.map((w,i)=>i).filter(i=>WORKS[i][0]==4));
 
 /* 语言：网址末尾 #en / #ko / #zh 优先，其次上次选择，再次浏览器语言 */
 $('lang').onclick=e=>{const b=e.target.closest('button');if(b)speak(+b.dataset.l,true)};
