@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI 服装设计大师课 寒假班</title>
-<meta name="claude:search" content="AI 服装设计大师课寒假班的互动课程官网。首屏是可以用手指擦开的结霜玻璃，玻璃后站着一排时装模特；一件衣服随滚动经历七节课；可以选廓形、面料和场景，生成自己的风格 DNA 卡与提示词；学员作品是可拨动的旋转展厅。An interactive fashion course landing page.">
+<meta name="claude:search" content="AI 服装设计大师课寒假班的互动课程官网。首屏是可以用手指擦开的结霜玻璃，玻璃后站着一排时装模特；可以把八套解构造型拆成头、上装、下装重新拼合；一屏拨看七节课；院校织标可以抛掷；学员作品是可拨动的旋转展厅。An interactive fashion course landing page.">
 <meta name="description" content="七节课，完成一个服装系列。李德胜、范超、钟丽雯主讲，1月20日开课，线上直播。">
 <style>
 @font-face{font-family:WSerif;src:url(fonts/serif.woff2) format("woff2");font-weight:200 500;font-display:swap}
 @font-face{font-family:WSans;src:url(fonts/sans.woff2) format("woff2");font-weight:300 600;font-display:swap}
 @font-face{font-family:WHand;src:url(fonts/hand.woff2) format("woff2");font-display:swap}
-:root{color-scheme:light;--ink:#0e1a22;--night:#0b1a24;--frost:#dfeaf0;--mute:#53626c;--red:#a5262f;--line:#d5dee3;--g:max(5vw,20px);--serif:WSerif,"Songti SC","Noto Serif SC",serif}
+:root{color-scheme:light;--ink:#0e1a22;--night:#0b1a24;--frost:#dfeaf0;--mute:#53626c;--red:#1f46a6;--line:#d5dee3;--g:max(5vw,20px);--serif:WSerif,"Songti SC","Noto Serif SC",serif}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{margin:0;background:#fff;color:var(--ink);font:400 16px/1.8 WSans,"PingFang SC","Microsoft YaHei",sans-serif;overflow-x:clip}
@@ -21,7 +21,7 @@ h2{font:300 clamp(34px,4.8vw,72px)/1.22 var(--serif);text-wrap:balance}
 :focus-visible{outline:2px solid var(--red);outline-offset:3px}
 .vh{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 28px;background:var(--red);color:#fff;border:0;text-decoration:none;white-space:nowrap;transition:background .2s}
-.btn:hover{background:#7f1a22}
+.btn:hover{background:#0e1a22}
 .btn.alt{background:none;box-shadow:inset 0 0 0 1px currentColor;color:var(--ink)}
 .btn.alt:hover{background:var(--ink);color:#fff}
 
@@ -30,7 +30,7 @@ h2{font:300 clamp(34px,4.8vw,72px)/1.22 var(--serif);text-wrap:balance}
 .glass{position:relative;flex:1;overflow:hidden;background:#cfdde5 url(img/hero-b.jpg) 70% 50%/cover;touch-action:pan-y;cursor:crosshair;user-select:none;-webkit-user-select:none}
 .glass canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .flat{display:none;position:absolute;left:5vw;top:30%;font:clamp(90px,15vw,240px)/1 WHand,var(--serif)}
-.nogl .flat{display:block}.nogl .glass{background-image:linear-gradient(#e7f0f4b0,#e7f0f4b0),url(img/hero.jpg)}
+.nogl .flat{display:block}.nogl canvas{display:none}.nogl .glass{background-image:linear-gradient(#e7f0f4b0,#e7f0f4b0),url(img/hero.jpg)}
 nav{position:absolute;z-index:2;inset:0 0 auto;padding:16px var(--g);display:flex;gap:clamp(18px,2.4vw,38px);font-size:15px}
 nav a{padding:8px 0;text-decoration:none}nav a:hover{text-decoration:underline;text-underline-offset:6px}
 .hint{position:absolute;left:var(--g);bottom:24px;pointer-events:none;transition:opacity .8s;font-size:15px;background:#eef5f8e6;padding:6px 14px}
@@ -39,47 +39,69 @@ nav a{padding:8px 0;text-decoration:none}nav a:hover{text-decoration:underline;t
 .bar h1{font:400 clamp(21px,2vw,30px)/1.3 var(--serif);margin-right:auto}
 .bar p{line-height:1.5}.bar p span{display:block;font-size:14px;color:var(--mute)}
 
-/* one garment, seven lessons */
-.make{padding-top:clamp(80px,10vw,160px)}
-.lead{padding:0 var(--g) clamp(30px,5vw,80px);display:flex;justify-content:space-between;align-items:end;gap:40px}
-.lead p{max-width:25em;color:var(--mute)}
-.track{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);background:#fff}
-.stage{position:sticky;top:0;height:100svh;display:grid;grid-template-columns:auto auto;justify-content:center;align-content:center;gap:22px;padding-left:var(--g)}
-.look{position:relative;height:min(90svh,calc(43vw*1.5));aspect-ratio:2/3;overflow:hidden;background:var(--night);touch-action:pan-y;cursor:none;user-select:none;-webkit-user-select:none}
-.look img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;-webkit-user-drag:none}
-.look i{position:absolute;left:0;right:0;height:2px;background:#fff;box-shadow:0 0 18px 5px #bfe2f2;top:-20px}
-.lens{clip-path:circle(0 at 50% 50%);z-index:3}
-.ring1{position:absolute;z-index:4;width:180px;height:180px;margin:-90px;border:1px solid #fff;border-radius:50%;box-shadow:0 0 0 1px #0003;pointer-events:none;opacity:0}
-.dates{display:grid;align-content:space-between;gap:4px}
-.dates button{background:none;border:0;padding:0 6px;min-width:52px;min-height:44px;font:300 19px/1 var(--serif);color:#7c8a93;text-align:left;transition:color .2s}
-.dates button[aria-current]{color:var(--red);font-size:26px}
-.step{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:0 var(--g) 0 clamp(24px,4vw,70px)}
-.step time{font:200 clamp(64px,8vw,132px)/1 var(--serif);letter-spacing:-.03em}
-.step small{font-size:15px;color:var(--mute);margin-top:12px}
-.step h3{font:400 clamp(25px,2.4vw,37px)/1.35 var(--serif);margin:22px 0 10px}
-.step p{max-width:25em;color:var(--mute)}
-.step p.get{margin-top:20px;padding-top:14px;border-top:1px solid var(--ink);color:var(--ink);font-weight:500}
 
-/* style DNA */
-.dna{background:var(--frost);padding:clamp(80px,9vw,150px) var(--g);margin-top:clamp(40px,6vw,90px)}
-.lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:40px 7vw;margin-top:clamp(34px,4vw,64px);align-items:start}
-legend{font:400 21px/1.4 var(--serif);padding:0 0 12px}
-fieldset{margin-bottom:30px}
-.opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.opts label{position:relative;cursor:pointer;font-size:15px;text-align:center}
-.opts input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
-.opts span{display:block;aspect-ratio:1;background:#fff center/cover;margin-bottom:6px;transition:box-shadow .2s,transform .2s}
-.opts.sil span{aspect-ratio:3/4;background-size:auto 88%;background-repeat:no-repeat}
-.opts label:hover span{transform:translateY(-4px)}
-.opts input:checked+span{box-shadow:0 0 0 2px var(--frost),0 0 0 5px var(--red)}
-.opts input:focus-visible+span{outline:2px solid var(--ink);outline-offset:7px}
-.card{background:#fff;padding:14px 14px 22px;box-shadow:0 26px 60px -28px #0e1a2288}
-.card canvas{width:100%;height:auto;display:block;background:var(--night)}
-.card h3{font:400 28px/1.35 var(--serif);margin:16px 6px 6px}
-.card p{margin:0 6px;font-size:14px;line-height:1.7;color:var(--mute);overflow-wrap:anywhere}
-.card div{display:flex;flex-wrap:wrap;gap:10px;margin:16px 6px 0}.card .btn{padding:0 20px;flex:1}
-.note{margin-top:14px;font-size:14px;color:var(--mute)}
+:root{--pin:repeating-linear-gradient(90deg,#dfe8f6 0 9px,#7d9fd8 9px 12px)}
+.lead{padding:0 var(--g) clamp(30px,4vw,64px);display:flex;justify-content:space-between;align-items:end;gap:30px 60px}
+.lead p{max-width:26em;color:var(--mute)}
+section{padding:clamp(76px,9vw,150px) 0}
 
+/* cut and re-sew */
+.sew{padding-bottom:0;background:#fff}
+.rack{--h:min(88svh,980px);position:relative;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.rack:active{cursor:grabbing}
+.band{position:relative;overflow:hidden;background:#e6ecef}
+.band:nth-child(1){height:calc(var(--h)*.17)}
+.band:nth-child(2){height:calc(var(--h)*.225);background:#d3dde3}
+.band:nth-child(3){height:calc(var(--h)*.605);background:#eff2f3}
+.band img{position:absolute;left:50%;top:0;height:var(--h);width:calc(var(--h)*.6);max-width:none;margin-left:calc(var(--h)*-.3);pointer-events:none;will-change:transform}
+.band:nth-child(2) img{top:calc(var(--h)*-.17)}.band:nth-child(3) img{top:calc(var(--h)*-.395)}
+.band button{position:absolute;z-index:2;top:50%;width:48px;height:48px;margin-top:-24px;border:0;border-radius:50%;background:#fff;font:300 24px/1 WSans,sans-serif;transition:background .2s,color .2s}
+.band button:hover{background:var(--red);color:#fff}
+.band button:first-of-type{left:var(--g)}.band button:last-of-type{right:var(--g)}
+.band:nth-child(3) button{top:38%}
+.tag{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 6vw;align-items:center;background:var(--ink);color:#fff;padding:28px var(--g)}
+.tag h3{font:300 clamp(23px,2.6vw,40px)/1.35 var(--serif)}
+.tag p{font-size:14px;line-height:1.7;color:#a9bac4;max-width:62em;margin-top:6px}
+.tag div:last-child{display:flex;gap:10px}
+.tag .btn{background:#fff;color:var(--ink)}.tag .btn:hover{background:#bcd0f2}
+.tag .btn.alt{background:none;color:#fff}.tag .btn.alt:hover{background:#fff;color:var(--ink)}
+
+/* seven panels */
+.seven{--s:min(70svh,760px);height:var(--s);display:flex;gap:4px;padding:0 var(--g)}
+.seven button{position:relative;flex:1 1 0;overflow:hidden;border:0;padding:0;background:var(--night);transition:flex .7s cubic-bezier(.2,.8,.2,1)}
+.seven button[aria-pressed=true]{flex:0 0 min(calc(var(--s)*.667),46vw)}
+.seven img{position:absolute;top:0;left:50%;height:100%;width:auto;aspect-ratio:2/3;max-width:none;transform:translateX(-50%);-webkit-user-drag:none}
+.seven button::after{content:"";position:absolute;inset:0;background:#0b1a2459;transition:opacity .4s}
+.seven button:hover::after,.seven button[aria-pressed=true]::after{opacity:0}
+.days{display:flex;gap:4px;padding:12px var(--g) 0}
+.days button{flex:1;min-height:46px;border:0;border-top:2px solid var(--line);background:none;padding:4px 0;font:300 20px/1.2 var(--serif);color:var(--mute);text-align:left}
+.days button[aria-pressed=true]{color:var(--red);border-color:var(--red)}
+.info{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,5fr) minmax(0,3fr);gap:20px 5vw;padding:26px var(--g) 0;min-height:190px}
+.info h3{font:400 clamp(25px,2.6vw,40px)/1.3 var(--serif)}.info small{font-size:15px;color:var(--mute)}
+.info li{padding:3px 0;color:var(--mute)}.info b{display:block;font-weight:500}
+
+/* what you leave with */
+.keep{background:var(--frost)}
+.duo{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:50px 7vw;padding:0 var(--g);align-items:center}
+.duo .big{font:300 clamp(24px,2.75vw,42px)/1.62 var(--serif)}
+.duo h2{margin-bottom:28px}
+.chat{background:#fff;padding:20px;height:470px;display:flex;flex-direction:column;box-shadow:0 26px 60px -30px #0e1a2280}
+.chat>p{font-size:14px;color:var(--mute);padding-bottom:12px;border-bottom:1px solid var(--line)}
+.log{flex:1;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:16px 0}
+.log div{max-width:86%;padding:10px 14px;background:#edf2f5;font-size:15px;line-height:1.7;align-self:flex-start}
+.log .me{align-self:flex-end;background:var(--red);color:#fff}
+.quick{display:flex;flex-wrap:wrap;gap:8px}
+.quick button{min-height:44px;padding:0 14px;background:none;border:1px solid var(--ink);font-size:15px}.quick button:hover{background:var(--ink);color:#fff}
+
+/* routes */
+.who{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:0 7vw;padding:0 var(--g);align-items:center}
+.pic{position:relative;aspect-ratio:3/4;max-height:86svh;overflow:hidden;background:var(--night)}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(0 0 100% 0);transition:clip-path .7s cubic-bezier(.2,.8,.2,1)}
+.pic img.on{clip-path:inset(0)}
+.am{display:flex;flex-direction:column;align-items:flex-start;margin:30px 0}
+.am button{border:0;background:none;padding:6px 0;min-height:48px;font:300 clamp(28px,3.9vw,58px)/1.3 var(--serif);color:#a3b0b8;text-align:left;transition:color .25s}
+.am button:hover{color:var(--ink)}.am button[aria-pressed=true]{color:var(--red)}
+.say1{min-height:9.5em;max-width:34em;color:var(--mute)}.say1 b{display:block;font:400 22px/1.5 var(--serif);color:var(--ink);margin-bottom:6px}
 /* spinning gallery */
 .show{background:var(--night);color:#fff;padding:clamp(80px,9vw,140px) 0 clamp(60px,7vw,100px);overflow:hidden}
 .show .lead p{color:#a9bac4}
@@ -100,22 +122,50 @@ fieldset{margin-bottom:30px}
 .face span b{flex:1;height:3px;background:#ffffff66}.face span b.on{background:#fff}
 .three h3{font:300 clamp(30px,3vw,46px)/1.2 var(--serif);margin:20px 0 6px}
 .three p{color:var(--mute)}.three p b{display:block;font-weight:500;color:var(--ink)}
-.say{padding:0 var(--g) clamp(90px,10vw,150px)}
-.say p{font:200 clamp(27px,3.9vw,58px)/1.5 var(--serif);max-width:19em}
-.say cite{display:block;margin-top:16px;font-style:normal;color:var(--mute)}
 
-/* join */
-.join{background:var(--red);color:#fff;padding:clamp(80px,9vw,140px) var(--g)}
-.fee{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:44px 7vw;align-items:end}
-.price{font:200 clamp(104px,19vw,310px)/.95 var(--serif);letter-spacing:-.05em;margin:14px 0 20px -.03em}
-.price small{font-size:.28em;vertical-align:1.75em;letter-spacing:0;margin-right:.12em}
-.two{font:400 clamp(20px,1.9vw,28px)/1.5 var(--serif)}
-.fee li{padding:12px 0;border-bottom:1px solid #ffffff4d}
-.gift{margin-top:26px;font:400 clamp(21px,1.8vw,27px)/1.5 var(--serif)}
-.scan{display:grid;grid-template-columns:repeat(2,minmax(0,180px)) minmax(0,1fr);gap:26px;margin-top:clamp(50px,6vw,90px);align-items:end}
-.scan img{width:100%;height:auto;background:#fff;padding:8px}
-.scan .btn{background:#fff;color:var(--ink);margin-top:12px}.scan .btn:hover{background:var(--frost)}
-.ask{padding:clamp(80px,9vw,140px) var(--g);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:36px 8vw}
+.three details{margin-top:14px;border-top:1px solid var(--line)}
+.three summary{font:400 16px/1.5 WSans,sans-serif;padding:14px 36px 14px 0}
+.three details li{padding:3px 0;color:var(--mute);font-size:15px}.three details ul{padding-bottom:18px}
+
+/* schools */
+.sch{background:var(--ink);color:#fff;position:relative;padding-bottom:0}
+.sch .lead p{color:#a9bac4}
+.pit{position:relative;height:min(74svh,680px);overflow:hidden}
+.pit strong{position:absolute;left:var(--g);top:-.12em;font:200 clamp(190px,40vw,620px)/1 var(--serif);letter-spacing:-.05em;color:#20323e;pointer-events:none}
+.pit li{position:absolute;left:0;top:0;white-space:nowrap;padding:.62em 1.25em;font:400 clamp(16px,1.75vw,25px)/1.3 var(--serif);background:#fff;color:var(--ink);cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;will-change:transform}
+.pit li::before,.pit li::after{content:"";position:absolute;top:5px;bottom:5px;width:0;border-left:2px dashed currentColor;opacity:.5}
+.pit li::before{left:6px}.pit li::after{right:6px}
+.pit li:nth-child(3n){background:#bcd0f2}.pit li:nth-child(5n+1){background:#1f46a6;color:#fff}.pit li:nth-child(7n){background:#8d979d;color:#0b1418}
+.pit.flat{height:auto;padding:10px var(--g) 60px}.pit.flat strong{position:static;display:block}.pit.flat ul{display:flex;flex-wrap:wrap;gap:10px}.pit.flat li{position:relative}
+
+/* voices */
+.talk{display:flex;gap:clamp(28px,6vw,100px);overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--g) 20px;scrollbar-width:none;outline-offset:-3px}
+.talk::-webkit-scrollbar{display:none}
+.talk figure{flex:0 0 min(80vw,760px);scroll-snap-align:start;scroll-margin-left:var(--g)}
+.talk blockquote{margin:0;font:300 clamp(23px,2.8vw,43px)/1.6 var(--serif)}.talk figcaption{margin-top:18px;color:var(--mute)}
+
+/* salon */
+.salon{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:0;background:var(--night);color:#fff}
+.salon img{width:100%;height:100%;object-fit:cover;max-height:100svh}
+.salon div{padding:clamp(56px,7vw,120px) var(--g);align-self:center}
+.salon p{color:#a9bac4;margin-top:22px;max-width:32em}.salon ul{margin-top:28px}.salon li{padding:13px 0;border-top:1px solid #ffffff3d}
+.salon .free{color:#fff;font:400 22px/1.5 var(--serif)}
+
+/* care label */
+.join{background:var(--pin);display:grid;grid-template-columns:minmax(0,600px) minmax(0,440px);justify-content:center;gap:50px 7vw;padding-left:var(--g);padding-right:var(--g);align-items:center;perspective:1200px}
+.label{position:relative;background:#fdfdfb;padding:58px clamp(24px,4vw,54px) 40px;box-shadow:0 30px 60px -26px #0e1a2299;transform-origin:50% 0;transition:transform .35s ease-out}
+.label::before{content:"";position:absolute;left:14px;right:14px;top:16px;border-top:3px dashed #1f46a6}
+.label h2{font-size:clamp(24px,2.3vw,34px);text-align:center}
+.price{font:200 clamp(104px,13vw,196px)/1 var(--serif);letter-spacing:-.05em;text-align:center;margin:12px 0 6px}
+.price small{font-size:.3em;vertical-align:1.5em;letter-spacing:0;margin-right:.1em}
+.two{font:400 clamp(18px,1.5vw,22px)/1.5 var(--serif);text-align:center}
+.label dl{margin:26px 0 0;border-top:1px solid var(--ink)}.label dl div{display:flex;justify-content:space-between;gap:20px;padding:9px 0;border-bottom:1px solid var(--line)}.label dt{white-space:nowrap}.label dd{margin:0;text-align:right;color:var(--mute)}
+.care{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:26px;text-align:center;font-size:14px;line-height:1.5}
+.care svg{display:block;width:44px;height:44px;margin:0 auto 6px;fill:none;stroke:var(--ink);stroke-width:2}
+.scan{background:#fff;padding:28px}.scan>div{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0}
+.scan img{width:100%;height:auto}.scan figcaption{font-size:14px;text-align:center;color:var(--mute);padding-top:6px}
+.scan h3{font:400 25px/1.4 var(--serif)}.scan .btn{width:100%}
+.ask{padding-left:var(--g);padding-right:var(--g);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:36px 8vw}
 details{border-bottom:1px solid var(--line)}details:first-child{border-top:1px solid var(--ink)}
 summary{padding:20px 36px 20px 0;font:400 20px/1.5 var(--serif);cursor:pointer;list-style:none;position:relative}
 summary::-webkit-details-marker{display:none}
@@ -123,49 +173,61 @@ summary::after{content:"+";position:absolute;right:4px;font:300 24px/1.3 WSans,s
 details p{padding:0 0 24px;max-width:38em;color:var(--mute)}
 footer{padding:26px var(--g) 34px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;font-size:14px;color:var(--mute)}
 
+footer div{display:flex;flex-wrap:wrap;gap:6px 22px}footer a{padding:8px 0}
+@media(max-width:1100px){.care{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 8px}}
 @media(max-width:820px){
 nav{justify-content:space-between;gap:8px;padding:8px var(--g)}
 .glass{background-image:url(img/hero-m-b.jpg);background-position:50%}
 .hint{bottom:14px}
 .bar{display:grid;grid-template-columns:1fr auto;gap:8px 16px;padding:14px var(--g)}.bar h1{grid-column:1/-1}.bar .when{display:none}
-.lead{display:block}.lead p{margin-top:16px}
-.track{display:block}
-.stage{height:62svh;z-index:2;background:#fff;padding:10px var(--g);gap:10px;grid-template-columns:minmax(0,auto) auto;box-shadow:0 16px 18px -14px #fff}
-.look{height:calc(62svh - 20px)}
-.ring1{width:130px;height:130px;margin:-65px}
-.dates button{min-height:0;font-size:16px}.dates button[aria-current]{font-size:21px}
-.step{min-height:66svh;justify-content:flex-start;padding:26px var(--g)}
-.step time{font-size:50px}.step small{margin-top:4px}.step h3{margin:10px 0 6px;font-size:23px}.step p.get{margin-top:12px;padding-top:10px}
-.lab,.fee,.ask{grid-template-columns:minmax(0,1fr)}
-.opts{gap:8px}.opts label{font-size:14px}
-.three{grid-template-columns:minmax(0,1fr);gap:50px}.three article:nth-child(2){margin-top:0}
-.scan{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.scan div{grid-column:1/-1}
+.lead{display:block}.lead p{margin-top:14px}
+.rack{--h:min(68svh,160vw)}.care{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 8px}
+.band button{width:44px;height:44px;margin-top:-22px}.band button:first-of-type{left:10px}.band button:last-of-type{right:10px}
+.tag{grid-template-columns:minmax(0,1fr)}.tag .btn{flex:1;padding:0 14px}
+.seven{display:block;position:relative;height:min(56svh,130vw);touch-action:pan-y;user-select:none;-webkit-user-select:none;overflow:hidden;margin:0 var(--g);padding:0}
+.seven button{position:absolute;inset:0;width:100%;pointer-events:none}.seven button::after{display:none}
+.seven img{width:100%;aspect-ratio:auto;object-fit:cover;object-position:50% 4%}
+.grip{position:absolute;z-index:3;top:0;bottom:0;width:2px;background:#fff;pointer-events:none}
+.grip::after{content:"‹ ›";position:absolute;top:50%;left:-24px;width:50px;height:50px;border-radius:50%;background:#fff;font:400 20px/48px WSans,sans-serif;text-align:center;color:var(--red)}
+.days{gap:3px}.days button{font-size:16px;text-align:center}
+.info{grid-template-columns:minmax(0,1fr);gap:8px;padding-top:16px;min-height:285px}
+.duo,.who,.salon,.join,.ask{grid-template-columns:minmax(0,1fr)}
+.chat{height:440px}
+.pic{aspect-ratio:1;margin-bottom:30px}.pic img{object-position:50% 45%}.pic img:nth-child(2){object-position:50% 0}.am{margin:16px 0}
+.three{grid-template-columns:minmax(0,1fr);gap:46px}.three article:nth-child(2){margin-top:0}
+.pit{height:min(76svh,600px)}
+.salon img{max-height:80vw;object-position:50% 45%}
+footer{display:block}
 }
+@media(min-width:821px){.grip{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
 <body>
 <header class="hero" id="top">
 <div class="glass" id="glass"><canvas id="gl" aria-hidden="true"></canvas><div class="flat" aria-hidden="true">寒假班</div>
-<nav aria-label="主导航"><a href="#lessons">课表</a><a href="#dna">测风格</a><a href="#work">作品</a><a href="#tutors">主讲</a><a href="#join">学费</a></nav>
+<nav aria-label="主导航"><a href="#lessons">课表</a><a href="#work">作品</a><a href="#tutors">主讲</a><a href="#schools">院校</a><a href="#join">学费</a></nav>
 <p class="hint">玻璃结霜了，擦开看看</p></div>
 <div class="bar"><h1><span class="vh">寒假班 </span>AI 服装设计大师课</h1><p class="when">李德胜 × 范超 × 钟丽雯<span>线上直播，回放一年</span></p><p>1 月 20 日开课<span>七节课，¥1980</span></p><a class="btn" href="#enrol">咨询报名</a></div>
 </header>
-
 <main>
-<section class="make" id="lessons">
-<div class="lead"><h2>一件衣服，<br>走过七节课</h2><p>往下滑，看它从几个词，变成一件能穿、能拍、能卖的衣服。把鼠标或手指放在画面上，可以提前看到成片。</p></div>
-<div class="track">
-<div class="stage"><div class="look" id="look"></div><div class="dates" id="dates" aria-label="选择课程日期"></div></div>
-<div id="steps"></div>
-</div>
+<section class="sew" id="sew">
+<div class="lead"><h2>先拆开，<br>再缝一件新的</h2><p>八套解构造型，来自李德胜的作品。左右拨动头、上装和下装，拼出属于你的那一套，再把提示词带进第一节课。</p></div>
+<div class="rack" id="rack"></div>
+<div class="tag"><div aria-live="polite"><h3 id="name"></h3><p id="prompt"></p></div><div><button class="btn" id="rnd" type="button">随机缝一套</button><button class="btn alt" id="cp" type="button">复制提示词</button></div></div>
 </section>
 
-<section class="dna" id="dna">
-<div class="lead" style="padding:0"><h2>先测测<br>你的风格 DNA</h2><p>选廓形、面料和场景，右边会拼出你的造型，并写好一段提示词。第一节课，就从这张卡开始。</p></div>
-<div class="lab"><form id="form"></form>
-<div><div class="card"><canvas id="cv" width="800" height="1000" role="img" aria-label="你的风格造型预览"></canvas><h3 id="name"></h3><p id="prompt"></p><div><button class="btn" id="cp" type="button">复制提示词</button><button class="btn alt" id="rnd" type="button">随机一张</button></div></div><p class="note">画面由讲师作品素材即时拼合，用来预览方向。正式效果在课上用 AI 工具生成。</p></div></div>
+<section id="lessons">
+<div class="lead"><h2>七个晚上，<br>一个系列</h2><p>1 月 20 日开课，隔天一课，19:00 开始，共 18 小时。同一件衣服，每节课往前走一步。</p></div>
+<div class="seven" id="seven"></div><div class="days" id="days"></div><div class="info" id="info" aria-live="polite"></div>
 </section>
+
+<section class="keep">
+<div class="duo"><div><h2>结业时，<br>你手里会有</h2><p class="big">一套完整系列作品，一本设计方案册，可编辑的 PSD 与 AI 源文件，3D 试穿与工艺单，一组 Campaign 大片和 15 秒短片，一个上线的网站，一个人提示词库，还有一个自己的设计智能体。</p></div>
+<div class="chat"><p>你的设计智能体（演示对话）</p><div class="log" id="log" aria-live="polite"></div><div class="quick" id="quick"></div></div></div>
+</section>
+
+<section class="who"><div class="pic" id="pic"></div><div><h2 style="font-size:clamp(20px,1.9vw,28px)">选你的身份，看课程怎么帮你</h2><div class="am" id="am"></div><p class="say1" id="say1" aria-live="polite"></p></div></section>
 
 <section class="show" id="work">
 <div class="lead"><h2>学员作品展厅</h2><p>左右拨动，让展厅转起来。这些时尚影像由学员用课程方法完成。</p></div>
@@ -174,87 +236,115 @@ nav{justify-content:space-between;gap:8px;padding:8px var(--g)}
 </section>
 
 <section class="tut" id="tutors">
-<div class="lead" style="padding:0"><h2>三位主讲，<br>作品说话</h2><p>在照片上左右滑动或点一下，翻看他们的作品。</p></div>
+<div class="lead" style="padding:0"><h2>三位主讲，<br>作品说话</h2><p>一位服装设计学博士，两位大赛金奖设计师。在照片上左右滑动或点一下，翻看他们的作品。</p></div>
 <div class="three" id="three"></div>
 </section>
 
-<section class="say"><p>“我想跟着审美很好的老师再提高提高，不然自己摸索起来，真的要走很多弯路。”</p><cite>学员，服装品牌主理人</cite></section>
+<section class="sch" id="schools">
+<div class="lead"><h2>50 余所院校的师生，<br>在这里做同学</h2><p>院校教师、在校学生、企业设计师和十佳设计师。课程办到第 15 期，下面是部分学员所在院校，织标可以拿起来抛。</p></div>
+<div class="pit" id="pit"><strong aria-hidden="true">50+</strong><ul id="labels"></ul></div>
+</section>
+
+<section id="voices"><div class="lead"><h2>他们上完课说</h2><p>来自往期学员的微信与小红书留言。左右滑动查看。</p></div>
+<div class="talk" tabindex="0" role="region" aria-label="学员反馈">
+<figure><blockquote>“我想跟着审美很好的老师再提高提高，不然自己摸索起来，真的要走很多弯路。”</blockquote><figcaption>服装品牌主理人</figcaption></figure>
+<figure><blockquote>“在款式廓形和面改的部分我都用到了老师教的制作方法，做起来比较顺利，也没花太多时间。”</blockquote><figcaption>往期学员，参加比赛</figcaption></figure>
+<figure><blockquote>“课程内容还是挺扎实的……很多细节，低年级的同学可能 get 不到，课程是很有含金量的。”</blockquote><figcaption>从教多年的大学老师</figcaption></figure>
+<figure><blockquote>“审美眼光完全能共鸣，您讲的也耐心细致，太赞了！”</blockquote><figcaption>看回放学习的学员</figcaption></figure></div>
+</section>
+
+<section class="salon" id="salon"><img src="img/salon.jpg" width="1000" height="1300" loading="lazy" alt="李德胜解构系列影像，霓虹装置与玻璃卷材"><div><h2>把设计大师，<br>请进课堂</h2><p>设计专题沙龙定期举办，围绕创作方法、行业前沿与赛事经验，和学员面对面交流。</p><ul><li>业内知名设计师，讲品牌与系列背后的创作逻辑</li><li>金鼎奖获得者，解读获奖作品的思路与细节</li><li>设计大赛评委，从评审视角剖析参赛作品</li></ul><p class="free">学员参加，全程免费</p><p>每期嘉宾与时间以学员群内通知为准。</p></div></section>
 
 <section class="join" id="join">
-<div class="fee"><div><h2>寒假班学费</h2><p class="price"><small>¥</small>1980</p><p class="two">两人及以上同行，每人 ¥1880</p></div>
-<div><ul><li>7 节直播课，共 18 小时</li><li>回放有效期一年，老生可以持续跟课</li><li>结业作品讲评会，讲师逐一点评</li><li>设计专题沙龙，学员免费参加</li><li>ÉLAN 时尚网高级会员一个月</li></ul><p class="gift">前 10 名报名，加送 Midjourney 标准版会员一个月</p></div></div>
-<div class="scan" id="enrol"><figure><img src="img/qr-wechat.png" width="600" height="600" alt="老师微信二维码"><figcaption>加老师微信报名</figcaption></figure><figure><img src="img/qr-group.png" width="600" height="600" alt="课程咨询群二维码"><figcaption>进课程咨询群</figcaption></figure><div><p class="two" id="left"></p><p class="two">微信号 LDSH557788</p><button class="btn" id="wx" type="button">复制微信号</button></div></div>
+<div class="label" id="label"><h2>寒假班学费</h2><p class="price"><small>¥</small>1980</p><p class="two">两人及以上同行，每人 ¥1880</p>
+<dl><div><dt>直播课</dt><dd>7 节，18 小时，腾讯会议</dd></div><div><dt>结业讲评会</dt><dd>讲师逐一点评你的系列</dd></div><div><dt>报名即赠</dt><dd>ÉLAN 时尚网高级会员一个月</dd></div><div><dt>前 10 名加送</dt><dd>Midjourney 标准版会员一个月</dd></div></dl>
+<div class="care"><span><svg viewBox="0 0 44 44"><path d="M4 12l5 24h26l5-24M4 14c6 5 6-3 12 0s6 3 12 0 6 5 12 0"/></svg>可反复回放<br>有效期一年</span><span><svg viewBox="0 0 44 44"><path d="M6 6h32v32H6z"/><circle cx="22" cy="22" r="12"/></svg>老生可以<br>持续跟课</span><span><svg viewBox="0 0 44 44"><path d="M22 6l18 32H4z"/></svg>作品<br>逐一点评</span><span><svg viewBox="0 0 44 44"><path d="M4 34h36L34 16H15M4 34c0-8 6-12 12-12h20"/></svg>设计沙龙<br>免费参加</span></div></div>
+<div class="scan" id="enrol"><h3 id="left"></h3><div><figure><img src="img/qr-wechat.png" width="600" height="600" alt="老师微信二维码"><figcaption>加老师微信报名</figcaption></figure><figure><img src="img/qr-group.png" width="600" height="600" alt="课程咨询群二维码"><figcaption>进课程咨询群</figcaption></figure></div><p style="margin-bottom:12px">微信号 LDSH557788。群二维码失效时，加老师微信拉你进群。</p><button class="btn" id="wx" type="button">复制微信号</button></div>
 </section>
 
 <section class="ask" id="ask"><h2>报名前，<br>你可能想知道</h2><div>
-<details open><summary>错过直播怎么办？</summary><p>全部课程有回放，有效期一年，可以按自己的进度复习。</p></details>
+<details open><summary>怎么上课？</summary><p>腾讯会议直播。1 月 20 日开课，隔天一课，19:00 开始，共 7 节。前六节每节 2.5 小时，第七节 3 小时。</p></details>
+<details><summary>白天上班上课，错过直播怎么办？</summary><p>全部课程有回放，有效期一年，可以按自己的进度复习。老生可以持续跟课。</p></details>
 <details><summary>学完有人帮我看作品吗？</summary><p>有。结业作品讲评会上，讲师会逐一点评每位学员的系列项目，并按参赛升学、企业开发、品牌创业给出下一步建议。</p></details>
-<details><summary>课程适合谁？</summary><p>设计专业学生，准备参赛、考研或留学的同学；企业设计师与设计团队；工作室主理人、独立品牌和准备创业的设计师。课程办到第 15 期，学员来自 50 余所院校。</p></details>
+<details><summary>报名的赠礼怎么领？</summary><p>报名即赠 ÉLAN 时尚网高级会员一个月，可以浏览品牌秀场与趋势专题。前 10 名报名的学员另送 Midjourney 标准版会员一个月，领取方式请在报名时咨询老师。</p></details>
 <details><summary>做 AI 视频费用高吗？</summary><p>第六节课会使用内部低成本 AI 视频制作平台。据课程团队估算，同等制作规格下，制作费比市场价低约 50%。</p></details>
 </div></section>
 </main>
-<footer><span>AI 服装设计大师课 寒假班</span><a href="#top">回到顶部</a></footer>
+<footer><span>AI 服装设计大师课 寒假班</span><div><a href="https://elan.lidesheng.art/">ÉLAN 时尚网</a><a href="https://lidesheng.art/">李德胜作品集</a><a href="#top">回到顶部</a></div></footer>
 
+<script src="js/matter.min.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),calm=matchMedia("(prefers-reduced-motion:reduce)").matches,clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
 const copy=async(b,t)=>{const o=b.dataset.t||(b.dataset.t=b.textContent);let ok=true;try{await navigator.clipboard.writeText(t)}catch{const a=document.createElement("textarea");a.value=t;a.style.cssText="position:fixed;opacity:0";document.body.append(a);a.select();try{ok=document.execCommand("copy")}catch{ok=false}a.remove()}b.textContent=ok?"已复制":"请长按文字复制";setTimeout(()=>b.textContent=o,2200)};
 
-/* ---------- lessons ---------- */
-const L=[
-["1.20","周三","设计工作流与风格档案","用提示词描述廓形、结构、材质与色彩。这件衣服，此刻还只是几个词。","个人或品牌提示词库"],
-["1.22","周五","灵感获取与视觉表达","采集冰川、镜面与面料，搭好灵感板，第一次看见它的样子。","灵感板和第一张效果图"],
-["1.24","周日","款式开发与细节表现","从剪影到廓形，把翻领、袖型和门襟画清楚，再延伸图案与配色。","10 款以上款式和矢量款式图"],
-["1.26","周二","系列企划与设计方案册","一件变成一个系列。加上故事线、色彩、面料和商品企划。","设计方案册和系列开发表"],
-["1.28","周四","从设计到落地","AI 辅助纸样，导入 CLO3D 试穿，生成工艺单，和生产对上话。","3D 试穿和工艺单"],
-["1.30","周六","时尚视觉与内容","让它走进场景。AI 模特、Lookbook，再用镜头语言生成短片。","一组 Campaign 图和 15 秒短片"],
-["2.1","周一","线上品牌与智能体","给它一个网站，再配一个会回复客户的设计智能体。本节 3 小时。","一个上线的网站和一个能用的智能体"]];
-const alt=["由提示词组成的服装轮廓","灵感板与效果图","带标注的款式线稿","五种配色的系列","一半实物一半网格的 3D 试穿","场景大片","工作室网站与智能体对话"];
-$("look").innerHTML=L.map((l,i)=>`<img src="img/g${i+1}.jpg" width="880" height="1320" alt="${l[2]}：${alt[i]}（示意）" ${i>1?'loading="lazy"':""}>`).join("")+'<img class="lens" src="img/g6.jpg" alt=""><b class="ring1"></b><i></i>';
-$("dates").innerHTML=L.map((l,i)=>`<button type="button" data-i="${i}" aria-label="${l[0]} ${l[2]}">${l[0]}</button>`).join("");
-$("steps").innerHTML=L.map(l=>`<article class="step"><time>${l[0]}</time><small>${l[1]} 19:00</small><h3>${l[2]}</h3><p>${l[3]}</p><p class="get">当晚完成：${l[4]}</p></article>`).join("");
-const ims=[...$("look").querySelectorAll("img:not(.lens)")],scan=$("look").querySelector("i"),steps=[...$("steps").children],dbs=[...$("dates").children];
-const small=matchMedia("(max-width:820px)");let cur=-1;
-const wipe=()=>{const h=innerHeight,a=small.matches?.98:.8,b=small.matches?.3:.5;let act=0,line=-1;
- steps.forEach((s,i)=>{if(!i)return;const p=clamp((h*a-s.getBoundingClientRect().top)/(h*b));ims[i].style.clipPath=`inset(0 0 ${(1-p)*100}% 0)`;ims[i].style.visibility=p?"visible":"hidden";if(p>.5)act=i;if(p>0&&p<1)line=p});
- scan.style.top=line<0?"-20px":line*100+"%";
- if(act!==cur){cur=act;dbs.forEach((d,i)=>i===act?d.setAttribute("aria-current","true"):d.removeAttribute("aria-current"))}};
-addEventListener("scroll",wipe,{passive:true});addEventListener("resize",wipe);wipe();
-$("dates").onclick=e=>{const b=e.target.closest("button");if(b){const s=steps[b.dataset.i],off=small.matches?innerHeight*.6:0;scrollTo({top:s.getBoundingClientRect().top+scrollY-off,behavior:calm?"auto":"smooth"})}};
-const lens=document.querySelector(".lens"),rg=document.querySelector(".ring1");
-const peek=e=>{const r=$("look").getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;lens.style.clipPath=`circle(${small.matches?65:90}px at ${x}px ${y}px)`;rg.style.cssText=`opacity:1;left:${x}px;top:${y}px`},shut=()=>{lens.style.clipPath="circle(0 at 50% 50%)";rg.style.opacity=0};
-$("look").onpointermove=peek;$("look").onpointerdown=peek;$("look").onpointerleave=shut;$("look").onpointercancel=shut;$("look").onpointerup=e=>e.pointerType!=="mouse"&&shut();
 
-/* ---------- style DNA ---------- */
-const Q={
-k:["廓形",[["利落","短款利落廓形","cropped sharp silhouette"],["披挂","披挂式大廓形","oversized draped cape silhouette"],["层叠","上紧下层叠的雕塑廓形","sculptural layered volume skirt"],["解构","解构西装，错位翻领","deconstructed tailoring, displaced lapels"]]],
-m:["面料",[["粗花呢","毛边粗花呢","raw-edge tweed",[118,126,142]],["打孔皮革","打孔软皮革","perforated soft leather",[222,210,190]],["羊绒","酒红羊绒","burgundy cashmere",[158,34,42]],["缎面","冷银缎面","cold silver satin",[176,184,190]]]],
-e:["场景",[["冰川","冰川与薄雾","glacier, pale mist"],["镜面","破碎镜面空间","fractured mirror room"],["荒漠","荒漠风沙","desert, drifting sand"],["森林","林间逆光","forest, backlight through leaves"]]]};
-$("form").innerHTML=Object.entries(Q).map(([k,[t,o]])=>`<fieldset><legend>${t}</legend><div class="opts ${k==="k"?"sil":""}">${o.map((v,i)=>`<label><input type="radio" name="${k}" id="${k}${i+1}" value="${i}" ${i===({k:2,m:2,e:0})[k]?"checked":""}><span style="background-image:url(img/${k}${i+1}.${k==="k"?"webp":"jpg"})"></span>${v[0]}</label>`).join("")}</div></fieldset>`).join("");
 const cache={},img=s=>cache[s]||(cache[s]=new Promise((r,j)=>{const m=new Image;m.onload=()=>r(m);m.onerror=j;m.src="img/"+s}));
-const c=$("cv").getContext("2d");let tick=0,text="";
-const val=n=>+$("form").elements[n].value;
-async function mix(){const t=++tick,k=val("k"),m=val("m"),e=val("e"),A=Q.k[1][k],B=Q.m[1][m],C=Q.e[1][e];
- $("name").textContent=`${C[0]}里的${A[0]}派`;
- text=`${A[1]}，${B[1]}，${C[1]}，全身时装大片，柔和侧光\nfull-body fashion editorial, ${A[2]}, ${B[2]}, ${C[2]}, soft side light, 85mm --ar 2:3`;
- $("prompt").textContent=text;$("prompt").style.whiteSpace="pre-line";
- const [f,s,b]=await Promise.all([img(`k${k+1}.webp`),img(`m${m+1}.jpg`),img(`e${e+1}.jpg`)]);if(t!==tick)return;
- const W=800,H=1000,h=900,w=f.width*h/f.height,x=(W-w)/2,y=H-h-30;
- const o=document.createElement("canvas");o.width=W;o.height=H;const g=o.getContext("2d");
- const l=document.createElement("canvas");l.width=W;l.height=H;const q=l.getContext("2d");
- q.fillStyle=`rgb(${B[3]})`;q.fillRect(0,0,W,H);q.globalAlpha=.55;for(let i=0;i<W;i+=170)for(let j=0;j<H;j+=170){q.save();q.translate(i+85,j+85);q.scale((i/170)%2?-1:1,(j/170)%2?-1:1);q.drawImage(s,-85,-85,170,170);q.restore()}
- q.globalAlpha=1;q.globalCompositeOperation="destination-in";const fade=q.createLinearGradient(0,y+h*.13,0,y+h*.2);fade.addColorStop(0,"#0000");fade.addColorStop(1,"#000");q.fillStyle=fade;q.fillRect(0,0,W,H);
- g.drawImage(f,x,y,w,h);g.globalCompositeOperation="color";g.globalAlpha=.8;g.drawImage(l,0,0);g.globalCompositeOperation="soft-light";g.globalAlpha=.75;g.drawImage(l,0,0);
- g.globalAlpha=1;g.globalCompositeOperation="destination-in";g.drawImage(f,x,y,w,h);
- const z=Math.max(W/b.width,H/b.height);c.drawImage(b,(W-b.width*z)/2,(H-b.height*z)/2,b.width*z,b.height*z);
- const v=c.createLinearGradient(0,H*.6,0,H);v.addColorStop(0,"#0a182200");v.addColorStop(1,"#0a1822b0");c.fillStyle=v;c.fillRect(0,0,W,H);
- c.save();c.translate(W/2,H-34);c.scale(1,.13);const sh=c.createRadialGradient(0,0,10,0,0,w*.7);sh.addColorStop(0,"#030a10d0");sh.addColorStop(1,"#030a1000");c.fillStyle=sh;c.beginPath();c.arc(0,0,w*.7,0,7);c.fill();c.restore();
- c.drawImage(o,0,0);
- c.save();c.shadowColor="#0008";c.shadowBlur=22;c.shadowOffsetY=8;c.translate(108,H-124);c.rotate(-.06);c.fillStyle="#fff";c.fillRect(-72,-72,144,144);c.shadowColor="transparent";c.drawImage(s,-64,-64,128,128);c.restore()}
-$("form").onchange=mix;$("form").onsubmit=e=>e.preventDefault();
-$("rnd").onclick=()=>{for(const n of "kme"){const v=val(n);$("form").elements[n].value=(v+1+Math.floor(Math.random()*3))%4}mix()};
-$("cp").onclick=e=>copy(e.currentTarget,text);
-new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){mix();o.disconnect()}},{rootMargin:"900px"}).observe($("dna"));
+const pick=(el,i)=>[...el.children].forEach((c,k)=>c.setAttribute("aria-pressed",k===i));
+const once=(el,f,m="0px")=>new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){o.disconnect();f()}},{rootMargin:m}).observe(el);
+
+/* ---------- cut and re-sew ---------- */
+const P=[
+[["黑绸头巾","black silk head wrap"],["漆皮头巾","patent leather head wrap"],["宽檐棒球帽","wide-brim baseball cap"],["露额棒球帽","backwards cap with open front"],["反戴棒球帽","backwards cap"],["利落短发","cropped hair, bare face"],["粉色窄框镜","narrow pink-tinted glasses"],["黄色窄框镜","narrow yellow-tinted glasses"]],
+[["皱褶皮袖半身西装","asymmetric half blazer with ruched leather sleeves"],["垫肩西装拼条纹袖","padded-shoulder blazer with striped shirting inserts"],["错位门襟灰西装","grey blazer with displaced front, brush-stroke leather panel"],["手绘蝶形翻领","butterfly lapels with hand-painted strokes, leather sleeves"],["雕塑圆袖上装","sculptural round sleeves, brushed front panels"],["夸张翻领灰呢夹克","grey tweed jacket with oversized collar"],["绗缝拼浅蓝翻领","navy quilting with pale blue wrap collar"],["藏青拼浅蓝上装","navy and pale blue spliced asymmetric top"]],
+[["缠绕条纹裙裤","draped striped shirting over wide trousers"],["斜向荷叶长裙","long skirt with diagonal striped ruffles"],["灰西装短裤","grey tailored shorts, white socks"],["抽褶不对称半裙","asymmetric skirt with ruched stripe drape"],["深灰七分裤","charcoal cropped wide trousers, platform shoes"],["搭片阔腿裤","wool wrap panel over wide-leg trousers"],["拼色条纹长裙","colour-blocked pinstripe maxi skirt"],["开衩条纹长裙","slit pinstripe maxi skirt"]]];
+const rack=$("rack"),part=["头部","上装","下装"];
+rack.innerHTML=part.map((n,b)=>`<div class="band" data-b="${b}">${P[b].map((_,i)=>`<img src="img/b${i+1}.webp" width="600" height="1000" alt="" draggable="false">`).join("")}<button type="button" data-d="-1" aria-label="${n}，上一款">‹</button><button type="button" data-d="1" aria-label="${n}，下一款">›</button></div>`).join("");
+const B=[...rack.children].map((el,b)=>({el,im:[...el.querySelectorAll("img")],pos:[3,3,3][b],to:[3,3,3][b],v:0}));
+let prompt="",hold=null,moving=false;const mod=(a,n)=>((a%n)+n)%n,gap=()=>rack.clientWidth<700?B[2].im[0].clientWidth*.66:B[2].im[0].clientWidth*.72;
+const lay=()=>{const g=gap();for(const b of B)b.im.forEach((m,i)=>{const d=mod(i-b.pos+4,8)-4;m.style.transform=`translate3d(${d*g}px,0,0)`;m.style.opacity=1-.74*clamp(Math.abs(d));m.style.visibility=Math.abs(d)>3.6?"hidden":"visible"})};
+const word=()=>{const k=B.map(b=>mod(Math.round(b.to),8)),w=k.map((i,b)=>P[b][i]);$("name").textContent=w.map(x=>x[0]).join(" × ");prompt=`full-body fashion editorial, deconstructed tailoring, ${w.map(x=>x[1]).join(", ")}, clean grey studio, soft side light --ar 2:3`;$("prompt").textContent=`第 ${k[0]*64+k[1]*8+k[2]+1} 种，共 512 种。${prompt}`};
+const roll=()=>{let on=false;for(const b of B){if(hold&&hold.b===b){on=true;continue}const d=b.to-b.pos;if(Math.abs(d)>.002){b.pos+=calm?d:clamp(d*.11,-.55,.55);on=true}else b.pos=b.to}lay();if(on)requestAnimationFrame(roll);else moving=false};
+const move=()=>{if(!moving){moving=true;requestAnimationFrame(roll)}word()};
+rack.addEventListener("click",e=>{const t=e.target.closest("button");if(t){const b=B[t.parentNode.dataset.b];b.to=Math.round(b.to)+ +t.dataset.d;move()}});
+rack.addEventListener("pointerdown",e=>{if(e.target.closest("button"))return;const b=B[e.target.closest(".band").dataset.b];hold={b,x:e.clientX,p:b.pos,l:e.clientX,v:0};move()});
+addEventListener("pointermove",e=>{if(!hold)return;const g=gap();hold.v=(e.clientX-hold.l)/g;hold.l=e.clientX;hold.b.pos=hold.p-(e.clientX-hold.x)/g});
+const drop=e=>{if(!hold)return;const h=hold,b=h.b;hold=null;if(Math.abs(h.l-h.x)<5){const r=rack.getBoundingClientRect(),d=(h.x-r.left-r.width/2)/gap();b.to=Math.round(b.pos)+(e.type==="pointerup"&&Math.abs(d)>.5?Math.round(d):0)}else b.to=Math.round(b.pos-clamp(h.v*7,-2,2));move()};
+addEventListener("pointerup",drop);addEventListener("pointercancel",drop);
+const mixUp=()=>{B.forEach((b,i)=>b.to=Math.round(b.to)+(i%2?-1:1)*(8+1+Math.floor(Math.random()*7)));move()};
+$("rnd").onclick=mixUp;$("cp").onclick=e=>copy(e.currentTarget,prompt);addEventListener("resize",lay);word();lay();
+once(rack,()=>{if(!calm)setTimeout(()=>{if(!hold){B[0].to=2;B[1].to=3;B[2].to=1;move()}},700)},"-45% 0px");
+
+/* ---------- seven evenings ---------- */
+const L=[
+["1.20","周三","设计工作流与风格档案",["主流 AI 工具解析，搭建个人工作流","提示词体系：廓形、结构、材质与色彩","把风格整理成一张风格 DNA 卡"],"个人或品牌提示词库","由提示词组成的服装轮廓"],
+["1.22","周五","灵感获取与视觉表达",["灵感溯源与素材采集，构建灵感板","图生图、风格迁移与多图融合","效果图绘制，材质表现与 PSD 分层"],"灵感板和第一张效果图","灵感板与效果图"],
+["1.24","周日","款式开发与细节表现",["剪影法、线稿直转与廓形开发","正侧背多视角，结构与工艺细节","图案、一款多色与矢量款式图"],"10 款以上款式和矢量款式图","带标注的款式线稿"],
+["1.26","周二","系列企划与设计方案册",["系列概念、故事线与单品延伸","流行趋势、色彩与面料企划","款式结构、价格带与方案册编排"],"设计方案册和系列开发表","五种配色的系列"],
+["1.28","周四","从设计到落地",["AI 辅助纸样生成","导入 CLO3D，完成 3D 试穿","生成工艺单，和生产对上话"],"3D 试穿和工艺单","一半实物一半网格的 3D 试穿"],
+["1.30","周六","时尚视觉与内容",["AI 模特与人物一致性，Lookbook","电商上新图与模特换装","文生视频、分镜与镜头语言"],"一组 Campaign 图和 15 秒短片","场景大片"],
+["2.1","周一","线上品牌与智能体",["作品集网站与个人工作室网站","设计助理、询单客服、趋势调研助手","本节 3 小时"],"一个上线的网站和一个能用的智能体","工作室网站与智能体对话"]];
+const sv=$("seven"),small=matchMedia("(max-width:820px)");
+sv.innerHTML=L.map((l,i)=>`<button type="button" data-i="${i}" aria-label="${l[0]} ${l[2]}"><img src="img/g${i+1}.jpg" width="880" height="1320" alt="${l[5]}（示意）" draggable="false" loading="lazy"></button>`).join("")+'<i class="grip"></i>';
+$("days").innerHTML=L.map((l,i)=>`<button type="button" data-i="${i}">${l[0]}</button>`).join("");
+const pn=[...sv.querySelectorAll("button")],grip=sv.querySelector(".grip");let day=-1,sp=0,st=0,sw=null,sr=false;
+const show=i=>{if(i===day)return;day=i;const l=L[i];pn.forEach((p,k)=>p.setAttribute("aria-pressed",k===i));pick($("days"),i);$("info").innerHTML=`<div><h3>${l[2]}</h3><small>${l[0]} ${l[1]} 19:00</small></div><ul>${l[3].map(x=>`<li>${x}</li>`).join("")}</ul><p><b>当晚带走</b>${l[4]}</p>`};
+const cut=()=>{if(!small.matches){pn.forEach(p=>p.style.clipPath="");return}pn.forEach((p,i)=>p.style.clipPath=i?`inset(0 0 0 ${(1-clamp(sp-i+1))*100}%)`:"");const f=sp-Math.floor(sp);grip.style.left=(f?100-f*100:100)+"%";grip.style.opacity=f>.01||sp<.01?1:0;if(sp<.01)grip.style.left="calc(100% - 34px)"};
+const sl=()=>{if(sw){cut();return requestAnimationFrame(sl)}const d=st-sp;if(Math.abs(d)>.003){sp+=calm?d:d*.16;cut();requestAnimationFrame(sl)}else{sp=st;sr=false;cut()}};
+const to=i=>{st=clamp(i,0,6);show(st);if(!sr){sr=true;requestAnimationFrame(sl)}};
+sv.onclick=e=>{const b=e.target.closest("button");if(b&&!small.matches)to(+b.dataset.i)};
+pn.forEach((p,i)=>p.onpointerenter=e=>{if(e.pointerType==="mouse"&&!small.matches)to(i)});
+$("days").onclick=e=>{const b=e.target.closest("button");if(b)to(+b.dataset.i)};
+sv.addEventListener("pointerdown",e=>{if(small.matches){sw={x:e.clientX,p:sp,l:e.clientX};if(!sr){sr=true;requestAnimationFrame(sl)}}});
+addEventListener("pointermove",e=>{if(sw){sw.l=e.clientX;sp=clamp(sw.p-(e.clientX-sw.x)/sv.clientWidth,0,6)}});
+const lift=()=>{if(sw){const d=sw.l-sw.x;const b=Math.round(sw.p);sw=null;const k=Math.abs(d)<6?(b+1)%7:Math.abs(d)>36?(d<0?Math.floor(sp)+1:Math.ceil(sp)-1):b;sr=true;to(k);requestAnimationFrame(sl)}};
+addEventListener("pointerup",lift);addEventListener("pointercancel",()=>{if(sw){const b=Math.round(sw.p);sw=null;to(b)}});
+small.addEventListener("change",cut);show(0);cut();
+once(sv,()=>{if(small.matches&&!calm&&!sp){st=.42;sr=true;sl();setTimeout(()=>{if(!sw&&day===0&&st<1){st=0;if(!sr){sr=true;sl()}}},1100)}else if(!small.matches)to(1)},"-30% 0px");
+
+/* ---------- agent demo ---------- */
+const A=[["给我三个款式方案","好。按你的解构风格，我建议：一，错位门襟的短西装；二，衬衫条纹抽褶半裙；三，雕塑圆袖夹克。要先看哪一款的线稿？"],["帮我写设计说明","这个系列把男装西服拆成衣片，再用条纹衬衫布和皮革重新缝合。手绘笔触留在前襟，提醒人们它曾被打开过。"],["客户问能不能改灰蓝色","可以这样回复：您好，这套能做灰蓝配色，我先为您生成三个方案，确认后再进入打样沟通。"],["下一季做什么颜色","先从你的提示词库出发：冷灰、浅蓝条纹、奶油白。我可以再整理一份色彩调研，附上来源给你核对。"]];
+const log=$("log"),add=(t,c)=>{const d=document.createElement("div");if(c)d.className=c;d.textContent=t;log.append(d);log.scrollTop=1e6;return d};let ty=0;
+add("你好，我已经记住你的风格 DNA。今天做点什么？");
+$("quick").innerHTML=A.map((a,i)=>`<button type="button" data-i="${i}">${a[0]}</button>`).join("");
+$("quick").onclick=e=>{const b=e.target.closest("button");if(!b)return;const [q,r]=A[b.dataset.i],me=++ty;add(q,"me");if(calm){add(r);return}const d=add("");let n=0;const go=()=>{n+=2;d.textContent=me===ty?r.slice(0,n):r;log.scrollTop=1e6;if(me===ty&&n<r.length)setTimeout(go,34)};setTimeout(go,300)};
+
+/* ---------- routes ---------- */
+const W3=[["求职、升学、参赛","作品拿得出手","完成参赛系列提案和作品集网站。投简历、申请考研或留学时发一个链接，对方看到的是从灵感到成衣的完整系列。适合设计专业学生，和准备比赛、考研、留学的同学。"],["在企业做设计","出方案更快、更专业","完成季度开发提案，系列开发表、配色延伸、3D 试穿和工艺单可以直接和版房沟通，再把团队风格写成统一的提示词规范。适合企业设计师、设计主管与设计团队。"],["创业、接单","少花钱，多做事","完成胶囊系列、电商上新图和短视频，工作室网站配上询单智能体，客户随时能看作品、问价格。适合工作室主理人、独立品牌和内容创作者。"],["在院校教书","方法可以直接带回课堂","三条路线都可以作为教学案例，课程方法可直接用于数字教学。适合院校教师与教研人员。"]];
+$("pic").innerHTML=[1,2,3,4].map(i=>`<img src="img/${i<4?"r"+i:"p11"}.jpg" alt="李德胜解构系列造型" loading="lazy">`).join("");
+$("am").innerHTML=W3.map((w,i)=>`<button type="button" data-i="${i}">${w[0]}</button>`).join("");
+let zz=1;const role=i=>{pick($("am"),i);$("say1").innerHTML=`<b>${W3[i][1]}</b>${W3[i][2]}`;const m=$("pic").children;for(const x of m)if(!x.classList.contains("on")||x!==m[i])x.classList.contains("on")||(x.style.zIndex=0);m[i].style.zIndex=++zz;m[i].classList.remove("on");void m[i].offsetWidth;m[i].classList.add("on");clearTimeout(role.t);role.t=setTimeout(()=>{for(const x of m)if(x!==m[i])x.classList.remove("on")},720)};
+$("am").onclick=e=>{const b=e.target.closest("button");if(b&&b.getAttribute("aria-pressed")!=="true")role(+b.dataset.i)};role(0);
 
 /* ---------- gallery drum ---------- */
 const S=[["03","缎面长裙，黑白海岸"],["12","黑纱刺绣，海边岩石"],["01","灰绿缎面落腰长裙，湖岸"],["02","黑色皮革套装，白桦林"],["11","刺绣外套与围巾，高原河谷"],["06","褶裥长裙，水池与松"],["10","扎染与流苏外套，木桩"],["04","针织长裙，林间光束"],["09","黑纱与刺绣腰封，草坡"],["08","灰绿缎面长裙，橄榄树"]];
@@ -271,13 +361,31 @@ new IntersectionObserver(e=>{const s=e[0].isIntersecting;if(s&&!seen){seen=true;
 addEventListener("resize",size);size();
 
 /* ---------- tutors ---------- */
-$("three").innerHTML=[["李德胜","釜山大学服装设计学博士","时装设计师、数字艺术创作者。韩国 ESG 服装设计大赛冠军，获汉帛奖、虎门杯、常熟杯等 20 余项大赛奖项。"],["范超","陸上無衣品牌创始人兼艺术总监","大浪杯、濮院杯、丝路长安三项金奖，30 余项设计大奖。"],["钟丽雯","现迹服装设计工作室主理人","第 26 届虎门杯国际青年设计大赛金奖，2026 大浪杯十佳设计师。"]].map(([n,a,b],i)=>`<article><button class="face" type="button" aria-label="翻看${n}的作品">${[0,1,2,3].map(j=>`<img src="img/p${i+1}${j}.jpg" loading="lazy" draggable="false" alt="${n}${j?"作品 "+j:"肖像"}" class="${j?"":"on"}">`).join("")}<span>${'<b class="on"></b><b></b><b></b><b></b>'}</span></button><h3>${n}</h3><p><b>${a}</b>${b}</p></article>`).join("");
+$("three").innerHTML=[["李德胜","釜山大学服装设计学博士","时装设计师、数字艺术创作者。韩国 ESG 服装设计大赛冠军，20 余项大赛奖项。",["10","11","12","13","14"],["韩国釜山大学助理讲师","北京服装设计师协会会员","中国服装设计师协会会员","广州拓肯数字科技有限公司创意总监","美图 KOOZEE 官方合作讲师","获汉帛奖、虎门杯、常熟杯、濮院杯、海峡杯等奖项"]],["范超","陸上無衣品牌创始人兼艺术总监","大浪杯、濮院杯、丝路长安三项金奖，30 余项设计大奖。",["20","21","22","23"],["无锡無我时尚设计工作室主理人","江苏省十佳服装设计师","国潮扶持计划签约设计师","真维斯休闲服饰设计大赛东部赛区金奖、总决赛银奖","虎门杯女装设计大赛铜奖"]],["钟丽雯","现迹服装设计工作室主理人","第 26 届虎门杯国际青年设计大赛金奖，2026 大浪杯十佳设计师。",["30","31","32","33"],["亚冬会服装设计大赛铜奖","上达杯银奖","专注女装设计、服装效果图与大赛系列设计"]]].map(([n,a,b,p,h])=>`<article><button class="face" type="button" aria-label="翻看${n}的作品">${p.map((j,k)=>`<img src="img/p${j}.jpg" loading="lazy" draggable="false" alt="${n}${k?"作品 "+k:"肖像"}" class="${k?"":"on"}">`).join("")}<span>${p.map((_,k)=>`<b class="${k?"":"on"}"></b>`).join("")}</span></button><h3>${n}</h3><p><b>${a}</b>${b}</p><details><summary>全部履历与奖项</summary><ul>${h.map(x=>`<li>${x}</li>`).join("")}</ul></details></article>`).join("");
 document.querySelectorAll(".face").forEach(f=>{const im=[...f.querySelectorAll("img")],b=[...f.querySelectorAll("b")];let at=0,moved=false;const set=n=>{at=n;im.forEach((m,i)=>m.classList.toggle("on",i===n));b.forEach((m,i)=>m.classList.toggle("on",i===n))};
- f.onpointermove=e=>{const r=f.getBoundingClientRect();if(e.pointerType==="mouse"||e.pressure){moved=true;set(clamp(Math.floor((e.clientX-r.left)/r.width*4),0,3))}};
- f.onpointerdown=()=>moved=false;f.onpointerleave=e=>e.pointerType==="mouse"&&set(0);f.onclick=()=>{if(!moved)set((at+1)%4)}});
+ f.onpointermove=e=>{const r=f.getBoundingClientRect();if(e.pointerType==="mouse"||e.pressure){moved=true;set(clamp(Math.floor((e.clientX-r.left)/r.width*im.length),0,im.length-1))}};
+ f.onpointerdown=()=>moved=false;f.onpointerleave=e=>e.pointerType==="mouse"&&set(0);f.onclick=()=>{if(!moved)set((at+1)%im.length)}});
 
-/* ---------- misc ---------- */
-const days=Math.ceil((Date.parse("2027-01-20T19:00:00+08:00")-Date.now())/864e5);$("left").textContent=days>0?`距开课还有 ${days} 天`:"";
+/* ---------- schools ---------- */
+const U0="北京服装学院,东华大学,中国美术学院,天津工业大学,浙江理工大学,江西服装学院,东北师范大学,上海工程技术大学,大连工业大学,深圳技术大学,天津师范大学,浙江传媒大学,四川师范大学,广州白云学院,福建师范大学,闽江学院,三明学院,闽南科技学院,塔里木大学".split(",");
+$("labels").innerHTML=U0.map(x=>`<li>${x}</li>`).join("");
+const pit=$("pit"),M=window.Matter;
+if(calm||!M)pit.classList.add("flat");else{
+ const {Engine,Bodies,Body,Composite}=M,en=Engine.create({enableSleeping:true}),li=[...$("labels").children];en.gravity.y=1;let bd=[],walls=[],vis2=false,grab=null,pw=0;
+ li.forEach(l=>l.style.visibility="hidden");
+ const wall=()=>{const w=pit.clientWidth,h=pit.clientHeight;Composite.remove(en.world,walls);walls=[Bodies.rectangle(w/2,h+50,w*3,100,{isStatic:true}),Bodies.rectangle(-50,h/2-900,100,h*2+2600,{isStatic:true}),Bodies.rectangle(w+50,h/2-900,100,h*2+2600,{isStatic:true})];Composite.add(en.world,walls);pw=w};
+ const start=()=>{wall();bd=li.map((l,i)=>{const w=l.offsetWidth,h=l.offsetHeight,b=Bodies.rectangle(w/2+Math.random()*Math.max(1,pw-w),-60-i*95,w,h,{restitution:.28,friction:.5,angle:(Math.random()-.5)*.9,chamfer:{radius:2}});l._b=b;l._w=w;l._h=h;l.style.visibility="visible";return b});Composite.add(en.world,bd)};
+ let lt=0;const tick=t=>{if(!vis2)return;requestAnimationFrame(tick);if(t-lt<14)return;lt=t;if(grab){const b=grab.b;M.Sleeping.set(b,false);Body.setVelocity(b,{x:clamp((grab.x-b.position.x)*.28,-38,38),y:clamp((grab.y-b.position.y)*.28,-38,38)})}Engine.update(en,16.6);li.forEach(l=>{const b=l._b;if(b)l.style.transform=`translate(${b.position.x-l._w/2}px,${b.position.y-l._h/2}px) rotate(${b.angle}rad)`})};
+ const pt=e=>{const r=pit.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};
+ pit.addEventListener("pointerdown",e=>{const l=e.target.closest("li");if(l&&l._b){grab={b:l._b,...pt(e)};bd.forEach(b=>M.Sleeping.set(b,false))}});
+ addEventListener("pointermove",e=>{if(grab)Object.assign(grab,pt(e))});for(const n of ["pointerup","pointercancel"])addEventListener(n,()=>grab=null);
+ new IntersectionObserver(e=>{const s=e[0].isIntersecting;if(s&&!vis2){vis2=true;if(!bd.length)start();requestAnimationFrame(tick)}else vis2=s},{threshold:.15}).observe(pit);
+ addEventListener("resize",()=>{if(bd.length&&Math.abs(pit.clientWidth-pw)>2){Composite.clear(en.world);walls=[];start()}});
+}
+
+/* ---------- label and misc ---------- */
+if(!calm)$("join").onpointermove=e=>{if(e.pointerType==="mouse"){const r=$("join").getBoundingClientRect();$("label").style.transform=`rotate(${((e.clientX-r.left)/r.width-.5)*-3}deg) rotateX(${((e.clientY-r.top)/r.height-.5)*5}deg)`}};
+const days=Math.ceil((Date.parse("2027-01-20T19:00:00+08:00")-Date.now())/864e5);$("left").textContent=days>0?`距开课还有 ${days} 天`:"咨询报名";
 $("wx").onclick=e=>copy(e.currentTarget,"LDSH557788");
 
 /* ---------- frosted glass ---------- */
