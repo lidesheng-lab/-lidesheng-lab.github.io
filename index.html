@@ -2,707 +2,691 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>李德胜 LI DESHENG — 数字面料 / Digital Fabric</title>
-<meta name="description" content="李德胜个人作品集：服装设计、实物秀场、AI 虚拟模特、AI 时尚影像与数字艺术。">
+<meta name="author" content="李德胜 Li Desheng">
+<title>李德胜 Li Desheng 作品集</title>
+<meta name="description" content="服装设计师李德胜的个人作品集：OFF GRAIN 互动系列、服装设计、实物秀场、AI 虚拟模特、时尚影像与数字艺术。">
 <link rel="canonical" href="https://lidesheng.art/">
 <link rel="image_src" href="https://lidesheng.art/archive-avatar-bw.jpg">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://lidesheng.art/">
-<meta property="og:title" content="李德胜 LI DESHENG — 数字面料 / Digital Fabric">
-<meta property="og:description" content="李德胜个人作品集：服装设计、实物秀场、AI 虚拟模特、AI 时尚影像与数字艺术。">
-<meta property="og:image" content="https://lidesheng.art/archive-avatar-bw.jpg">
-<meta property="og:image:secure_url" content="https://lidesheng.art/archive-avatar-bw.jpg">
-<meta property="og:image:type" content="image/jpeg">
-<meta property="og:image:width" content="933">
-<meta property="og:image:height" content="1400">
-<meta property="og:image:alt" content="李德胜黑白肖像">
+<meta property="og:type" content="website"><meta property="og:url" content="https://lidesheng.art/">
+<meta property="og:title" content="李德胜 Li Desheng 作品集"><meta property="og:description" content="服装设计师李德胜的个人作品集：OFF GRAIN 互动系列、服装设计、实物秀场、AI 虚拟模特、时尚影像与数字艺术。">
+<meta property="og:image" content="https://lidesheng.art/archive-avatar-bw.jpg"><meta property="og:image:width" content="933"><meta property="og:image:height" content="1400">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="李德胜 LI DESHENG — 数字面料 / Digital Fabric">
-<meta name="twitter:description" content="李德胜个人作品集：服装设计、实物秀场、AI 虚拟模特、AI 时尚影像与数字艺术。">
-<meta name="twitter:image" content="https://lidesheng.art/archive-avatar-bw.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600&family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@400;600&display=swap" rel="stylesheet">
+<meta name="claude:search" content="Portfolio website of fashion designer and digital artist Li Desheng: the interactive OFF GRAIN collection, ninety works in five series, eleven films, research, exhibitions and press. Visitors tilt the fabric grain, open works full size, drag looks into motion and switch between Chinese, English and Korean. Pale studio, shirting stripes, black and deep red. Also: 李德胜 作品集, fashion lookbook, 포트폴리오.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
-/*
-VOICE  : 白色摄影棚的安静与手感 —— 像 CLO3D 里刚模拟出的一块布。
-IDEA   : 作品是面料：挂在杆上随风飘、可以抓住拉扯；往下滚动，布滑落，换下一件。
-PICTURE: 首页一块实时物理模拟的布（WebGL），印着作品，背后是巨大的姓名。
-COLOUR : 摄影棚灰白 #efeeea / 墨黑 #151514 / 缝线红 #b5301f 只做点缀。
-TYPE   : Instrument Serif（大标题）+ Inter Tight + Noto Sans SC / Noto Serif SC。
-*/
-:root{--bg:#efeeea;--bg2:#e6e5e0;--ink:#151514;--dim:#6d6c67;--line:rgba(21,21,20,.14);--red:#b5301f;
---serif:"Instrument Serif","Noto Serif SC",Georgia,serif;--sans:"Inter Tight","Noto Sans SC",system-ui,sans-serif;--cn:"Noto Sans SC",system-ui,sans-serif;--cns:"Noto Serif SC",serif;
---out:cubic-bezier(.16,1,.3,1);--ease:cubic-bezier(.77,0,.18,1);--pad:max(4.5vw,16px)}
-*{box-sizing:border-box;min-width:0;margin:0;padding:0}
-html{scroll-padding-top:70px;overflow-x:clip}
-body{background:var(--bg);color:var(--ink);font:16px/1.65 var(--cn);overflow-x:clip;-webkit-font-smoothing:antialiased}
-body.loading,body.lock{overflow:hidden}
+@font-face{font-family:Bodoni;src:url(assets/bodoni.woff2) format("woff2");font-weight:400 900;font-display:swap}
+/* 主要颜色：想换色只改这里 */
+:root{color-scheme:light;--studio:#e6e7ec;--ink:#121216;--stripe:#6f8fcf;--shirt:#dfe7f7;--char:#29282d;--red:#8d1418;--fog:#cfcfd3;--g:12deg;--sans:"PingFang SC","HarmonyOS Sans SC","Noto Sans CJK SC","Noto Sans SC","Microsoft YaHei",sans-serif}
+:root:lang(en){--sans:"Helvetica Neue",Helvetica,Arial,"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+:root:lang(ko){--sans:"Apple SD Gothic Neo","Noto Sans CJK KR","Noto Sans KR","Malgun Gothic","PingFang SC",sans-serif}
+:lang(ko){word-break:keep-all}:root:lang(en) body{line-height:1.6}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:56px}
+body{margin:0;background:var(--studio);color:var(--ink);font:16px/1.75 var(--sans);overflow-x:clip}
 img,video{display:block;max-width:100%}
-a{color:inherit;text-decoration:none}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-::selection{background:var(--ink);color:var(--bg)}
-:focus-visible{outline:2px solid var(--red);outline-offset:3px}
-.has-cursor,.has-cursor *{cursor:none!important}
-.en{font:400 13px/1.45 var(--sans);color:var(--dim)}
+h1,h2,h3,p,dl,dd,figure,ul{margin:0;padding:0}
+h2{font-size:clamp(30px,4.4vw,52px);line-height:1.2;font-weight:600;text-wrap:balance}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:44px}
+:focus-visible{outline:3px solid var(--stripe);outline-offset:3px}
+.grain{background-image:repeating-linear-gradient(calc(90deg + var(--g)),var(--stripe) 0 3px,transparent 3px 10px)}
 
-/* loader */
-#loader{position:fixed;inset:0;z-index:300;background:var(--bg);display:grid;place-items:center;transition:opacity .9s,visibility .9s}
-#loader.out{opacity:0;visibility:hidden;pointer-events:none}
-#loader .thr{width:min(420px,70vw);text-align:center}
-#loader b{font:italic 400 clamp(64px,12vw,140px)/1 var(--serif)}
-#loader svg{width:100%;height:24px;margin-top:10px;overflow:visible}
-#loader path{fill:none;stroke:var(--ink);stroke-width:1.2;stroke-dasharray:6 5}
-#loader .needle{transition:transform .2s}
-#loader p{font-size:13px;color:var(--dim);margin-top:8px}
+nav{position:fixed;z-index:20;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 max(3vw,16px);height:56px;color:#fff;mix-blend-mode:difference}
+nav a{text-decoration:none;font-size:15px;padding:10px 0}
+nav a:hover{text-decoration:underline;text-underline-offset:6px}
+#lang{display:flex;margin-left:auto}#lang button{font-size:14px;padding:0 9px;opacity:.65}#lang button[aria-pressed=true]{opacity:1;text-decoration:underline;text-underline-offset:6px}nav div{order:1}
+nav svg{height:20px;width:auto;display:block;fill:currentColor}
+nav div{display:flex;gap:clamp(14px,2.4vw,36px)}
 
-/* cursor：差值混合，在深浅背景上都可见 */
-#cur{position:fixed;left:0;top:0;z-index:280;pointer-events:none;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#fff;mix-blend-mode:difference;transition:width .45s var(--out),height .45s var(--out),margin .45s var(--out);display:grid;place-items:center}
-#cur span{font:500 11px/1 var(--cn);color:#000;opacity:0;transition:opacity .3s;white-space:nowrap}
-#cur.big{width:74px;height:74px;margin:-37px 0 0 -37px}#cur.big span{opacity:1}
-@media (hover:none){#cur{display:none}}
+/* 首屏 */
+#top{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:#fff;isolation:isolate}
+#top .mark{position:absolute;left:3vw;right:3vw;top:50%;width:94vw;transform:translateY(-62%)}
+#top video{position:absolute;left:50%;bottom:0;height:100%;aspect-ratio:3/4;max-width:none;transform:translateX(-50%);object-fit:cover;mix-blend-mode:multiply;-webkit-mask:linear-gradient(90deg,transparent,#000 14% 86%,transparent);mask:linear-gradient(90deg,transparent,#000 14% 86%,transparent)}
+#top::after{content:"";position:absolute;inset:0;background:var(--studio);mix-blend-mode:multiply;pointer-events:none}
+.tilt{position:absolute;z-index:2;left:max(3vw,16px);right:max(3vw,16px);bottom:22px;display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+.tilt p{font-size:15px;line-height:1.6}
+.tilt label{display:grid;width:min(300px,48vw);font-size:14px}
+.tilt output{font:500 32px/1 Bodoni,serif}
 
-/* header */
-header{position:fixed;inset:0 0 auto;z-index:120;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px var(--pad);transition:background .5s,box-shadow .5s}
-header.solid{background:rgba(239,238,234,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line)}
-.logo{font:italic 400 26px/1 var(--serif)}
-.logo small{font:400 13px var(--cn);color:var(--dim);margin-left:10px}
-nav{display:flex;gap:clamp(16px,3vw,40px);font-size:15px}
-nav a{position:relative;padding:10px 0}
-nav a::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:right;transition:transform .5s var(--out)}
-nav a:hover::after,nav a.on::after{transform:scaleX(1);transform-origin:left}
-#sound{display:flex;align-items:center;gap:8px;font-size:13px;min-height:44px;color:var(--dim)}
-#sound i{display:flex;gap:2px;align-items:flex-end;height:13px}#sound i b{width:2px;height:3px;background:currentColor}
-#sound.on{color:var(--ink)}#sound.on i b{animation:eq .9s ease-in-out infinite alternate}#sound.on i b:nth-child(2){animation-delay:-.3s}#sound.on i b:nth-child(3){animation-delay:-.6s}
-@keyframes eq{from{height:3px}to{height:13px}}
-@media(max-width:700px){.logo small,#sound span{display:none}nav{gap:14px;font-size:14px}}
+/* 滑杆画成纸样上的布纹箭头 */
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:linear-gradient(currentColor,currentColor) center/100% 1.5px no-repeat;cursor:ew-resize;color:inherit;touch-action:pan-y}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:44px;height:22px;background:currentColor;clip-path:polygon(0 50%,30% 0,30% 38%,70% 38%,70% 0,100% 50%,70% 100%,70% 62%,30% 62%,30% 100%)}
+input[type=range]::-moz-range-thumb{width:44px;height:22px;border:0;border-radius:0;background:currentColor;clip-path:polygon(0 50%,30% 0,30% 38%,70% 38%,70% 0,100% 50%,70% 100%,70% 62%,30% 62%,30% 100%)}
 
-/* hero: 摄影棚 + 布 */
-.hero{position:relative;height:100svh;min-height:560px}
-.stick{position:relative;height:100%;overflow:hidden;background:radial-gradient(ellipse 70% 60% at 50% 38%,#f9f8f5 0%,#efeeea 55%,#e2e1dc 100%)}
-.stick::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(transparent,rgba(0,0,0,.035));pointer-events:none}
-.bigname{position:absolute;left:0;right:0;top:50%;transform:translateY(-58%);text-align:center;font:italic 400 clamp(110px,21vw,400px)/.8 var(--serif);letter-spacing:-.035em;color:#dcdad4;white-space:nowrap;pointer-events:none;user-select:none}
-.bigname span{display:block;opacity:0;transform:translateY(30px);transition:opacity 1.4s var(--out),transform 1.4s var(--out)}
-.ready .bigname span{opacity:1;transform:none}
-#shadow,#cloth,#fx{position:absolute;inset:0;width:100%;height:100%;display:block}
-#shadow{filter:blur(6px);opacity:.9}
-#cloth{touch-action:pan-y}
-.hud{position:absolute;left:var(--pad);right:var(--pad);bottom:28px;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:end;gap:20px;font-size:14px;pointer-events:none;opacity:0;transition:opacity 1s .6s}
-.ready .hud{opacity:1}
-.hud>*{pointer-events:auto}
-.who b{display:block;font:500 clamp(22px,2.2vw,30px)/1.2 var(--cns);letter-spacing:.12em}
-.now{text-align:center}
-.now .k{font:italic 400 22px var(--serif)}
-.now b{display:block;font:500 15px var(--cn)}
-.dots{display:flex;justify-content:center;gap:8px;margin-top:10px}
-.dots button{width:30px;height:24px;position:relative}
-.dots button::after{content:"";position:absolute;left:4px;right:4px;top:11px;height:2px;background:var(--line);transition:background .4s}
-.dots button.on::after{background:var(--line)}
-.dots button i{position:absolute;left:4px;right:4px;top:11px;height:2px;background:var(--ink);transform:scaleX(0);transform-origin:left;z-index:1}
-.dots button.on i{transform:scaleX(var(--p,0))}
-.dots button.done i{transform:scaleX(1)}
-@media(max-width:760px){.who .en{display:none}.hud{grid-template-columns:1fr;text-align:left;bottom:18px;gap:8px}.now{text-align:left}.dots{justify-content:flex-start}.bigname{top:42%}}
+/* 滚动转身 */
+#idea{height:260vh;position:relative}
+#idea .pin{position:sticky;top:0;height:100vh;height:100svh;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:100%;overflow:hidden}
+#idea video{height:100%;aspect-ratio:3/4;object-fit:cover;max-width:58vw}
+#idea .txt{position:relative;padding:80px max(3vw,16px) 40px;display:flex;flex-direction:column;justify-content:flex-end;gap:22px}
+#idea .txt p{max-width:32em;font-size:17px}
+#idea .txt .grain{position:absolute;inset:0 0 auto;height:38%;opacity:.9}
 
-/* section heads */
-.band{position:relative;padding:clamp(56px,6vw,96px) var(--pad)}
-.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:clamp(24px,3vw,44px)}
-.head h2{font:italic 400 clamp(44px,5.6vw,92px)/.9 var(--serif);letter-spacing:-.02em}
-.head h2 small{display:block;font:400 clamp(14px,1.2vw,16px)/1.4 var(--cns);font-style:normal;letter-spacing:.3em;color:var(--dim);margin-top:10px}
-.head p{max-width:330px;color:var(--dim);font-size:14.5px}
-.rv{opacity:0;transform:translateY(40px);transition:opacity 1.1s var(--out),transform 1.1s var(--out)}
-.rv.in{opacity:1;transform:none}
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 22px;border-radius:99px;border:1px solid var(--ink);font:500 15px var(--cn);transition:background .4s,color .4s}
-.btn:hover{background:var(--ink);color:var(--bg)}
-.btn i{font-style:normal;transition:transform .5s var(--out)}.btn:hover i{transform:translateX(4px)}
+/* 造型 */
+.look{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.55fr) minmax(0,.95fr);background:var(--char);color:#f1f0f2}
+.look:nth-of-type(even){grid-template-columns:minmax(0,.95fr) minmax(0,.55fr) minmax(0,1.25fr)}
+.look:nth-of-type(even) .stage{order:3}.look:nth-of-type(even) .red{order:2}
+.stage{position:relative;aspect-ratio:7/10;max-height:1200px;width:100%;overflow:hidden;background:#dfe0e6;color:var(--ink);cursor:ew-resize;touch-action:pan-y}
+.stage img,.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;pointer-events:none}
+.stage video{opacity:0}
+.stage.on video{opacity:1}
+.stage label{position:absolute;left:20px;right:20px;bottom:10px;font-size:14px;display:grid}
+.red{position:relative;overflow:hidden}
+.red img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.info{padding:clamp(24px,3vw,52px);display:flex;flex-direction:column;justify-content:space-between;gap:36px}
+.info h3{font:500 clamp(60px,8vw,124px)/.9 Bodoni,serif}
+.info h3 span{display:block;font:600 clamp(22px,2vw,28px)/1.4 var(--sans);margin-top:18px;text-wrap:balance}
+.info li{list-style:none;border-top:1px solid #ffffff38;padding:10px 0}
+.a{background:var(--shirt);color:var(--ink)}.b{background:var(--ink)}.c{background:var(--red)}
+.a li{border-color:#12121633}
 
-/* 衣架：精选 */
-.rail{position:relative;padding-top:26px;margin-bottom:clamp(30px,3.6vw,56px)}
-.rail::before{content:"";position:absolute;left:calc(-1*var(--pad));right:calc(-1*var(--pad));top:20px;height:6px;border-radius:6px;background:linear-gradient(#fafafa,#b9b8b3 55%,#8e8d88);box-shadow:0 6px 10px -4px rgba(0,0,0,.25)}
-.rack{position:relative;display:flex;gap:clamp(14px,1.6vw,24px);align-items:flex-start;overflow-x:auto;scrollbar-width:none;padding:30px var(--pad) 14px;margin:-30px calc(-1*var(--pad)) 0;cursor:grab;user-select:none}
-.rack::-webkit-scrollbar{display:none}
-.rack.dragging{cursor:grabbing}
-.hang{flex:none;width:clamp(150px,12vw,210px);position:relative;transform-origin:50% -14px;will-change:transform}
-.hang.w{width:clamp(190px,15vw,262px)}
-.hang .hook{display:block;width:30px;height:30px;margin:-24px auto 0;overflow:visible}
-.hang .hook path{fill:none;stroke:#6f6e69;stroke-width:2.2;stroke-linecap:round}
-.hang .pic{display:block;width:100%;position:relative;background:#dddbd5;box-shadow:0 22px 30px -18px rgba(0,0,0,.35);margin-top:-4px}
-.hang .pic::before{content:"";position:absolute;left:50%;top:-2px;width:34%;height:10px;transform:translateX(-50%);background:linear-gradient(#ccc,#8f8e89);border-radius:2px;z-index:2}
-.hang img{width:100%;aspect-ratio:3/4;object-fit:cover;pointer-events:none}
-.rail-hint{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:4px}
-.rail-hint span{font-size:13px;color:var(--dim)}
-.hang .tag{display:flex;gap:8px;margin-top:8px;font-size:13px;line-height:1.35}
-.hang .tag i{font:italic 400 17px/1 var(--serif);color:var(--red)}
-.hang .tag b{font-weight:500;display:block}
-.all-cta{display:flex;align-items:center;justify-content:center;gap:20px;flex-wrap:wrap}
-.all-cta span{color:var(--dim);font-size:14px}
-@media(max-width:900px){.rack{scroll-snap-type:x mandatory}.hang,.hang.w{width:44vw;scroll-snap-align:start}}
+/* 局部 */
+#detail h2,#looks h2{padding:clamp(56px,8vw,110px) max(3vw,16px) 28px}
+.strip{display:flex;height:min(78vh,760px)}
+.strip button{flex:1;position:relative;overflow:hidden;padding:0;text-align:left;transition:flex-grow .6s cubic-bezier(.2,.8,.2,1);color:#fff}
+.strip button[aria-expanded=true]{flex-grow:3.4}
+.strip img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.strip span{position:absolute;left:0;bottom:0;background:var(--ink);padding:8px 14px;font-size:15px;max-width:100%}
+.strip b{font-weight:400}.strip small{display:none;font-size:14px;color:#d5d5da}
+.strip [aria-expanded=true] small{display:block}
+.strip button:focus-visible{outline-offset:-4px}
 
-/* films：放映间 */
-.films{background:#141413;color:#efeeea}
-.films .head p,.films .en{color:#9d9b95}
-.films .head h2 small{color:#a8a6a0}
-.cinema{position:relative}
-.scr{position:relative;height:min(52vh,42vw);min-height:280px;background:radial-gradient(ellipse 55% 60% at 50% 46%,rgba(255,248,232,.09),transparent 70%)}
-.scr canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-#scrC{touch-action:pan-y}
-.scr video{position:absolute;left:5%;top:6%;width:90%;height:84%;object-fit:contain;display:none;background:#000}
-.scr.flat video{display:block}.scr.flat canvas{display:none}
-.scap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center;margin:4px 0 18px;padding-top:12px;border-top:1px solid rgba(239,238,234,.16)}
-.scap .k{font:italic 400 30px/1 var(--serif);color:#efeeea}
-.scap b{display:block;font:500 clamp(17px,1.6vw,21px)/1.35 var(--cn)}
-.btn.lt{border-color:#efeeea;color:#efeeea}.btn.lt:hover{background:#efeeea;color:#141413}
-.fstrip{display:flex;overflow-x:auto;scrollbar-width:none;background:#0b0b0a;margin:0 calc(-1*var(--pad));padding:0 var(--pad);user-select:none}
-.fstrip::-webkit-scrollbar{display:none}
-.fstrip button{flex:none;width:clamp(150px,13vw,210px);padding:20px 6px;position:relative;text-align:left;background:#0b0b0a;color:#cfcdc7}
-.fstrip button::before,.fstrip button::after{content:"";position:absolute;left:0;right:0;height:9px;background:repeating-linear-gradient(90deg,transparent 0 7px,#34332f 7px 17px,transparent 17px 24px)}
-.fstrip button::before{top:8px}.fstrip button::after{bottom:8px}
-.fstrip .im{position:relative;aspect-ratio:16/10;background:#222;overflow:hidden;outline:2px solid transparent;outline-offset:-2px;transition:outline-color .3s}
-.fstrip img{width:100%;height:100%;object-fit:cover;opacity:.5;transition:opacity .4s,transform .8s var(--out);pointer-events:none}
-.fstrip button:hover img{opacity:.9}
-.fstrip button.on img{opacity:1}.fstrip button.on .im{outline-color:var(--red)}
-.fstrip .t{display:flex;justify-content:space-between;gap:8px;margin-top:8px;font-size:12.5px;line-height:1.35}
-.fstrip .t i{font:italic 400 15px var(--serif);color:var(--red);margin-right:6px}
-.fstrip .t time{font:500 11.5px var(--sans);color:#8e8c86}
-.strip-n{margin-top:10px;font-size:13px;color:#8e8c86}
-@media(max-width:760px){.scr{height:62vw}.scap{grid-template-columns:1fr auto}.scap .k{display:none}}
+/* 精华短片 */
+#film{background:var(--ink);color:#f1f0f2;margin-top:clamp(56px,8vw,110px)}
+.reel{display:grid;grid-template-columns:auto minmax(0,1fr);}
+.screen{position:relative;height:clamp(520px,calc(100vh - 112px),980px);aspect-ratio:3/4;padding:0;overflow:hidden}
+.screen video{width:100%;height:100%;object-fit:cover}
+.side{padding:clamp(28px,4vw,64px);display:flex;flex-direction:column;justify-content:space-between;gap:28px}
+.side ul{list-style:none}
+.side li button{width:100%;text-align:left;font-size:clamp(20px,2.3vw,32px);line-height:1.3;padding:8px 0;color:#8b8b95;transition:color .2s,padding .3s}
+.side li button:hover{color:#fff}
+.side li .now{color:#fff;padding-left:26px;font-weight:600}
+.ctl{display:flex;gap:12px;flex-wrap:wrap}
+.ctl button{border:1.5px solid;padding:0 20px}
+.ctl button:hover{background:#fff;color:var(--ink)}
+.time{position:relative;display:flex;height:112px;touch-action:pan-y;cursor:ew-resize;user-select:none}
+.time i{background:center/cover;display:block;border-right:2px solid var(--ink);opacity:.55}
+.time i.now{opacity:1}
+.time b{position:absolute;top:0;bottom:0;width:3px;background:#fff;left:0;pointer-events:none}
+.time input{position:absolute;inset:0;height:100%;opacity:0}
+.time:focus-within{outline:3px solid var(--stripe)}
 
-/* about: 吊牌 */
-.about{display:block}
-.tc{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(30px,4vw,64px);align-items:start}
-.tc .press{margin-top:0}.tc .press .ph{margin-top:0}
-.portrait{position:relative;aspect-ratio:4/5;background:#d9d7d1;overflow:hidden}
-.portrait img{width:100%;height:100%;object-fit:cover;filter:grayscale(1)}
-.tagcard{position:relative;background:#fbfaf7;padding:52px clamp(22px,3vw,44px) 22px;border-radius:14px 14px 4px 4px;box-shadow:0 30px 60px -30px rgba(0,0,0,.28);transform-origin:50% -60px}
-.tagcard::before{content:"";position:absolute;left:50%;top:22px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--bg);box-shadow:inset 0 1px 3px rgba(0,0,0,.3)}
-.tagcard .str{position:absolute;left:50%;bottom:calc(100% - 30px);width:2px;height:80px;margin-left:-1px;background:var(--red);border-radius:2px}
-.lead{font:400 clamp(19px,1.8vw,25px)/1.5 var(--cns)}
-.dets{margin-top:8px}
-#about{padding-bottom:clamp(40px,4vw,64px)}
-#about .head{margin-bottom:clamp(24px,3vw,40px)}
-.roles{margin-top:18px;color:var(--dim);font-size:14.5px}
-.hl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:22px 0 4px;border-top:1px solid var(--line)}
-.hl div{padding:18px 16px 18px 0}
-.hl div+div{padding-left:16px;border-left:1px solid var(--line)}
-.hl i{font:italic 400 20px var(--serif);color:var(--red)}
-.hl b{display:block;font:500 15.5px/1.45 var(--cn);margin:6px 0}
-.press{margin:6px 0 22px}
-.press .ph{font:500 13px var(--cn);color:var(--dim);margin:18px 0 6px}
-.pl{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:12px 0;border-top:1px solid var(--line);font-size:15px;transition:color .3s,padding .4s var(--out)}
-.pl:hover{color:var(--red);padding-left:8px}
-.pl .en{white-space:nowrap;color:inherit;opacity:.75}
-.yt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
-.yt button{position:relative;display:block;text-align:left;font-size:13.5px;line-height:1.4}
-.yt .im{position:relative;aspect-ratio:16/9;overflow:hidden;background:#d9d7d1;margin-bottom:8px}
-.yt img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--out)}
-.yt button:hover img{transform:scale(1.05)}
-.yt .im::after{content:"▶";position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:rgba(251,250,247,.92);display:grid;place-items:center;font-size:13px;color:var(--ink)}
-a.hlink{display:block;transition:color .3s}a.hlink:hover b{color:var(--red)}
-a.hlink .en::after{content:" ↗"}
-.doi{color:var(--red);margin-left:8px;white-space:nowrap}.doi:hover{text-decoration:underline}
-#lb iframe{width:min(1100px,92vw);aspect-ratio:16/9;max-height:calc(100svh - 160px);border:0;background:#000}
-#lbo{font-size:13px;color:var(--dim)}#lbo:hover{color:var(--ink)}
-@media(max-width:600px){.yt{grid-template-columns:1fr}}
-details{border-top:1px solid var(--line)}
-summary{list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:48px;font:500 16px var(--cn);cursor:pointer}
-summary::-webkit-details-marker{display:none}
-summary i{font-style:normal;font-size:20px;transition:transform .4s var(--out)}
-details[open] summary i{transform:rotate(45deg)}
-.dl{padding-bottom:18px}
-.dl p{display:grid;grid-template-columns:58px minmax(0,1fr);gap:12px;padding:7px 0;font-size:14.5px}
-.dl p>span:first-child{font:italic 400 17px var(--serif);color:var(--dim)}
-.dl em{display:block;font-style:normal;font-size:13px;color:var(--dim)}
-@media(max-width:860px){.tc{grid-template-columns:1fr}.hl{grid-template-columns:1fr}.hl div+div{padding-left:0;border-left:0;border-top:1px solid var(--line)}}
+/* 结尾 */
+.finale,#end{background:#070606;color:var(--fog)}
+.finale figure{position:relative;padding-top:clamp(120px,18.5vw,340px);background:#39383d}
+.finale .mark{position:absolute;z-index:1;left:50%;top:clamp(44px,5vw,80px);width:min(52vw,760px);transform:translateX(-50%);fill:#c9c9cb}
+.finale figcaption{position:absolute;z-index:1;top:clamp(98px,15.5vw,235px);left:16px;right:16px;text-align:center;font-size:clamp(14px,1.4vw,20px)}
+.finale .wide{overflow-x:auto;-webkit-mask:linear-gradient(transparent,#000 4.5%);mask:linear-gradient(transparent,#000 4.5%)}
+.finale .wide img{width:100%;max-width:none}
+#about{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);padding:clamp(56px,7vw,110px) max(3vw,16px) 0;align-items:start}
+#about img{width:100%;aspect-ratio:4/5;object-fit:cover}
+#about h2{color:#fff}#about h2 b{font-weight:600;display:block}#about h2 span{display:block;font:500 clamp(24px,2.6vw,36px)/1.3 Bodoni,serif}
+#about h3{font-size:22px;line-height:1.4;color:#fff;margin-bottom:12px}
+#about .lead{font-size:20px;color:#fff;margin:20px 0 10px}
+#about ul{margin-top:20px}#about .hon ul{margin:0}#about li{list-style:none;border-top:1px solid #ffffff30;padding:10px 0}
+footer button{user-select:text;-webkit-user-select:text;padding:0;text-align:left;text-decoration:underline}
+footer{display:grid;grid-template-columns:minmax(0,1.2fr) repeat(3,minmax(0,1fr));gap:32px;padding:clamp(48px,6vw,90px) max(3vw,16px) 40px}
+footer h2{color:#fff}
+footer dt{font-size:14px;color:#a5a5ac}footer dd{font-size:18px;margin-bottom:16px;overflow-wrap:anywhere}
+footer a{display:inline-block;padding:8px 0}
 
-/* contact：紧凑 */
-.contact{display:grid;grid-template-columns:clamp(96px,8vw,128px) minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,48px);align-items:end;padding:clamp(40px,4.5vw,64px) var(--pad) 22px;border-top:1px solid var(--line)}
-.me{align-self:end}
-.me img{width:100%;aspect-ratio:4/5;object-fit:cover;filter:grayscale(1);background:#d9d7d1}
-.me figcaption{margin-top:8px;font-size:12.5px;color:var(--dim)}
-.contact h2{font:italic 400 clamp(34px,3.8vw,58px)/.95 var(--serif);letter-spacing:-.02em}
-.contact h2+p{margin-top:14px;font-size:14.5px;color:var(--dim)}
-.clist{display:grid}
-.clist div{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;align-items:baseline;padding:6px 0;border-top:1px solid var(--line)}
-.clist small{font-size:12.5px;color:var(--dim)}
-.clist a,.clist button{font:italic 400 clamp(19px,1.6vw,23px)/1.25 var(--serif);text-align:left;min-height:40px;overflow-wrap:anywhere;transition:color .3s}
-.clist a:hover,.clist button:hover{color:var(--red)}
-.foot{grid-column:1/-1;display:flex;justify-content:space-between;gap:16px;padding-top:16px;margin-top:6px;border-top:1px solid var(--line);font-size:12.5px;color:var(--dim)}
-@media(max-width:860px){.contact{grid-template-columns:96px minmax(0,1fr);gap:22px 18px}.contact h2{font-size:clamp(28px,8.4vw,44px)}.clist{grid-column:1/-1}.clist a,.clist button{font-size:20px}}
+@media(max-width:820px){
+ #idea .pin{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}
+ #idea .txt{order:2;padding:20px 16px 24px;gap:12px;justify-content:flex-start}
+ #idea .txt .grain{display:none}
+ #idea .txt p{font-size:16px;line-height:1.6}
+ #idea video{height:62vh;width:100%;max-width:none;object-position:50% 25%}
+ .look,.look:nth-of-type(even){grid-template-columns:minmax(0,.7fr) minmax(0,1fr)}
+ .look .stage,.look:nth-of-type(even) .stage{grid-column:1/-1;order:0;aspect-ratio:3/4}
+ .red{min-height:340px}.look:nth-of-type(even) .info{order:3}
+ .info{padding:22px 16px}
+ .strip{flex-direction:column;height:1080px}
+ .reel{grid-template-columns:1fr}.screen{height:auto;width:100%}
+ .side li button{font-size:19px;padding:4px 0}
+ .time{height:84px}
+ .finale .wide img{width:900px}
+ footer{grid-template-columns:1fr;gap:12px}#about{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}.hon{grid-column:1/-1}
+}
+@media(max-width:560px){.finale .mark{top:104px;width:74vw}.finale figcaption{top:182px}.finale figure{padding-top:232px}nav{transition:transform .3s}nav.up:not(:focus-within){transform:translateY(-100%)}#about{grid-template-columns:1fr}#top .mark{top:36%}#top video{height:auto;width:118%;bottom:9%}html{scroll-padding-top:92px}nav{flex-wrap:wrap;height:auto;gap:0 12px;padding-top:4px}nav svg{height:15px}nav div{width:100%;justify-content:space-between}nav a{font-size:14px;padding:8px 0}#lang{margin-right:-9px}#looks h2,#detail h2{padding-top:100px}.tilt p{display:none}.tilt label{width:100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 
-/* all works */
-#all{position:fixed;inset:0;z-index:150;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;transform:translateY(100%);visibility:hidden;transition:transform .9s var(--ease),visibility 0s .9s}
-#all.on{transform:none;visibility:visible;transition:transform .9s var(--ease)}
-.all-top{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px var(--pad);background:rgba(239,238,234,.94);backdrop-filter:blur(10px)}
-.all-top h3{font:italic 400 clamp(32px,3.4vw,50px)/1 var(--serif)}
-.filters{display:flex;gap:8px;padding:6px var(--pad) 22px;overflow-x:auto;scrollbar-width:none}
-.chip{flex:none;min-height:42px;padding:0 16px;border:1px solid var(--line);border-radius:99px;font-size:14px;display:inline-flex;align-items:center;gap:8px;transition:background .3s,color .3s,border-color .3s}
-.chip sup{font:500 11px var(--sans);opacity:.6;top:0}
-.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.grid{columns:4 230px;column-gap:16px;padding:0 var(--pad) 80px}
-.card{break-inside:avoid;margin-bottom:18px;opacity:0;transform:translateY(24px);transition:opacity .7s var(--out),transform .7s var(--out)}
-.card.in{opacity:1;transform:none}.card.hide{display:none}
-.card button{display:block;width:100%;text-align:left;background:#dddbd5;overflow:hidden}
-.card img{width:100%;height:auto;min-height:100px;transition:transform 1s var(--out)}
-.card:hover img{transform:scale(1.04)}
-.card figcaption{padding-top:8px;font-size:13.5px}
-
-/* lightbox */
-#lb{position:fixed;inset:0;z-index:200;background:rgba(239,238,234,.98);display:grid;grid-template-rows:auto 1fr auto;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
-#lb.on{opacity:1;visibility:visible}
-#lb .top,#lb .bot{display:flex;justify-content:space-between;align-items:center;padding:16px var(--pad);gap:16px}
-#lb .stage2{position:relative;display:grid;place-items:center;overflow:hidden;padding:0 76px}
-#lb img,#lb video{max-height:calc(100svh - 150px);max-width:100%;object-fit:contain;transition:opacity .35s,transform .6s var(--out);box-shadow:0 30px 60px -30px rgba(0,0,0,.35)}
-#lb img.sw{opacity:0;transform:translateY(14px)}
-#lb .nav{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border:1px solid var(--ink);border-radius:50%;display:grid;place-items:center;font-size:18px;transition:background .3s,color .3s}
-#lb .nav:hover{background:var(--ink);color:var(--bg)}
-#lb .pv{left:max(2vw,10px)}#lb .nx{right:max(2vw,10px)}
-#lb .cnt{font:italic 400 24px var(--serif)}
-#lb .lt b{font:500 16px var(--cn);display:block}
-#lb.vid .nav,#lb.vid .cnt{display:none}
-@media(max-width:600px){#lb .stage2{padding:0 8px}#lb .nav{top:auto;bottom:-4px;transform:none;width:46px;height:46px}}
-@media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important;animation:none!important}}
+/* ===== 作品集首页 ===== */
+[hidden]{display:none!important}
+.word{font:600 clamp(20px,1.7vw,24px)/1 Bodoni,serif;white-space:nowrap}
+#home{height:100vh;height:100svh;min-height:600px;display:flex;flex-direction:column;overflow:hidden;padding-top:64px}
+#home h1{margin:0;padding:0 3vw;font:700 14.4vw/.98 Bodoni,serif;white-space:nowrap;color:transparent;background:repeating-linear-gradient(calc(90deg + var(--g)),#5677bd 0 .42vw,#fff .42vw .56vw);-webkit-background-clip:text;background-clip:text}
+#home .role{display:flex;justify-content:space-between;align-items:end;gap:24px;padding:4px max(3vw,16px) 18px;font-size:17px}
+#home .role label{display:grid;width:min(280px,46vw);font-size:14px}
+#home .role output{font:500 26px/1 Bodoni,serif}
+.slats{flex:1;position:relative;overflow:hidden;min-height:0}
+.slats div{position:absolute;inset:0 -170px;display:flex;gap:5px}
+.slats button{flex:1;overflow:hidden;padding:0;height:100%;transform:skewX(calc(var(--g)*-.55));transition:flex-grow .5s cubic-bezier(.2,.8,.2,1)}
+.slats button:hover,.slats button:focus-visible{flex-grow:2.1}
+.slats img{height:100%;width:420px;max-width:none;object-fit:cover;object-position:50% 12%;margin-left:50%;transform:translateX(-50%) skewX(calc(var(--g)*.55)) scale(1.02)}
+.lead-in{display:block;width:100%;padding:0;position:relative;background:#39383d;color:#fff;text-align:left;text-decoration:none;overflow:hidden}
+.lead-in img{width:100%;height:min(92vh,64vw);min-height:460px;object-fit:cover;object-position:50% 30%;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.lead-in:hover img{transform:scale(1.025)}
+.lead-in .cap{position:absolute;inset:auto 0 0;padding:120px max(3vw,16px) 34px;display:flex;justify-content:space-between;align-items:end;gap:28px;background:linear-gradient(transparent,#070606 78%)}
+.lead-in svg{width:min(46vw,620px);fill:#fff;display:block}
+.lead-in p{font-size:17px;margin-top:14px}
+.go{display:inline-block;border:1.5px solid;padding:10px 22px;white-space:nowrap}
+.lead-in:hover .go,.go:hover{background:#fff;color:var(--ink)}
+.set{padding-bottom:0}.set header{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:clamp(56px,7vw,100px) max(3vw,16px) 24px}
+.set header p{font:500 clamp(30px,4.4vw,52px)/1.2 Bodoni,serif}
+.set.ink,.set.night{background:var(--ink);color:#f1f0f2}.set.night{background:#070606}.set.wine{background:var(--red);color:#fff}
+.strip.many button{flex-grow:1}.strip.many button[aria-expanded=true]{flex-grow:5}
+.strip.many span{opacity:0;transition:opacity .3s;white-space:nowrap}.strip.many [aria-expanded=true] span{opacity:1}
+.strip.many img{object-position:50% 22%}
+.wall{display:flex;flex-wrap:wrap;gap:6px;padding:0 6px 6px;--h:330px}
+.wall::after{content:"";flex-grow:99}
+.wall button{flex:var(--r) 1 calc(var(--r)*var(--h));aspect-ratio:var(--r);padding:0;position:relative;overflow:hidden;color:#fff;text-align:left}
+.wall img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.wall button:hover img{transform:scale(1.035)}
+.wall span{position:absolute;left:0;bottom:0;background:var(--ink);padding:6px 12px;font-size:14px;opacity:0;transition:opacity .25s;max-width:100%}
+.wall button:hover span,.wall button:focus-visible span{opacity:1}
+.wall button:focus-visible{outline-offset:-4px}
+.cine{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(300px,1fr);background:#070606;color:#f1f0f2}
+.cine .big{display:grid;align-content:center;background:#000}
+.cine video{width:100%;aspect-ratio:16/9;max-height:88vh;object-fit:contain;background:#000}
+.cine .list{padding:clamp(28px,4vw,60px) max(3vw,16px)}
+.cine ul{margin-top:18px;list-style:none}
+.cine li button{width:100%;display:flex;justify-content:space-between;gap:16px;align-items:center;text-align:left;border-top:1px solid #ffffff30;color:#a5a5ac;font-size:17px;line-height:1.35;padding:8px 0}
+.cine li button:hover,.cine li .now{color:#fff}.cine li .now{font-weight:600}
+.cine li i{font:500 18px Bodoni,serif}
+.cine .err{padding:12px max(3vw,16px);font-size:15px}
+.back{padding:36px max(3vw,16px) 0;display:flex;gap:14px;flex-wrap:wrap}.back .go{text-decoration:none;color:#fff}
+#study{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(20px,3vw,48px);padding:clamp(56px,7vw,110px) max(3vw,16px) 0;align-items:start}
+#study h3{font-size:26px;line-height:1.35;color:#fff;margin-bottom:14px}
+#study li{list-style:none;border-top:1px solid #ffffff30;padding:12px 0}#study li small{display:block;font-size:14px;color:#a5a5ac}#study li b{font-weight:500;color:#fff}
+#study .pp{grid-column:span 7}#study .cv{grid-column:span 5;display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:end}
+#study figure img{width:100%}#study figcaption{font-size:14px;margin-top:10px;color:#c5c5ca}#study figcaption b{display:block;color:#fff;font-size:16px;font-weight:500}
+#study .ex{grid-column:span 4}#study .hd{grid-column:1/-1;margin-bottom:-18px}
+#view{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;border:0;padding:0;background:#070606;color:#fff}
+#view::backdrop{background:#070606}
+#view .in{height:100%;display:grid;grid-template-rows:minmax(0,1fr) auto}
+#view .pic{display:grid;place-items:center;padding:16px 16px 8px;touch-action:pan-y pinch-zoom}
+#view img{max-width:100%;max-height:100%;width:auto;height:100%;object-fit:contain}
+#view .bar{display:flex;align-items:center;gap:10px;padding:8px max(3vw,16px) 18px}
+#view .bar p{flex:1;font-size:16px;line-height:1.4}#view .bar small{display:block;font-size:14px;color:#a5a5ac}
+#view button{border:1.5px solid;min-width:44px;padding:0 14px}#view button:hover{background:#fff;color:#070606}
+@media(max-width:820px){
+ .finale figcaption{top:136px}.finale figure{padding-top:176px}
+ .strip.many{flex-direction:row;height:min(66vh,520px);overflow-x:auto;scroll-snap-type:x mandatory;gap:6px;padding:0 16px}
+ .strip.many button{flex:none;width:66vw;scroll-snap-align:center}.strip.many span{opacity:1;white-space:normal}.strip.many small{display:none!important}
+ .wall{--h:210px}.cine{grid-template-columns:1fr}
+ #study .pp,#study .cv,#study .ex{grid-column:1/-1}
+}
+@media(max-width:560px){.finale figcaption{top:182px}.finale figure{padding-top:232px}#home{padding-top:96px}#home h1{font-size:14.2vw}#home .role{display:block;font-size:16px}#home .role label{width:100%;margin-top:8px}.slats button:nth-child(n+7){display:none}
+ .lead-in .cap{display:block}.lead-in svg{width:74vw}.lead-in .go{margin-top:18px}.set header{padding-top:64px}.wall{--h:170px}#view .bar{flex-wrap:wrap}#view .bar p{flex-basis:100%}}
 </style>
 </head>
-<body class="loading">
-<!-- First static image for link preview clients that skip metadata. -->
-<div aria-hidden="true" style="position:absolute;top:0;left:0;width:0;height:0;overflow:hidden;pointer-events:none"><img src="https://lidesheng.art/archive-avatar-bw.jpg" width="400" height="400" alt="" style="object-fit:cover;object-position:50% 24%" fetchpriority="low"></div>
-<div id="loader"><div class="thr"><b id="lnum">0%</b>
-  <svg viewBox="0 0 400 24" preserveAspectRatio="none"><path d="M0 12 H400"/><g class="needle" id="needle"><path d="M0 2 V22" style="stroke-dasharray:none;stroke-width:1.6"/></g></svg>
-  <p>正在织布 · Weaving</p></div></div>
-<div id="cur"><span id="curt"></span></div>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<path id="w" fill-rule="evenodd" d="M551.2 151.0C547.2 150.9 545.2 150.8 544.1 150.6C543.3 150.5 541.3 150.2 539.7 150.1C538.1 149.9 536.1 149.7 535.3 149.6C534.6 149.4 533.1 149.2 532.0 149.1C530.9 148.9 529.5 148.7 528.8 148.5C528.0 148.3 526.9 148.1 526.2 148.0C525.5 147.9 524.7 147.7 524.3 147.5C523.9 147.3 523.2 147.1 522.7 147.0C522.2 146.9 521.5 146.7 521.2 146.6C520.9 146.4 520.1 146.2 519.4 146.0C518.8 145.8 517.8 145.5 517.3 145.4C516.8 145.2 515.5 144.7 514.4 144.4C513.3 144.1 512.1 143.6 511.7 143.4C511.3 143.2 510.8 143.0 510.7 143.0C510.5 143.0 510.1 142.8 509.8 142.6C509.4 142.4 508.9 142.1 508.5 142.0C508.1 141.9 507.5 141.7 507.2 141.5C506.8 141.3 505.8 140.8 504.8 140.4C503.9 140.0 503.0 139.5 502.8 139.4C502.7 139.3 502.3 139.1 502.0 139.0C501.7 138.9 501.3 138.7 501.2 138.6C501.0 138.5 500.2 138.0 499.2 137.5C498.3 137.0 497.5 136.5 497.4 136.5C497.2 136.4 496.5 135.9 495.8 135.4C492.9 133.7 491.2 132.5 487.6 129.8C486.4 128.9 485.1 127.8 480.7 124.0C479.9 123.3 477.9 121.4 476.2 119.7C473.4 116.8 472.1 115.3 468.9 111.6C468.3 110.8 467.2 109.6 466.6 108.8C465.9 108.0 465.2 107.1 465.0 106.8C464.7 106.4 463.9 105.4 463.2 104.6C462.5 103.7 461.7 102.7 461.4 102.3C461.1 102.0 460.5 101.1 460.0 100.5C459.0 99.2 458.3 98.3 457.3 97.0C456.9 96.5 456.4 95.8 456.0 95.4C455.7 95.0 455.2 94.6 455.1 94.3C454.1 93.0 452.7 91.2 452.4 90.9C451.9 90.4 451.3 89.6 449.2 87.0C446.6 83.7 443.7 80.9 443.3 81.3C443.0 81.6 443.2 125.4 443.6 126.8C443.7 127.5 443.9 128.6 444.0 129.3C444.1 130.0 444.3 130.7 444.4 130.9C444.5 131.1 444.7 131.5 444.8 131.9C445.5 134.1 448.5 137.1 450.8 138.1C451.3 138.2 451.7 138.4 451.8 138.5C451.9 138.6 452.4 138.8 452.9 139.0C454.0 139.3 454.4 139.7 454.0 140.0C453.7 140.4 414.0 140.3 413.6 140.0C413.2 139.7 413.4 139.4 414.3 139.1C414.8 138.9 415.3 138.7 415.5 138.5C415.7 138.3 416.2 138.1 416.5 137.9C417.3 137.5 419.8 134.9 420.0 134.2C420.1 133.9 420.3 133.4 420.5 133.1C420.7 132.8 420.9 132.1 421.1 131.6C421.2 131.0 421.4 130.3 421.6 129.9C422.2 128.2 422.2 127.2 422.3 76.4C422.3 21.4 422.3 23.0 421.3 19.9C420.9 19.0 420.6 18.2 420.4 18.0C420.3 17.9 420.1 17.5 419.9 17.2C419.2 15.8 416.6 13.8 414.1 12.8C413.6 12.6 413.4 12.2 413.7 12.0C414.0 11.8 469.3 11.9 470.7 12.1C471.3 12.2 473.1 12.5 474.7 12.8C476.4 13.0 478.0 13.3 478.3 13.4C478.7 13.6 479.5 13.8 480.2 14.0C481.0 14.2 482.0 14.5 482.4 14.6C482.9 14.8 483.6 15.1 484.1 15.2C487.5 16.3 489.4 17.2 492.4 19.3C492.6 19.4 493.0 19.7 493.4 19.9C493.7 20.1 494.4 20.6 494.8 21.0C495.3 21.4 496.0 22.0 496.4 22.4C497.2 23.0 499.6 25.9 500.2 27.0C500.9 28.0 501.7 29.4 501.8 29.8C502.3 30.8 502.7 32.0 502.9 32.6C503.0 32.9 503.2 33.8 503.4 34.4C503.8 35.5 504.2 38.0 504.4 41.5C504.6 43.4 503.9 49.7 503.5 50.6C503.3 50.9 503.1 51.5 502.9 52.0C502.5 53.4 501.7 55.6 501.3 56.2C501.2 56.5 501.0 56.9 501.0 57.0C501.0 57.2 500.8 57.6 500.5 57.9C500.2 58.3 500.0 58.6 500.0 58.7C500.0 59.6 495.5 64.9 492.7 67.4C490.5 69.2 488.1 71.0 487.7 71.0C487.6 71.0 487.3 71.2 487.1 71.4C486.8 71.6 486.2 71.9 485.8 72.2C483.1 73.6 482.1 74.0 480.8 74.5C480.1 74.8 479.0 75.2 478.6 75.4C478.1 75.6 477.2 75.8 476.6 76.0C476.0 76.2 475.3 76.4 475.1 76.6C474.9 76.7 474.3 76.9 473.7 77.0C473.1 77.1 472.2 77.3 471.7 77.5C471.2 77.7 469.6 78.0 468.2 78.2C464.5 78.7 463.8 78.8 463.7 79.3C463.7 79.6 463.8 79.7 464.4 80.0C465.8 80.7 466.9 81.3 467.3 81.7C467.5 81.9 467.8 82.0 467.9 82.0C468.0 82.0 469.4 82.9 470.6 83.7C473.3 85.8 477.8 90.1 481.4 94.1C482.9 95.7 488.9 102.6 489.5 103.5C489.9 104.0 492.7 107.3 493.6 108.3C493.8 108.6 495.1 110.1 496.6 111.8C498.0 113.5 499.7 115.4 500.3 116.1C502.9 118.8 504.3 120.3 505.2 121.2C505.7 121.8 506.5 122.7 507.1 123.2C507.7 123.8 509.1 125.1 510.3 126.2C512.4 128.3 512.6 128.4 513.0 127.6C513.1 127.3 513.4 126.8 513.6 126.5C513.8 126.1 514.0 125.6 514.1 125.2C514.1 124.9 514.3 124.4 514.5 124.2C514.7 123.9 514.9 123.4 515.0 122.9C515.4 121.9 515.9 120.6 516.5 119.2C517.1 118.0 517.6 116.7 518.0 115.5C518.2 115.0 518.5 114.3 518.7 113.9C518.9 113.5 519.0 113.1 519.0 112.9C519.0 112.7 519.2 112.1 519.4 111.7C519.6 111.3 519.9 110.6 520.0 110.2C520.1 109.8 520.3 109.2 520.5 108.9C520.7 108.6 520.9 108.0 521.1 107.5C521.2 107.0 521.4 106.5 521.5 106.4C521.6 106.3 521.8 105.7 522.1 105.1C522.4 104.0 523.0 102.4 523.9 100.2C524.1 99.6 524.5 98.8 524.7 98.4C524.8 98.1 525.0 97.6 525.0 97.4C525.0 97.2 525.2 96.7 525.4 96.2C525.7 95.8 526.1 94.9 526.3 94.3C526.5 93.7 526.9 92.8 527.1 92.2C527.3 91.6 527.7 90.7 527.8 90.1C528.0 89.6 528.3 88.8 528.6 88.4C528.8 87.9 529.0 87.3 529.1 87.0C529.2 86.7 529.3 86.2 529.5 86.0C529.6 85.8 529.9 85.2 530.1 84.6C530.7 82.8 531.3 81.3 531.5 80.9C531.6 80.8 531.8 80.2 532.0 79.7C532.3 78.8 532.8 77.4 533.6 75.7C534.4 73.6 534.7 72.9 535.0 72.0C535.1 71.5 535.3 70.9 535.4 70.8C535.5 70.6 535.8 70.0 535.9 69.4C536.1 68.9 536.4 68.1 536.6 67.7C536.8 67.3 537.0 66.8 537.0 66.7C537.0 66.6 537.2 66.1 537.5 65.6C537.8 65.0 538.0 64.5 538.0 64.3C538.0 64.1 538.2 63.6 538.4 63.2C538.6 62.8 538.9 61.9 539.2 61.2C539.4 60.5 539.8 59.4 540.1 58.8C540.3 58.1 540.7 57.1 540.9 56.6C541.1 56.0 541.4 55.4 541.5 55.2C541.7 54.9 541.9 54.3 542.1 53.8C542.2 53.3 542.4 52.8 542.5 52.8C542.6 52.7 542.8 52.1 543.0 51.4C543.2 50.8 543.5 50.0 543.7 49.7C543.9 49.3 544.0 49.0 544.0 48.8C544.0 48.7 544.2 48.2 544.4 47.8C544.6 47.4 544.8 46.8 544.9 46.5C545.0 46.2 545.2 45.5 545.4 45.1C546.1 43.7 547.3 40.5 547.9 38.8C548.2 38.1 548.5 37.4 548.6 37.2C548.7 37.0 548.9 36.5 549.0 36.1C549.1 35.6 549.4 35.0 549.5 34.7C549.7 34.3 550.0 33.7 550.2 33.2C550.3 32.8 550.7 31.8 551.0 31.0C551.2 30.3 551.5 29.6 551.6 29.5C551.8 29.3 552.1 28.5 552.8 26.4C553.2 25.3 553.8 23.9 554.5 22.4C554.8 21.9 555.0 21.2 555.1 20.9C555.2 20.6 555.4 20.1 555.6 19.6C555.8 19.2 556.0 18.7 556.0 18.6C556.0 18.5 556.1 18.1 556.3 17.8C556.5 17.5 556.8 16.8 556.9 16.2C557.1 15.7 557.4 14.9 557.6 14.5C557.8 14.1 558.0 13.5 558.1 13.2C558.1 12.9 558.3 12.4 558.5 12.2C558.7 11.9 558.9 11.4 559.0 10.9C559.4 9.4 560.4 10.0 561.0 12.0C561.1 12.4 561.3 13.0 561.5 13.2C561.7 13.5 561.9 14.0 561.9 14.3C562.0 14.7 562.2 15.3 562.5 15.8C563.1 17.0 564.1 19.5 564.9 21.9C565.1 22.5 565.4 23.2 565.6 23.5C565.7 23.7 565.9 24.3 566.0 24.8C566.1 25.2 566.3 25.8 566.5 26.0C566.7 26.2 566.9 26.8 567.0 27.3C567.1 27.7 567.3 28.3 567.4 28.5C567.6 28.7 567.9 29.4 568.1 30.1C568.3 30.7 568.7 31.8 568.9 32.4C569.1 33.0 569.4 33.7 569.6 33.9C569.7 34.1 569.9 34.6 570.0 35.0C570.1 35.4 570.3 35.9 570.5 36.1C570.6 36.4 570.9 37.0 571.1 37.6C571.3 38.1 571.7 39.2 572.0 40.0C572.3 40.8 572.7 41.9 572.9 42.6C573.4 43.9 574.1 45.7 574.7 46.7C574.8 47.1 575.0 47.5 575.0 47.7C575.0 47.8 575.2 48.4 575.5 48.9C575.8 49.5 576.0 50.0 576.0 50.2C576.0 50.3 576.2 50.8 576.4 51.2C576.6 51.7 576.9 52.4 577.0 52.9C577.1 53.3 577.3 54.0 577.5 54.3C577.7 54.6 577.8 55.1 577.8 55.2C577.8 55.4 578.1 56.0 578.4 56.6C578.7 57.2 579.0 57.7 579.0 57.9C579.0 58.0 579.2 58.5 579.4 58.9C579.6 59.4 579.9 60.0 579.9 60.3C580.0 60.7 580.2 61.2 580.4 61.5C580.6 61.8 580.8 62.5 581.0 62.9C581.2 63.4 581.5 64.4 581.8 65.2C582.1 65.9 582.5 67.0 582.7 67.6C582.9 68.1 583.2 69.0 583.5 69.6C583.8 70.1 584.0 70.8 584.1 71.2C584.2 71.5 584.5 72.3 584.8 73.0C585.1 73.7 585.6 74.9 585.8 75.7C586.1 76.4 586.6 77.7 586.9 78.5C587.5 79.9 588.2 81.6 588.9 83.7C589.1 84.3 589.4 85.0 589.6 85.2C589.7 85.4 589.9 85.9 590.0 86.3C590.1 86.7 590.3 87.3 590.5 87.7C590.7 88.0 590.8 88.5 590.9 88.8C591.0 89.2 591.2 89.7 591.4 90.0C591.6 90.4 591.9 90.9 592.0 91.3C592.1 91.7 592.3 92.3 592.5 92.7C592.7 93.0 593.0 93.7 593.1 94.2C593.3 94.8 593.7 95.9 594.0 96.7C594.3 97.4 594.7 98.6 594.9 99.2C595.1 99.8 595.3 100.4 595.5 100.7C595.6 100.9 595.9 101.5 596.2 102.1C596.5 103.1 597.3 105.1 598.1 107.2C598.3 107.8 598.7 108.8 598.9 109.4C599.2 110.1 599.4 110.7 599.6 110.9C599.7 111.1 599.9 111.7 600.1 112.2C600.2 112.7 600.4 113.2 600.5 113.3C600.6 113.3 600.8 113.8 601.0 114.4C601.2 115.0 601.5 115.8 601.6 116.2C601.8 116.7 602.3 117.9 602.7 119.0C603.0 120.0 603.5 121.0 603.6 121.2C603.7 121.4 603.9 121.9 604.0 122.3C604.1 122.7 604.4 123.3 604.6 123.7C604.8 124.1 605.0 124.6 605.0 124.7C605.0 125.2 606.4 128.3 607.3 130.0C607.4 130.2 607.6 130.7 607.8 131.1C608.0 131.5 608.3 131.9 608.4 132.0C608.6 132.1 608.8 132.5 609.0 132.9C610.2 135.2 613.9 138.7 615.2 138.7C616.4 138.7 619.6 134.5 620.0 132.7C620.1 132.2 620.3 131.6 620.4 131.3C621.3 129.1 621.3 128.2 621.3 75.4C621.4 21.0 621.4 23.3 620.3 20.2C619.6 18.3 619.0 17.2 618.2 16.3C617.6 15.6 615.5 13.8 615.3 13.8C615.2 13.8 614.9 13.7 614.7 13.5C614.4 13.3 613.9 13.1 613.5 13.0C612.6 12.7 612.3 12.4 612.7 12.1C613.2 11.7 649.3 11.7 649.8 12.1C650.2 12.4 649.9 12.7 649.0 13.0C646.2 13.9 643.5 17.4 642.9 20.7C642.8 21.4 642.5 22.5 642.4 23.0C641.9 24.4 641.9 126.8 642.4 128.6C642.5 129.2 642.8 130.4 643.0 131.1C643.1 131.9 643.4 132.6 643.5 132.9C643.7 133.1 643.9 133.5 644.0 133.9C644.6 135.8 646.5 137.7 649.1 138.9C650.1 139.4 650.5 139.9 650.0 140.2C649.7 140.3 576.4 140.4 575.7 140.2C575.0 140.0 575.3 139.5 576.3 139.1C578.5 138.3 580.5 136.5 581.4 134.6C582.3 132.7 582.4 127.6 581.6 125.3C581.4 124.9 581.2 124.0 581.0 123.3C580.7 122.1 580.3 121.1 579.6 119.4C579.3 118.9 579.2 118.4 579.2 118.3C579.2 118.2 579.0 117.7 578.7 117.2C578.5 116.8 578.1 115.9 577.9 115.2C577.7 114.5 577.3 113.3 577.0 112.5C576.7 111.7 576.3 110.6 576.1 110.0C575.6 108.6 574.8 106.8 574.4 105.9C574.2 105.6 574.0 105.1 574.0 104.9C574.0 104.7 573.9 104.2 573.7 103.9C573.3 103.0 572.5 101.0 572.0 99.5C570.8 96.4 570.3 95.4 569.8 95.0C569.7 94.9 560.7 94.8 550.0 94.8C527.6 94.8 529.5 94.7 529.1 96.3C528.9 96.8 528.7 97.4 528.6 97.6C528.4 97.9 528.2 98.4 528.0 98.9C527.8 99.4 527.4 100.6 527.0 101.6C526.6 102.6 526.2 103.9 526.0 104.4C525.8 104.9 525.6 105.5 525.5 105.7C525.3 105.9 525.1 106.4 525.0 106.8C524.9 107.1 524.7 107.6 524.6 107.8C524.4 108.0 524.1 108.7 523.9 109.3C523.1 111.6 522.7 112.7 522.5 113.1C522.4 113.3 522.1 114.0 521.9 114.7C521.1 117.0 520.7 117.9 520.5 118.3C520.2 118.8 519.5 120.7 519.0 122.4C518.8 123.0 518.6 123.8 518.4 124.2C517.6 126.2 516.7 129.9 516.7 131.2C516.7 131.8 519.3 134.1 522.3 136.1C524.1 137.3 524.5 137.5 525.1 137.8C525.4 138.0 525.9 138.4 526.1 138.5C526.6 138.9 527.4 139.5 528.4 140.0C528.8 140.2 529.2 140.4 529.3 140.5C529.5 140.6 530.0 140.8 530.4 141.0C531.9 141.8 532.4 142.0 532.8 142.3C533.1 142.4 533.5 142.6 533.8 142.8C534.2 142.9 534.9 143.2 535.4 143.5C536.9 144.2 538.4 144.8 538.8 144.9C539.1 145.0 539.8 145.2 540.4 145.5C541.1 145.8 541.8 146.0 542.0 146.0C542.3 146.0 542.7 146.2 543.1 146.3C543.5 146.5 544.2 146.8 544.8 147.0C545.4 147.2 546.4 147.5 546.9 147.6C550.5 148.8 555.4 149.6 560.5 150.0C564.9 150.3 564.9 150.7 560.6 151.0C559.2 151.1 557.8 151.1 557.5 151.1C557.2 151.1 554.4 151.0 551.2 151.0ZM66.2 143.0C63.3 142.9 63.1 142.8 60.9 142.3C60.2 142.2 59.0 141.9 58.3 141.8C56.1 141.3 52.0 140.1 50.7 139.4C50.3 139.2 49.7 139.0 49.4 138.9C49.2 138.9 48.7 138.7 48.5 138.5C48.2 138.3 47.7 138.1 47.4 137.9C47.0 137.8 46.0 137.3 45.2 136.9C44.4 136.4 43.6 136.0 43.6 136.0C43.4 136.0 41.4 134.8 41.0 134.4C40.6 134.0 40.0 133.6 39.1 133.1C38.3 132.6 37.3 131.9 36.2 130.8C35.6 130.3 34.6 129.5 34.1 129.1C31.6 127.2 24.6 119.0 23.0 116.0C22.8 115.7 22.4 115.0 22.1 114.4C21.8 113.9 21.3 113.1 21.1 112.7C20.9 112.2 20.6 111.8 20.4 111.7C20.3 111.6 20.2 111.4 20.2 111.3C20.2 111.2 19.9 110.7 19.7 110.1C19.0 108.6 18.1 106.5 17.9 106.0C17.9 105.8 17.7 105.4 17.6 105.2C17.3 104.8 17.0 103.9 16.2 101.5C16.0 100.9 15.7 100.0 15.5 99.6C15.3 99.1 15.1 98.3 15.0 97.8C14.9 97.2 14.7 96.3 14.5 95.7C14.3 95.2 14.1 94.1 14.0 93.3C13.9 92.6 13.7 91.8 13.6 91.5C13.5 91.2 13.2 90.1 13.1 89.0C12.9 87.9 12.7 86.6 12.6 86.1C11.8 82.7 11.8 69.3 12.6 65.8C12.7 65.2 12.9 64.2 13.0 63.5C13.1 62.2 14.0 57.6 14.3 56.4C14.4 56.1 14.7 55.0 14.9 54.2C15.1 53.3 15.5 52.2 15.7 51.7C15.8 51.2 16.0 50.7 16.0 50.5C16.0 50.4 16.2 49.9 16.4 49.4C16.6 49.0 16.9 48.3 17.0 48.0C17.1 47.7 17.3 47.2 17.5 46.9C17.7 46.6 17.9 46.1 18.0 45.7C18.3 44.5 20.0 41.0 21.1 39.2C21.4 38.7 21.8 38.0 22.0 37.7C24.2 33.9 26.1 31.4 29.0 28.2C30.2 27.0 31.9 25.2 32.9 24.4C33.9 23.5 35.0 22.5 35.3 22.2C35.9 21.6 38.8 19.5 39.5 19.2C39.7 19.0 40.2 18.7 40.5 18.5C40.8 18.2 41.1 18.0 41.2 18.0C41.3 18.0 41.7 17.7 42.2 17.4C42.7 17.1 43.1 16.8 43.2 16.8C43.3 16.8 43.6 16.7 43.8 16.5C44.1 16.4 44.5 16.1 44.8 16.0C45.2 15.9 45.5 15.7 45.7 15.6C45.8 15.5 46.3 15.2 46.8 15.0C47.3 14.8 47.8 14.6 48.0 14.4C48.1 14.3 48.6 14.1 49.0 14.0C49.4 13.9 49.9 13.7 50.1 13.5C50.3 13.3 50.9 13.1 51.5 13.0C52.0 12.9 52.7 12.7 53.0 12.5C53.4 12.3 54.1 12.1 54.7 12.0C55.3 11.9 56.1 11.7 56.5 11.5C56.9 11.3 57.9 11.1 58.6 11.0C59.3 10.9 60.3 10.7 60.7 10.6C64.2 9.3 77.5 9.3 82.5 10.6C83.4 10.8 84.4 11.0 84.7 11.0C84.9 11.0 85.6 11.2 86.2 11.4C86.8 11.5 87.8 11.8 88.5 12.0C90.3 12.4 93.7 13.7 95.6 14.6C99.9 16.8 101.1 17.4 103.3 18.9C105.7 20.5 106.5 21.1 109.6 23.7C111.4 25.2 113.7 27.6 116.8 31.4C117.7 32.5 119.7 35.4 120.1 36.3C120.2 36.6 120.5 36.9 120.6 37.0C120.7 37.1 120.8 37.3 120.8 37.4C120.8 37.5 121.0 37.9 121.3 38.3C121.6 38.6 121.9 39.2 122.0 39.5C122.1 39.8 122.3 40.2 122.5 40.5C122.7 40.7 122.9 41.2 123.1 41.6C123.5 42.8 124.2 44.4 124.5 45.1C124.7 45.4 125.0 46.2 125.2 46.7C125.3 47.2 125.7 48.3 126.1 49.2C126.4 50.2 126.8 51.5 127.0 52.2C127.2 52.9 127.4 53.8 127.5 54.1C127.7 54.5 127.8 55.2 127.9 55.8C128.0 56.4 128.2 57.4 128.3 57.9C128.5 58.5 128.8 60.0 128.9 61.2C129.1 62.5 129.3 64.2 129.4 65.0C130.1 68.9 130.2 77.4 129.5 81.8C129.3 83.0 129.1 84.9 129.0 85.9C128.9 86.9 128.7 88.2 128.6 88.7C128.4 89.2 128.2 90.5 128.0 91.6C127.8 92.8 127.6 93.8 127.5 94.0C127.4 94.2 127.1 95.1 126.9 96.0C126.7 96.8 126.4 97.9 126.3 98.2C126.1 98.6 126.0 99.1 126.0 99.3C126.0 99.5 125.8 100.0 125.6 100.4C125.5 100.7 125.2 101.4 125.0 101.9C124.9 102.4 124.6 103.1 124.4 103.5C124.2 104.0 124.0 104.4 124.0 104.5C124.0 104.7 123.2 106.6 122.4 108.2C122.2 108.7 122.0 109.3 121.9 109.5C121.8 109.9 121.3 110.8 120.3 112.3C120.0 112.7 119.8 113.1 119.8 113.2C119.8 113.3 119.6 113.6 119.4 113.9C119.2 114.2 119.0 114.5 119.0 114.6C119.0 114.7 117.6 116.9 116.0 119.0C115.6 119.5 115.0 120.4 114.5 121.0C113.1 123.0 109.2 127.1 106.8 129.2C105.5 130.3 104.3 131.3 104.1 131.5C103.9 131.6 102.9 132.3 101.9 132.9C100.9 133.6 99.9 134.3 99.6 134.5C98.3 135.4 97.6 135.8 96.1 136.6C95.1 137.1 94.2 137.5 94.1 137.6C93.9 137.7 93.1 138.1 92.2 138.5C91.4 138.9 90.4 139.4 89.9 139.6C89.5 139.8 89.0 140.0 88.8 140.0C88.7 140.0 88.2 140.1 87.8 140.3C87.4 140.5 86.5 140.8 85.8 140.9C85.1 141.1 84.2 141.3 83.7 141.5C83.2 141.7 82.2 141.9 81.5 142.0C80.8 142.1 79.7 142.3 79.0 142.5C76.9 143.1 72.6 143.3 66.2 143.0ZM356.6 143.0C355.6 142.9 354.3 142.7 353.7 142.5C353.1 142.3 352.0 142.1 351.3 142.0C349.2 141.7 343.8 140.1 342.4 139.4C342.0 139.2 341.5 139.0 341.3 139.0C341.2 139.0 340.7 138.8 340.3 138.5C339.9 138.2 339.5 138.0 339.3 138.0C339.2 138.0 338.9 137.9 338.7 137.8C338.4 137.6 337.4 137.1 336.4 136.6C334.3 135.5 332.9 134.7 332.9 134.5C332.8 134.4 332.5 134.1 332.0 133.9C331.6 133.7 330.6 133.0 329.9 132.5C328.6 131.6 328.0 131.1 325.8 129.2C324.5 128.1 320.7 124.2 320.0 123.3C316.7 119.0 315.2 116.9 314.1 114.8C313.8 114.3 313.4 113.5 313.1 113.0C311.9 110.9 311.2 109.5 310.9 108.7C310.7 108.2 310.3 107.2 310.1 106.6C309.8 105.9 309.4 104.8 309.1 104.0C308.9 103.2 308.6 102.4 308.4 102.1C308.3 101.9 308.1 101.3 308.0 100.7C307.9 100.2 307.7 99.6 307.6 99.3C307.5 99.1 307.3 98.4 307.2 97.8C307.0 97.2 306.8 96.1 306.6 95.3C306.3 94.6 306.1 93.3 306.0 92.5C305.9 91.7 305.7 90.3 305.5 89.2C304.6 84.4 304.6 70.1 305.4 65.9C305.5 65.3 305.8 63.9 305.9 62.8C306.1 61.6 306.3 60.2 306.5 59.6C306.7 58.9 306.9 57.9 307.0 57.2C307.2 55.9 308.0 53.3 308.6 52.1C308.8 51.6 309.0 51.1 309.0 50.9C309.0 50.7 309.2 50.2 309.4 49.8C309.5 49.4 309.8 48.7 310.0 48.2C310.1 47.8 310.4 47.1 310.6 46.7C310.8 46.3 311.0 45.9 311.0 45.8C311.0 45.7 311.2 45.2 311.4 44.8C311.6 44.3 312.0 43.6 312.2 43.2C312.4 42.8 312.6 42.2 312.8 42.0C312.9 41.8 313.6 40.5 314.2 39.2C314.9 38.0 315.8 36.5 316.1 36.1C316.4 35.6 316.8 35.0 317.0 34.8C317.1 34.5 317.6 33.8 318.1 33.3C318.5 32.7 319.2 31.7 319.7 31.2C320.5 30.0 326.3 24.1 327.6 23.1C328.1 22.7 328.9 22.2 329.2 21.9C330.3 21.1 334.1 18.5 334.8 18.1C335.2 17.9 335.6 17.7 335.7 17.6C336.0 17.3 340.5 15.0 340.8 15.0C340.8 15.0 341.2 14.8 341.6 14.6C342.0 14.4 342.6 14.2 343.1 14.0C343.6 13.8 344.1 13.6 344.4 13.4C344.6 13.3 345.2 13.1 345.7 13.0C346.2 12.9 346.7 12.7 346.9 12.6C347.3 12.3 351.7 11.2 352.9 11.0C353.4 10.9 354.3 10.7 355.0 10.5C356.9 10.0 365.7 9.4 368.3 9.7C369.2 9.8 371.2 9.9 372.7 10.1C374.2 10.2 375.6 10.3 375.7 10.4C375.8 10.5 376.8 10.7 377.9 10.9C380.0 11.3 382.4 11.9 383.7 12.3C384.1 12.4 384.9 12.7 385.5 12.8C386.1 13.0 386.9 13.3 387.3 13.6C387.7 13.8 388.3 14.0 388.5 14.1C388.7 14.1 389.3 14.4 389.8 14.6C395.5 17.3 399.1 17.0 402.1 13.7C403.8 11.9 403.7 11.8 404.0 16.7C404.1 18.4 404.3 20.7 404.4 21.8C404.8 24.9 405.0 26.9 405.2 30.4C405.3 32.2 405.4 34.1 405.6 34.8C405.7 35.5 405.9 37.4 405.9 39.0C406.0 40.6 406.1 42.6 406.2 43.4C406.4 45.2 406.2 45.9 405.7 45.8C405.4 45.8 405.2 45.3 403.9 42.9C403.7 42.5 403.2 41.6 402.9 41.1C402.6 40.5 402.2 39.8 402.0 39.4C401.8 39.0 401.3 38.1 400.9 37.5C400.5 36.8 399.9 35.9 399.7 35.6C398.9 34.4 398.2 33.2 398.1 32.9C397.9 32.5 396.2 30.1 394.9 28.6C394.3 27.9 393.5 26.9 393.2 26.4C391.7 24.5 385.2 18.5 384.0 17.9C383.5 17.7 383.0 17.4 381.8 16.5C381.2 16.1 379.0 15.0 378.8 15.0C378.7 15.0 378.3 14.8 378.0 14.6C377.7 14.4 377.2 14.2 376.9 14.1C376.5 14.0 375.8 13.7 375.3 13.5C374.7 13.2 374.0 13.0 373.8 13.0C373.5 13.0 372.6 12.8 371.8 12.6C369.2 12.0 363.1 11.9 361.4 12.6C361.0 12.7 360.3 12.8 359.8 12.9C359.3 13.0 358.4 13.3 357.8 13.5C357.2 13.8 356.6 14.0 356.5 14.0C356.3 14.0 355.9 14.2 355.5 14.5C355.1 14.8 354.7 15.0 354.6 15.0C354.2 15.0 352.0 16.5 350.4 17.9C347.7 20.2 347.3 20.7 345.5 23.0C344.4 24.3 344.2 24.6 343.8 25.2C343.6 25.6 343.0 26.7 342.5 27.6C342.0 28.5 341.2 30.0 340.7 30.8C340.3 31.7 339.8 32.8 339.6 33.2C339.4 33.7 339.1 34.5 338.9 35.0C338.8 35.5 338.6 36.0 338.5 36.1C338.4 36.2 338.2 36.7 338.1 37.2C338.0 37.7 337.7 38.4 337.5 38.8C337.3 39.2 337.1 39.8 337.0 40.3C336.9 40.7 336.7 41.3 336.5 41.7C336.3 42.0 336.1 42.8 336.0 43.5C335.9 44.2 335.7 45.1 335.5 45.5C335.3 45.9 335.1 46.9 334.9 47.8C334.8 48.6 334.5 49.6 334.4 50.0C334.3 50.4 334.1 51.4 334.0 52.3C333.9 53.2 333.6 54.6 333.4 55.5C333.2 56.4 333.0 58.1 332.9 59.4C332.7 60.7 332.6 62.5 332.4 63.4C331.7 68.3 331.7 87.7 332.4 92.7C332.5 93.5 332.7 95.3 332.8 96.6C333.0 99.4 333.3 101.0 333.6 102.0C333.7 102.4 333.9 103.4 334.0 104.2C334.1 104.9 334.4 106.3 334.6 107.2C334.8 108.0 335.0 109.2 335.1 109.7C335.2 110.1 335.4 111.1 335.6 111.7C335.8 112.3 336.0 113.0 336.0 113.2C336.0 113.3 336.2 114.2 336.5 115.0C336.7 115.9 337.0 116.8 337.1 117.2C337.1 117.5 337.3 117.9 337.5 118.0C337.6 118.2 337.9 118.8 338.1 119.4C338.3 120.0 338.7 121.0 338.9 121.7C339.1 122.3 339.4 123.0 339.6 123.2C339.7 123.3 340.1 124.1 340.5 124.9C340.9 125.7 341.3 126.6 341.5 126.7C341.8 127.1 342.3 127.9 342.8 128.9C343.7 130.5 348.3 135.3 349.9 136.4C350.5 136.8 351.2 137.3 351.6 137.5C352.0 137.8 352.4 138.0 352.5 138.0C352.5 138.0 352.9 138.2 353.3 138.5C353.7 138.8 354.2 139.0 354.3 139.0C354.5 139.0 355.0 139.2 355.6 139.5C356.1 139.8 356.7 140.0 356.9 140.0C357.1 140.0 357.6 140.1 357.9 140.2C360.8 141.2 367.4 141.2 370.1 140.2C370.3 140.1 370.8 140.0 371.1 140.0C371.3 140.0 372.0 139.8 372.6 139.5C373.1 139.2 373.7 139.0 373.9 139.0C374.0 139.0 374.4 138.8 374.6 138.6C374.9 138.4 375.3 138.1 375.7 137.9C377.2 137.1 379.3 135.1 380.2 133.6C380.4 133.2 380.6 132.7 380.7 132.5C381.2 131.8 381.7 129.8 382.0 128.2C382.6 124.4 382.4 92.5 381.8 89.6C381.0 85.7 378.0 82.5 374.0 80.9C373.5 80.7 372.8 80.4 372.4 80.3C372.1 80.1 371.4 80.0 371.0 79.9C370.0 79.8 369.5 79.5 369.8 79.1C370.2 78.7 412.2 78.8 412.2 79.2C412.2 79.4 412.0 79.7 411.7 80.0C410.8 80.5 409.2 82.2 408.8 82.8C406.5 86.9 406.7 85.4 406.5 114.5C406.4 132.7 406.4 138.7 406.2 138.8C405.9 139.1 405.6 138.9 405.1 138.1C403.9 136.3 400.9 133.0 400.3 133.0C400.2 133.0 399.6 132.8 399.0 132.5C397.9 131.9 397.9 131.9 395.5 131.9C392.8 131.9 391.8 132.2 389.6 133.7C389.1 134.1 388.4 134.6 388.1 134.8C387.8 135.0 387.4 135.3 387.1 135.5C386.4 136.0 385.1 137.0 384.0 137.6C383.5 137.9 382.8 138.3 382.3 138.6C380.4 139.8 379.6 140.2 377.4 140.9C376.9 141.0 376.1 141.3 375.7 141.5C375.4 141.7 374.5 141.9 373.8 142.0C373.1 142.1 372.2 142.3 371.9 142.4C370.3 143.1 361.9 143.4 356.6 143.0ZM742.9 143.1C742.7 143.0 742.4 142.8 742.2 142.5C742.1 142.3 741.7 141.8 741.4 141.5C741.1 141.2 740.2 139.8 739.3 138.4C738.4 137.0 737.4 135.5 737.0 135.0C736.6 134.5 735.8 133.3 735.2 132.3C734.5 131.4 733.8 130.3 733.6 130.0C733.3 129.7 733.0 129.2 732.8 128.8C732.0 127.6 729.9 124.6 729.6 124.2C728.9 123.2 726.4 119.5 726.1 119.0C726.0 118.7 725.7 118.3 725.5 118.1C725.4 117.9 725.1 117.6 724.9 117.3C724.8 117.1 724.2 116.2 723.5 115.3C722.9 114.4 722.2 113.4 722.0 113.0C721.8 112.7 721.4 112.1 721.1 111.7C720.9 111.4 720.2 110.5 719.8 109.8C719.3 109.0 718.7 108.2 718.5 107.9C718.3 107.6 717.9 107.0 717.6 106.5C717.3 106.0 716.8 105.3 716.6 105.0C716.1 104.5 715.7 103.9 714.8 102.4C714.6 102.1 714.0 101.2 713.4 100.4C712.8 99.6 712.1 98.5 711.8 98.1C711.5 97.6 711.1 97.0 710.9 96.8C710.7 96.5 710.2 95.7 709.7 94.9C709.2 94.2 708.4 93.1 708.1 92.6C707.5 91.7 707.3 91.4 706.3 89.9C706.1 89.6 705.8 89.2 705.6 88.8C705.0 87.9 704.7 87.5 704.0 86.5C703.6 86.0 702.8 84.8 702.2 83.8C700.6 81.4 700.0 80.5 699.5 79.9C699.3 79.7 698.8 78.9 698.4 78.3C697.3 76.5 696.0 74.6 695.6 74.0C695.1 73.5 694.6 72.6 693.9 71.6C693.3 70.6 691.9 68.6 691.4 68.0C691.1 67.6 690.7 67.0 690.4 66.6C689.8 65.5 688.6 63.8 688.0 62.9C687.2 61.8 686.3 60.4 685.9 59.8C685.6 59.2 684.1 56.9 683.5 56.2C683.4 56.0 683.1 55.6 683.0 55.4C682.9 55.2 682.6 54.9 682.5 54.6C682.2 54.3 681.5 53.2 678.8 49.2C677.0 46.6 675.8 44.7 675.1 43.8C674.7 43.2 674.2 42.5 674.0 42.1C673.7 41.5 671.1 37.6 670.5 36.8C670.0 36.3 668.7 34.2 667.7 32.7C666.7 31.1 665.8 30.1 665.4 30.2C665.1 30.4 665.1 113.6 665.5 116.8C666.4 125.1 666.8 126.4 668.7 130.7C669.8 133.1 672.2 136.1 674.0 137.1C675.3 137.8 677.2 138.7 678.1 139.0C679.0 139.3 679.4 139.7 679.0 140.0C678.8 140.3 652.7 140.5 651.5 140.3C650.6 140.1 650.9 139.3 652.0 139.1C654.2 138.6 657.9 135.3 659.2 132.6C660.5 130.0 661.1 127.2 661.9 120.4C662.0 119.2 662.1 106.5 662.1 71.4L662.1 24.1L661.4 22.8C661.1 22.0 660.6 21.2 660.4 20.8C660.2 20.5 659.8 19.9 659.5 19.4C657.9 16.8 654.5 13.8 652.1 13.0C651.1 12.7 650.9 12.3 651.6 12.0C652.3 11.7 680.1 11.8 680.7 12.0C681.1 12.3 682.8 14.7 685.6 18.8C687.1 21.2 687.3 21.4 688.4 23.0C688.6 23.2 689.1 23.9 689.5 24.6C689.9 25.2 690.5 26.2 690.8 26.7C691.2 27.2 691.7 27.9 691.9 28.2C692.2 28.6 692.7 29.3 693.1 29.8C693.5 30.4 693.8 30.9 693.8 30.9C693.8 31.1 694.6 32.3 696.0 34.2C696.8 35.3 697.5 36.3 698.0 37.2C698.2 37.5 698.6 38.1 698.8 38.4C699.5 39.3 701.4 42.0 702.7 44.0C703.0 44.5 703.6 45.4 704.1 45.9C704.5 46.5 705.0 47.2 705.2 47.4C706.2 49.1 707.0 50.3 707.8 51.4C708.1 51.8 709.2 53.3 710.2 54.8C711.2 56.3 712.2 57.8 712.4 58.0C712.7 58.4 713.5 59.5 714.1 60.5C714.5 61.2 715.2 62.3 716.0 63.2C716.9 64.4 716.7 64.1 718.7 67.2C719.6 68.5 720.7 70.1 721.1 70.6C721.6 71.2 722.2 72.1 722.5 72.5C723.1 73.6 724.6 75.9 725.1 76.5C725.3 76.8 725.8 77.6 726.3 78.3C726.8 79.0 727.3 79.8 727.5 80.1C727.7 80.4 728.6 81.6 729.4 82.8C731.5 85.8 732.8 87.7 733.4 88.5C733.7 88.8 734.0 89.3 734.1 89.6C734.2 89.9 734.5 90.3 734.6 90.5C734.8 90.7 735.5 91.8 736.2 92.8C736.9 93.9 737.8 95.1 738.1 95.5C738.4 95.9 738.8 96.5 739.0 96.9C739.7 98.1 741.3 100.5 741.7 100.7C742.2 101.1 742.7 101.1 742.7 100.8C742.7 100.7 742.7 87.9 742.7 72.3C742.8 37.9 742.6 29.5 741.6 26.5C741.5 26.1 741.2 25.2 741.0 24.4C740.1 20.5 738.8 18.2 736.3 16.2C734.3 14.5 732.3 13.3 731.0 13.0C730.1 12.7 729.7 12.4 730.0 12.1C730.3 11.8 755.6 11.8 755.9 12.1C756.1 12.4 755.8 12.8 755.1 12.9C754.8 13.0 754.3 13.2 753.9 13.5C753.6 13.7 753.0 14.0 752.8 14.2C752.0 14.5 749.3 17.3 749.1 18.0C748.9 18.3 748.7 18.8 748.5 19.0C748.1 19.6 747.3 21.9 747.0 23.8C746.8 24.8 746.6 26.0 746.4 26.6C745.9 28.8 745.8 34.1 745.8 88.7C745.8 128.9 745.8 142.8 745.6 142.9C745.4 143.1 743.4 143.2 742.9 143.1ZM75.2 140.5C75.7 140.4 76.4 140.2 76.8 140.1C77.7 139.9 80.0 138.8 81.9 137.5C83.6 136.4 84.4 135.7 85.8 134.2C86.5 133.3 87.2 132.5 87.4 132.3C88.1 131.6 90.0 128.8 90.0 128.6C90.0 128.5 90.1 128.3 90.3 128.0C90.6 127.6 91.0 126.9 92.0 125.1C92.2 124.6 92.5 124.1 92.6 123.9C92.7 123.7 93.0 123.1 93.3 122.5C93.8 121.5 94.0 120.9 94.9 118.1C95.1 117.5 95.5 116.8 95.6 116.4C95.8 116.0 96.0 115.4 96.1 115.0C96.1 114.6 96.3 114.1 96.4 113.9C96.6 113.7 96.8 112.9 97.0 112.2C97.2 111.4 97.4 110.5 97.6 110.1C97.7 109.7 97.9 108.8 98.0 108.1C98.1 107.4 98.3 106.5 98.4 106.2C98.6 105.9 98.8 104.5 99.0 103.0C99.2 101.6 99.4 100.2 99.5 100.0C99.7 99.4 99.8 98.8 100.0 96.9C100.1 96.0 100.3 94.4 100.5 93.2C100.8 91.3 101.2 86.6 101.5 79.7C101.7 75.8 101.6 68.2 101.4 64.9C101.3 63.8 101.1 61.7 101.0 60.2C100.9 58.7 100.7 56.9 100.6 56.2C100.3 54.7 100.1 52.9 99.9 51.3C99.9 50.7 99.7 49.8 99.5 49.2C99.3 48.6 99.1 47.7 99.1 47.2C98.9 45.8 98.7 44.6 98.4 44.0C98.3 43.7 98.1 42.8 98.0 42.1C97.9 41.4 97.7 40.5 97.6 40.3C97.4 40.0 97.2 39.3 97.1 38.6C96.9 38.0 96.7 37.0 96.5 36.6C96.3 36.1 96.0 35.3 95.9 34.8C95.7 34.2 95.3 33.1 95.0 32.3C94.7 31.6 94.4 30.6 94.2 30.2C94.1 29.8 93.9 29.3 93.8 29.1C93.7 28.9 93.2 28.0 92.7 27.0C92.3 26.1 91.8 25.2 91.6 25.1C91.5 24.9 91.2 24.5 91.0 24.1C89.4 21.2 85.7 17.1 83.7 15.8C82.2 14.8 80.8 14.0 80.6 14.0C80.5 14.0 80.2 13.8 79.9 13.6C78.3 12.6 75.6 12.1 71.3 12.1C68.1 12.1 67.3 12.1 66.5 12.4C66.0 12.6 65.1 12.8 64.5 12.9C63.9 13.1 63.3 13.3 63.2 13.4C63.0 13.6 62.6 13.8 62.2 13.9C61.8 14.0 61.3 14.3 61.0 14.5C60.2 15.1 58.8 16.0 58.7 16.0C57.8 16.0 51.5 23.4 50.9 25.1C50.8 25.3 50.7 25.5 50.6 25.7C50.5 25.8 50.2 26.3 50.0 26.7C49.7 27.1 49.3 27.9 48.9 28.5C48.3 29.6 47.6 31.2 47.0 32.8C46.8 33.2 46.6 33.8 46.4 34.0C46.3 34.2 46.1 34.8 46.0 35.2C45.9 35.6 45.7 36.2 45.5 36.5C45.3 36.8 45.1 37.5 45.0 38.0C44.9 38.6 44.6 39.4 44.4 40.0C44.2 40.5 44.0 41.4 43.8 42.1C43.7 42.7 43.5 43.5 43.4 43.8C43.3 44.0 43.2 44.6 43.1 45.0C43.0 45.4 42.8 46.4 42.6 47.2C42.4 47.9 42.1 49.4 41.9 50.5C41.8 51.6 41.6 52.9 41.4 53.4C41.3 53.9 41.1 55.1 41.0 56.0C40.8 57.8 40.6 59.8 40.3 61.3C39.6 66.3 39.7 89.7 40.5 93.5C40.6 93.9 40.7 95.3 40.8 96.7C40.9 98.0 41.2 99.7 41.4 100.5C41.5 101.3 41.8 102.7 41.9 103.6C42.0 104.5 42.3 105.8 42.5 106.4C42.7 107.1 42.9 108.1 43.1 108.8C43.3 110.2 43.9 112.4 44.3 113.7C44.4 114.1 44.7 114.9 44.8 115.6C45.0 116.2 45.3 117.2 45.6 117.7C45.8 118.2 46.0 118.7 46.0 118.9C46.0 119.1 46.2 119.6 46.3 119.9C46.5 120.3 46.8 120.9 46.9 121.4C47.0 121.8 47.3 122.5 47.5 122.8C47.7 123.1 48.1 124.1 48.5 124.9C48.9 125.7 49.4 126.6 49.6 126.9C49.8 127.2 50.0 127.5 50.0 127.6C50.0 127.6 50.2 128.0 50.5 128.4C50.7 128.8 51.2 129.5 51.6 130.1C53.9 133.7 56.0 135.7 60.2 138.4C61.2 138.9 63.4 140.0 63.7 140.0C63.9 140.0 64.5 140.2 65.1 140.4C67.4 141.1 73.4 141.2 75.2 140.5ZM129.4 140.2C129.1 140.1 128.8 140.0 128.7 139.9C128.5 139.8 129.2 139.2 129.7 139.1C129.9 139.0 130.5 138.8 130.9 138.5C131.3 138.2 131.7 138.0 131.8 138.0C132.2 138.0 135.0 135.5 135.0 135.1C135.0 135.0 135.2 134.8 135.3 134.5C135.7 133.9 136.6 131.8 136.8 131.0C138.0 126.1 137.9 131.4 137.9 75.3C137.9 27.3 137.9 24.2 137.6 23.5C137.5 23.1 137.2 22.1 137.1 21.3C136.4 17.4 133.4 14.0 129.7 12.9C128.8 12.6 128.5 12.2 129.0 12.0C129.6 11.8 205.3 11.9 205.6 12.2C205.7 12.3 205.9 13.2 206.0 14.8C206.1 16.0 206.3 17.9 206.5 18.9C206.7 19.9 206.9 21.9 207.1 23.3C207.2 24.8 207.4 26.2 207.5 26.5C207.6 26.8 207.8 28.3 207.9 29.8C208.1 31.3 208.2 32.8 208.3 33.2C208.9 35.3 209.0 35.8 209.1 37.0C209.1 37.7 209.1 38.4 209.0 38.5C208.8 38.8 208.3 38.6 208.0 38.0C207.6 37.2 205.9 34.6 204.8 33.2C204.2 32.5 203.1 31.1 202.3 30.2C200.4 27.7 197.8 25.0 195.1 22.5C193.8 21.4 189.3 18.3 188.5 18.0C188.3 17.9 187.9 17.7 187.7 17.5C187.1 17.1 184.4 16.1 183.6 15.9C183.2 15.9 182.4 15.7 181.8 15.5C178.7 14.5 160.2 14.1 159.5 15.0C158.9 15.7 159.1 70.9 159.7 71.4C160.7 72.2 173.4 71.5 175.8 70.4C176.2 70.2 176.9 70.0 177.1 69.9C177.4 69.9 177.7 69.7 177.9 69.6C178.0 69.4 178.3 69.2 178.7 69.0C180.2 68.2 184.3 64.4 185.0 63.1C185.1 62.8 185.6 62.1 186.0 61.6C186.5 61.0 186.9 60.3 187.1 60.0C187.2 59.7 187.4 59.3 187.6 59.1C187.8 58.9 188.0 58.7 188.0 58.6C188.0 58.5 188.2 58.1 188.5 57.7C188.8 57.4 189.0 57.0 189.0 57.0C189.0 56.9 189.3 56.3 189.8 55.7C190.2 55.0 190.7 54.1 190.9 53.6C191.2 53.1 191.4 52.7 191.6 52.7C192.1 52.7 192.1 53.9 191.5 56.9C191.3 57.8 191.1 60.1 190.9 61.9C190.8 63.8 190.6 65.5 190.5 65.9C190.1 67.9 189.8 81.0 190.0 86.7C190.1 89.0 189.7 89.0 188.7 87.0C188.3 86.1 187.8 85.2 187.6 85.0C187.4 84.8 187.0 84.2 186.8 83.8C185.7 81.6 181.2 77.0 180.1 77.0C180.0 77.0 179.7 76.8 179.4 76.6C179.0 76.3 178.1 75.9 176.2 75.3C174.6 74.8 172.9 74.6 166.5 74.5C160.0 74.5 160.0 74.5 159.6 74.9C159.2 75.3 159.2 75.3 159.2 100.2C159.2 118.9 159.3 125.3 159.5 126.1C159.6 126.6 159.8 127.8 159.9 128.7C160.0 129.5 160.3 130.6 160.5 131.0C160.7 131.5 160.9 132.0 161.0 132.2C161.5 133.5 164.5 137.0 165.1 137.0C165.2 137.0 165.6 137.2 165.9 137.5C166.3 137.8 166.7 138.0 166.8 138.0C167.0 138.0 167.4 138.2 167.8 138.4C168.1 138.5 169.0 138.9 169.7 139.1C171.0 139.4 171.3 139.7 170.6 140.0C170.1 140.2 130.5 140.3 129.4 140.2ZM208.0 140.0C207.6 139.7 208.0 139.3 208.9 139.0C209.4 138.9 210.0 138.6 210.3 138.4C210.6 138.2 210.9 138.0 211.0 138.0C211.3 138.0 213.5 136.0 214.1 135.0C215.0 133.8 215.8 131.8 216.0 130.6C216.1 130.0 216.3 129.0 216.5 128.3C216.9 127.1 216.9 127.1 217.0 76.3C217.0 22.0 217.0 24.4 216.3 21.4C216.1 21.0 216.0 20.3 215.9 19.9C215.5 17.7 212.2 13.9 209.7 12.9C208.9 12.6 208.8 12.3 209.3 12.0C209.9 11.7 289.3 11.8 289.7 12.1C290.2 12.4 290.0 14.2 289.4 16.0C288.9 17.6 288.4 19.9 288.1 21.5C287.9 22.1 287.7 23.0 287.5 23.3C287.3 23.7 287.1 24.5 287.0 25.1C286.9 25.7 286.6 26.7 286.4 27.4C286.2 28.0 286.0 28.8 286.0 29.0C286.0 29.3 285.8 30.2 285.5 31.1C285.2 31.9 285.0 32.8 285.0 33.0C285.0 33.4 284.0 36.9 283.8 37.1C283.5 37.5 283.2 37.1 283.0 36.1C282.8 35.2 282.4 34.1 281.4 32.1C281.2 31.6 281.0 31.1 281.0 31.0C281.0 30.3 278.6 26.4 277.0 24.5C274.5 21.6 271.7 19.3 269.2 18.1C268.7 17.8 268.1 17.5 268.0 17.4C267.9 17.3 267.6 17.2 267.3 17.1C267.1 17.0 266.5 16.8 266.0 16.6C262.1 14.9 258.8 14.6 247.5 14.6C239.3 14.6 239.3 14.6 239.0 15.0C238.6 15.3 238.6 15.3 238.5 43.0L238.5 70.7L239.0 71.2C240.0 72.2 252.6 71.7 255.6 70.5C256.0 70.3 256.7 70.1 257.1 70.0C260.1 69.2 265.7 64.0 268.9 59.0C270.4 56.6 270.4 56.5 271.2 55.2C271.7 54.6 272.0 54.0 272.0 53.9C272.0 53.5 272.7 53.1 272.9 53.3C273.1 53.8 272.9 56.8 272.3 60.0C272.2 60.5 272.0 62.3 271.9 64.1C271.8 65.8 271.6 67.5 271.5 67.9C271.1 69.6 271.0 74.0 271.0 80.9C271.1 84.9 271.1 88.2 271.0 88.3C270.8 88.7 270.3 88.2 269.6 86.8C267.7 82.8 264.8 79.5 261.7 77.5C261.3 77.2 260.8 77.0 260.7 77.0C260.6 77.0 260.3 76.8 260.0 76.6C259.7 76.4 259.1 76.1 258.7 76.0C258.3 75.8 257.5 75.5 257.0 75.4C256.5 75.2 255.7 75.0 255.3 75.0C254.9 75.0 253.8 74.9 252.9 74.7C251.7 74.6 249.8 74.5 245.3 74.5C239.3 74.5 239.3 74.5 238.9 74.9C238.5 75.3 238.5 75.3 238.6 100.7C238.6 128.4 238.6 128.5 239.6 130.8C241.0 134.3 243.3 136.9 246.3 138.0C246.7 138.2 247.1 138.4 247.3 138.5C247.4 138.6 248.0 138.9 248.6 139.0C249.8 139.3 250.3 139.7 249.8 140.0C249.5 140.2 208.3 140.2 208.0 140.0ZM568.1 91.7C568.8 91.5 568.6 90.4 567.6 88.0C567.0 86.8 566.4 85.2 565.9 83.8C565.6 83.1 565.2 82.0 565.0 81.3C564.7 80.6 564.4 79.7 564.2 79.2C564.1 78.8 563.8 78.0 563.6 77.5C563.3 77.0 563.2 76.4 563.2 76.3C563.2 76.2 562.9 75.6 562.6 74.9C561.9 73.4 561.4 72.1 561.0 70.9C560.8 70.4 560.5 69.5 560.4 69.0C559.4 66.7 559.3 66.4 559.1 65.5C558.9 65.0 558.7 64.4 558.5 64.1C558.3 63.8 558.1 63.3 558.1 63.0C558.0 62.7 557.8 62.1 557.6 61.7C557.4 61.3 557.0 60.5 556.9 59.9C556.7 59.4 556.3 58.3 556.0 57.5C555.7 56.7 555.3 55.7 555.1 55.2C555.0 54.7 554.7 53.9 554.5 53.6C554.3 53.2 554.1 52.6 553.9 52.2C553.8 51.8 553.5 51.0 553.4 50.5C552.5 48.3 552.3 47.9 552.1 47.0C551.9 46.5 551.7 45.9 551.5 45.5C551.3 45.2 551.1 44.6 551.0 44.1C550.6 42.5 549.6 42.9 548.9 44.9C548.7 45.6 548.3 46.7 548.0 47.4C547.8 48.1 547.3 49.2 547.1 49.8C546.9 50.4 546.6 51.1 546.5 51.4C546.3 51.7 546.1 52.3 546.0 52.7C545.9 53.1 545.7 53.6 545.5 53.8C545.4 54.1 545.1 54.8 544.8 55.5C544.6 56.2 544.1 57.5 543.8 58.4C543.4 59.3 543.1 60.3 543.0 60.6C542.9 60.9 542.6 61.5 542.4 62.0C542.2 62.4 542.0 62.9 542.0 63.1C542.0 63.3 541.8 63.7 541.6 64.0C541.4 64.3 541.1 64.9 541.0 65.4C540.9 65.8 540.7 66.5 540.5 66.8C540.3 67.2 540.1 67.8 540.0 68.3C539.9 68.7 539.7 69.3 539.6 69.5C539.3 69.8 539.2 70.2 538.1 73.3C537.9 74.0 537.6 74.6 537.5 74.8C537.4 74.9 537.2 75.4 537.0 75.9C536.6 77.1 536.0 78.7 535.4 79.9C535.2 80.4 535.0 80.9 535.0 81.0C535.0 81.2 534.9 81.6 534.8 81.8C534.6 82.1 534.4 82.8 534.2 83.4C534.0 84.1 533.6 84.9 533.4 85.2C533.2 85.6 532.9 86.2 532.8 86.6C532.7 87.0 532.6 87.3 532.5 87.4C532.4 87.6 531.8 89.3 531.3 90.7C531.2 91.0 531.3 91.2 531.4 91.5C531.7 91.8 531.7 91.8 549.7 91.8C559.6 91.8 567.9 91.8 568.1 91.7ZM457.0 76.6C457.5 76.5 458.6 76.2 459.3 76.1C460.1 75.9 461.2 75.6 461.6 75.4C462.1 75.2 462.6 75.0 462.7 75.0C462.9 75.0 465.5 73.7 466.2 73.2C469.5 71.0 471.2 69.4 473.0 66.9C473.5 66.2 473.9 65.5 474.0 65.2C474.1 65.0 474.3 64.6 474.4 64.5C475.8 62.8 477.4 58.4 478.6 52.8C479.3 49.5 479.3 38.4 478.6 36.4C478.5 36.0 478.3 35.0 478.1 34.0C477.9 33.0 477.6 31.9 477.4 31.5C477.3 31.1 477.0 30.3 476.9 29.8C476.2 27.7 475.8 26.8 475.5 26.3C475.3 26.1 475.0 25.7 474.9 25.4C473.9 23.3 470.0 19.1 467.8 17.9C462.7 15.0 460.8 14.7 450.7 14.5C444.3 14.5 443.9 14.5 443.5 14.8C443.0 15.2 442.9 76.4 443.5 76.8C443.9 77.2 455.8 77.0 457.0 76.6Z"/>
+</defs></svg>
 
-<header id="hdr">
-  <a href="#top" class="logo">Li Desheng<small>李德胜</small></a>
-  <nav><a href="#work">作品</a><a href="#films">影像</a><a href="#about">关于</a><a href="#contact">联系</a></nav>
-  <button id="sound" aria-pressed="false"><i><b></b><b></b><b></b></i><span>音乐</span></button>
-</header>
+<nav aria-label="主导航" data-a="aria-label:a_nav">
+ <a class="word" href="#home">Li Desheng</a>
+ <div><a href="#work" data-t="n_work">作品</a><a href="#off-grain">OFF GRAIN</a><a href="#films" data-t="n_films">影片</a><a href="#about" data-t="n_about">关于</a><a href="#contact" data-t="n_contact">联系</a></div>
+ <p id="lang" role="group" aria-label="语言 Language 언어"><button data-l="0" lang="zh-CN">中文</button><button data-l="1" lang="en">EN</button><button data-l="2" lang="ko">한국어</button></p>
+</nav>
 
 <main>
-<section class="hero" id="top">
-  <div class="stick" id="stick">
-    <div class="bigname" aria-hidden="true"><span>Li Desheng</span></div>
-    <canvas id="shadow" aria-hidden="true"></canvas>
-    <canvas id="fx" aria-hidden="true" style="pointer-events:none"></canvas>
-    <canvas id="cloth" aria-label="可以拉扯的数字面料，上面印着作品"></canvas>
-    <div class="hud">
-      <div class="who"><b>李德胜</b><span class="en">时装设计师 · 数字艺术创作者 — Fashion Designer & Digital Artist</span></div>
-      <div class="now"><span class="k" id="nowK">01 / 05</span><b id="nowT"></b><div class="dots" id="dots"></div></div>
-    </div>
+<div class="view" id="v-home">
+<header id="home">
+ <h1>LI DESHENG</h1>
+ <div class="role"><p><b data-t="name">李德胜</b><br><span data-t="lead">时装设计师，数字艺术创作者</span></p>
+ <label for="angle0"><span><span data-t="angle">布纹偏离</span> <output id="deg0" for="angle0">12°</output></span><input id="angle0" type="range" min="-45" max="45" value="12"></label></div>
+ <div class="slats"><div id="slats"></div></div>
+</header>
+<a class="lead-in" href="#off-grain"><img src="assets/lineup.jpg" alt="红格配色的系列全景，六个站姿立于烟与余烬之前" data-a="alt:a_line">
+ <span class="cap"><span><svg viewBox="10 6 750 148" role="img" aria-label="OFF GRAIN"><use href="#w"/></svg><p data-t="comp">2027 汉帛奖中国女装设计大赛</p></span><span class="go" data-t="enter">进入系列</span></span></a>
+<div id="work">
+<section class="set " id="unfixed"><header><h2 data-t="k0">未定之形 UNFIXED FORM</h2><p>12</p></header><div class="strip many" data-set="0"></div></section>
+<section class="set " id="fashion"><header><h2 data-t="k1">服装设计</h2><p>37</p></header><div class="wall" data-set="1"></div></section>
+<section class="set ink" id="runway"><header><h2 data-t="k2">实物秀场</h2><p>7</p></header><div class="strip many" data-set="2"></div></section>
+<section class="set night" id="digital"><header><h2 data-t="k3">中国时装周数字艺术</h2><p>18</p></header><div class="wall" data-set="3"></div></section>
+<section class="set wine" id="portrait"><header><h2 data-t="k4">AI 虚拟模特</h2><p>16</p></header><div class="strip many" data-set="4"></div></section>
+</div>
+<section class="cine" id="films"><div class="big"><video id="cv" controls playsinline preload="none"></video><p class="err" id="cerr" role="status" hidden></p></div>
+ <div class="list"><h2 data-t="n_films">影片</h2><ul id="clist"></ul></div></section>
+</div>
+
+<div class="view" id="v-og" hidden>
+<div id="off-grain"></div>
+<header id="top">
+ <h1 style="position:absolute;clip-path:inset(50%)">OFF GRAIN</h1>
+ <svg class="mark" viewBox="10 6 750 148" aria-hidden="true">
+  <defs><pattern id="p" width="5.2" height="5.2" patternUnits="userSpaceOnUse"><rect width="5.2" height="5.2" fill="#5677bd"/><rect width="1.35" height="5.2" fill="#fff"/></pattern></defs>
+  <use href="#w" fill="url(#p)"/>
+ </svg>
+ <video id="hero" src="assets/hero.mp4" poster="assets/hero.jpg" muted loop playsinline preload="none" aria-label="五个造型迎面奔跑、腾空" data-a="aria-label:a_hero"></video>
+ <div class="tilt">
+  <label for="angle"><span><span data-t="angle">布纹偏离</span> <output id="deg" for="angle">12°</output></span>
+  <input id="angle" type="range" min="-45" max="45" value="12"></label>
+  <p><span data-t="comp">2027 汉帛奖中国女装设计大赛</span><br><span data-t="sum">五个造型，两组配色</span></p>
+ </div>
+</header>
+
+<section id="idea">
+ <div class="pin">
+  <div class="txt"><div class="grain"></div>
+   <h2 data-t="h_idea">离开布纹，衣服开始转向</h2>
+   <p data-t="idea1">Off grain 是裁剪用语：裁片没有顺着布纹摆放。面料会因此扭转、下坠，不再服帖。</p>
+   <p data-t="idea2">这个系列把衬衫、西装和皮衣拆开，让条纹斜着走，让前襟错位，让袖子离开手臂原来的轮廓。</p>
   </div>
+  <video id="turn" src="assets/turn.mp4" poster="assets/turn.jpg" muted playsinline preload="none" aria-label="一人转身，其余四人从身后出现" data-a="aria-label:a_turn"></video>
+ </div>
 </section>
 
-<section class="band" id="work">
-  <div class="head">
-    <h2>Selected Work<small>精选作品</small></h2>
-  </div>
-  <div id="rails"></div>
-  <div class="rail-hint"><span id="allCount"></span><button class="btn" data-open="all">查看全部作品 <i>→</i></button></div>
-</section>
+<section id="looks"><h2 data-t="h_looks">左右拖动，让每一套动起来</h2><div id="list"></div></section>
 
-<section class="band films" id="films">
-  <div class="head">
-    <h2>Films<small>放映间 · AI 影像与商业合作</small></h2>
-  </div>
-  <div class="cinema">
-    <div class="scr" id="scr"><canvas id="scrC" aria-label="投影影片的布质银幕"></canvas><canvas id="scrF" aria-hidden="true" style="pointer-events:none"></canvas><video id="scrV" muted loop playsinline crossorigin="anonymous" preload="none"></video></div>
-    <div class="scap"><span class="k" id="sK">01</span><span><b id="sT"></b><span class="en" id="sE"></span></span><button class="btn lt" id="sPlay">有声全屏播放 ▶</button></div>
-  </div>
-  <div class="fstrip" id="fstrip"></div>
-  <p class="strip-n" id="stripN"></p>
-</section>
+<section id="detail"><h2 data-t="h_detail">五处局部</h2><div class="strip" id="strip"></div></section>
 
-<section class="band" id="about">
-  <div class="head"><h2>About<small>关于我</small></h2></div>
-  <div class="about">
-    <div class="tagcard rv" id="tagcard"><span class="str"></span><div class="tc"><div>
-      <p class="lead">以设计实践为核心，持续进行系列服装创作、数字时尚实验与教学研究，探索实体与虚拟之间的服装表达。</p>
-      <p class="roles">韩国釜山大学助理讲师 · 广州拓肯数字科技创意总监 · 中国服装设计师协会会员 · 北京服装设计师协会会员 · 美图 KOOZEE 官方合作讲师</p>
-      <div class="hl">
-        <div><a class="hlink" href="https://weibo.com/1835302403/R0UIQxKPz" target="_blank" rel="noopener"><i>CFW</i><b>中国国际时装周数字时尚单元</b><span class="en">《锐 · 深海纪元》· 中国时装周报道</span></a></div>
-        <div><a class="hlink" href="/press/am-company-2023.html"><i>2023</i><b>AM Company 环保时装设计大赛 · 大奖</b><span class="en">阅读中文摘要</span></a></div>
-        <div><i>AI</i><b>韩国釜山 AI 设计挑战赛冠军</b><span class="en">Busan AI Design Challenge</span></div>
-      </div>
-      <div class="dets">
-      <details><summary>更多荣誉<i>+</i></summary><div class="dl">
-        <p><span>Top</span><span>京津冀百强新锐设计师</span></p>
-        <p><span>20+</span><span>汉帛奖、虎门杯、常熟杯、釜山国际设计大奖等二十余项荣誉</span></p></div></details>
-      <details><summary>研究与出版<i>+</i></summary><div class="dl">
-        <p><span>2026</span><span>Human–AI Hybrid Approach to Culturally Grounded Textile Pattern Generation<em>FASHION NEXUS 2026 会议海报 · Lee Yoon Kyung, Desheng Li</em></span></p>
-        <p><span>2025</span><span>A Qualitative Comparison of Upcycling and Conventional Design Development in a Fashion Design Studio Class<em>Journal of the Korean Society of Clothing and Textiles, 49(5), 1061–1079<a class="doi" href="https://doi.org/10.5850/JKSCT.2025.49.5.1061" target="_blank" rel="noopener">阅读论文 ↗</a></em></span></p>
-        <p><span>2024</span><span>Could Punk Style be the New Solution for Up-Cycling Fashion?<em>International Journal of Costume and Fashion, 24(2), 13–26<a class="doi" href="https://doi.org/10.7233/ijcf.2024.24.2.013" target="_blank" rel="noopener">阅读论文 ↗</a></em></span></p>
-        <p><span>Book</span><span>《数字时尚》DIGITAL FASHION DESIGN<em>合著 · 釜山大学出版文化院</em></span></p></div></details>
-      <details><summary>艺术展览<i>+</i></summary><div class="dl">
-        <p><span>北京</span><span>时间的褶皱 · 房莹艺术展<em>嘉德艺术中心 · 与“金顶奖”设计师房莹合作，负责数字时尚设计</em></span></p>
-        <p><span>2019</span><span>《逆流成河》<em>入选 2019 中国国际纤维艺术展</em></span></p></div></details>
-      </div>
-      </div><div>
-      <div class="press">
-        <p class="ph">报道与官方视频</p>
-        <a class="pl" href="https://weibo.com/1835302403/R0UIQxKPz" target="_blank" rel="noopener" data-cur="打开"><span>中国时装周 · 李德胜个人报道</span><span class="en">微博原文 ↗</span></a>
-        <a class="pl" href="/press/am-company-2023.html" data-cur="打开"><span>AM Company 环保时装设计大赛 · 获奖报道</span><span class="en">MEGA ECONOMY · 中文摘要 ↗</span></a>
-        <div class="yt">
-          <button data-yt="K9QFoSH4rSs" data-ytt="获奖作品 Lookbook 拍摄现场" data-cur="播放"><div class="im"><img loading="lazy" src="https://i.ytimg.com/vi/K9QFoSH4rSs/hqdefault.jpg" alt=""></div>获奖作品 Lookbook 拍摄现场<br><span class="en">Official Lookbook · Behind the Scenes</span></button>
-          <button data-yt="y_UCDlFRf-s" data-ytt="第2届比赛与颁奖现场" data-cur="播放"><div class="im"><img loading="lazy" src="https://i.ytimg.com/vi/y_UCDlFRf-s/hqdefault.jpg" alt=""></div>第2届比赛与颁奖现场<br><span class="en">The 2nd AM Company Competition · Event & Awards</span></button>
-        </div>
-      </div>
-
-    </div></div></div>
-  </div>
+<section id="film" aria-label="精华短片" data-a="aria-label:a_film">
+ <div class="reel">
+  <button class="screen" id="screen" aria-label="播放或暂停短片" data-a="aria-label:a_screen"><video id="reel" src="assets/reel.mp4" poster="assets/reel.jpg" muted loop playsinline preload="none"></video></button>
+  <div class="side"><h2 data-t="h_film">十五秒，七个瞬间</h2><ul id="shots"></ul>
+   <div class="ctl"><button id="play" data-t="play">播放</button><button id="slow" aria-pressed="false" data-t="slow">慢放</button><button id="snd" aria-pressed="false" data-t="son">打开声音</button></div></div>
+ </div>
+ <div class="time" id="time"><b id="head"></b><input id="seek" type="range" min="0" max="15.1" step="0.04" value="0" aria-label="拖动浏览短片" data-a="aria-label:a_seek"></div>
 </section>
-
-<section class="contact" id="contact">
-  <figure class="me"><img data-src="archive-avatar-bw.jpg" alt="李德胜肖像"><figcaption>李德胜 · Li Desheng</figcaption></figure>
-  <div><h2>Let’s make<br>something new.</h2><p>课程教学 · 时尚影像 · 数字时装 · 品牌视觉</p></div>
-  <div class="clist">
-    <div><small>邮箱 Email</small><a href="mailto:pnu.pusan@gmail.com">pnu.pusan@gmail.com</a></div>
-    <div><small>微信 · 复制</small><button id="wx">LDSH557788</button></div>
-    <div><small>课程</small><a href="https://lidesheng.art/course/">AI 服装设计大师课 →</a></div>
-  </div>
-  <div class="foot"><span>© 2026 李德胜 LI DESHENG</span><a href="#top">回到顶部 ↑</a></div>
-</section>
+<div class="finale">
+ <figure><svg class="mark" viewBox="10 6 750 148" role="img" aria-label="OFF GRAIN"><use href="#w"/></svg>
+  <figcaption data-t="comp">2027 汉帛奖中国女装设计大赛</figcaption>
+  <div class="wide" tabindex="0" role="region" aria-label="系列全景，可横向滑动" data-a="aria-label:a_wide"><img src="assets/lineup.jpg" alt="红格配色的系列全景，六个站姿立于烟与余烬之前" data-a="alt:a_line"></div></figure>
+ <div class="back"><a class="go" href="#work" data-t="back">返回全部作品</a></div></div>
+</div>
 </main>
 
-<div id="all" role="dialog" aria-modal="true" aria-label="全部作品">
-  <div class="all-top"><h3>All Works <span class="en" id="allN"></span></h3><button class="btn" id="allX">关闭 ✕</button></div>
-  <div class="filters" id="filters"></div>
-  <div class="grid" id="grid"></div>
+<div id="end">
+ <!-- 个人信息：来自 lidesheng.art -->
+ <section id="about">
+  <img src="assets/avatar.jpg" alt="李德胜" data-a="alt:a_me">
+  <div>
+   <h2><b data-t="name">李德胜</b><span data-t="name2">Li Desheng</span></h2>
+   <p class="lead" data-t="lead">时装设计师，数字艺术创作者</p>
+   <p data-t="bio">以设计实践为核心，持续进行系列服装创作、数字时尚实验与教学研究，探索实体与虚拟之间的服装表达。</p>
+   <ul><li data-t="role0">韩国釜山大学助理讲师</li><li data-t="role1">广州拓肯数字科技创意总监</li><li data-t="role2">中国服装设计师协会会员</li><li data-t="role3">北京服装设计师协会会员</li><li data-t="role4">美图 KOOZEE 官方合作讲师</li></ul>
+  </div>
+  <div class="hon"><h3 data-t="h_hon">荣誉</h3>
+   <ul><li data-t="hon0">2023 AM Company 环保时装设计大赛大奖</li><li data-t="hon1">韩国釜山 AI 设计挑战赛冠军</li><li data-t="hon2">京津冀百强新锐设计师</li><li data-t="hon3">中国国际时装周数字时尚单元《锐 · 深海纪元》</li><li data-t="hon4">汉帛奖、虎门杯、常熟杯、釜山国际设计大奖等二十余项荣誉</li></ul>
+  </div>
+ </section>
+
+ <section id="study">
+  <div class="pp"><h3 data-t="h_pub">研究与出版</h3><ul>
+   <li><b>Human–AI Hybrid Approach to Culturally Grounded Textile Pattern Generation</b><small>FASHION NEXUS 2026, <span data-t="poster">会议海报</span>. Lee Yoon Kyung, Desheng Li</small></li>
+   <li><b>A Qualitative Comparison of Upcycling and Conventional Design Development in a Fashion Design Studio Class</b><small>Journal of the Korean Society of Clothing and Textiles, 49(5), 1061–1079, 2025. <a href="https://doi.org/10.5850/JKSCT.2025.49.5.1061" data-t="read">阅读论文</a></small></li>
+   <li><b>Could Punk Style be the New Solution for Up-Cycling Fashion?</b><small>International Journal of Costume and Fashion, 24(2), 13–26, 2024. <a href="https://doi.org/10.7233/ijcf.2024.24.2.013" data-t="read">阅读论文</a></small></li>
+   <li><b>Digital Fashion Design</b><small data-t="book">《数字时尚》，合著，釜山大学出版文化院</small></li></ul></div>
+  <div class="cv"><img src="thumbs/book-digital-fashion-cover.webp" alt="Digital Fashion Design"><img src="thumbs/fashion-nexus-2026-human-ai-pattern-poster.webp" alt="FASHION NEXUS 2026"></div>
+  <h3 class="hd" data-t="h_ex">展览与报道</h3>
+  <figure class="ex"><img src="thumbs/exhibition-folds-of-time.webp" alt=""><figcaption><b data-t="ex1">时间的褶皱，房莹艺术展</b><span data-t="ex1s">北京嘉德艺术中心。与“金顶奖”设计师房莹合作，负责数字时尚设计</span></figcaption></figure>
+  <figure class="ex"><img src="thumbs/exhibition-against-the-current-2019.webp" alt=""><figcaption><b data-t="ex2">《逆流成河》</b><span data-t="ex2s">入选 2019 中国国际纤维艺术展</span></figcaption></figure>
+  <ul class="ex">
+   <li><a href="https://weibo.com/1835302403/R0UIQxKPz" data-t="pr1">中国时装周：李德胜个人报道</a></li>
+   <li><a href="https://lidesheng.art/press/am-company-2023.html" data-t="pr2">AM Company 环保时装设计大赛获奖报道</a></li>
+   <li><a href="https://www.youtube.com/watch?v=K9QFoSH4rSs" data-t="pr3">获奖作品 Lookbook 拍摄现场（视频）</a></li>
+   <li><a href="https://www.youtube.com/watch?v=y_UCDlFRf-s" data-t="pr4">第 2 届 AM Company 大赛与颁奖现场（视频）</a></li></ul>
+ </section>
+ <footer id="contact"><h2 data-t="n_contact">联系</h2>
+  <dl><dt data-t="mail">邮箱</dt><dd><a href="mailto:pnu.pusan@gmail.com">pnu.pusan@gmail.com</a></dd></dl>
+  <dl><dt data-t="wechat">微信</dt><dd><button id="wx" aria-live="polite" data-t="wx0">LDSH557788，点击复制</button></dd></dl>
+  <dl><dt data-t="class">课程</dt><dd><a href="https://lidesheng.art/course/" data-t="class1">AI 服装设计大师课</a></dd></dl>
+ </footer>
 </div>
 
-<div id="lb" role="dialog" aria-modal="true" aria-label="作品浏览">
-  <div class="top"><span class="cnt" id="lbc"></span><button class="btn" id="lbx">关闭 ✕</button></div>
-  <div class="stage2" id="lbs"><button class="nav pv" id="lbp" aria-label="上一张">←</button><img id="lbi" alt=""><video id="lbv" controls playsinline hidden></video><button class="nav nx" id="lbn" aria-label="下一张">→</button></div>
-  <div class="bot"><div class="lt"><b id="lbt"></b><span class="en" id="lbe"></span></div><span class="en" id="lbg"></span><a id="lbo" target="_blank" rel="noopener" hidden>在 YouTube 打开 ↗</a></div>
-</div>
-<audio id="bgm" loop preload="none"></audio>
+<dialog id="view" aria-labelledby="vt"><div class="in"><div class="pic"><img id="vi" alt=""></div><div class="bar"><p><span id="vt"></span><small id="vs"></small></p><button id="vp" data-a="aria-label:prev" aria-label="上一张">←</button><button id="vn" data-a="aria-label:next" aria-label="下一张">→</button><button id="vx" data-t="close">关闭</button></div></div></dialog>
 
 <script>
 {
-/* 部署到 lidesheng.art 仓库时可把 BASE 改为 '' 使用相对路径 */
-const BASE='https://lidesheng.art/';
-const U=f=>BASE+f;
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const pad2=n=>String(n).padStart(2,'0');
+const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
-/* ---------------- 作品数据（取自 lidesheng.art） ---------------- */
-const UF=[['01-red-geometry','灰格解构 · 赤色几何','Grey Check / Crimson Geometry'],['02-plaid-tailoring','灰格解构 · 结构剪裁','Grey Check / Tailoring Study'],['03-metallic-space','灰格解构 · 金属空间','Grey Check / Metallic Space'],['04-navy-assemblage','深蓝拼接 · 结构重组','Navy Assemblage / Constructed Form'],['05-charcoal-layers','灰调重构 · 层叠造型','Charcoal Layers / Reconstruction'],['06-yellow-glass','深蓝拼接 · 荧光玻璃','Navy Assemblage / Yellow Glass'],['07-black-eclipse','深蓝拼接 · 黑色日蚀','Navy Assemblage / Black Eclipse'],['08-navy-editorial','深蓝拼接 · 精裁造型','Navy Assemblage / Editorial Look'],['09-neon-installation','深蓝拼接 · 霓虹装置','Navy Assemblage / Neon Installation'],['10-ice-monolith','冰川纪事 · 金色裂隙','Glacial Monolith / Golden Fracture'],['11-black-blue-stripes','条纹解构 · 黑蓝交叠','Striped Deconstruction / Black & Blue'],['12-denim-textile','蓝调重构 · 织物肌理','Blue Reconstruction / Textile Texture']]
- .map(([f,c,e])=>({src:`assets/unfixed-form-2026/unfixed-form-${f}.jpg`,c,e,cat:'Unfixed Form'}));
+/* —— 全部文字：每行依次是 中文、English、한국어，在这里改 —— */
+const T={
+n_looks:['造型','Looks','룩'],
+n_detail:['局部','Details','디테일'],
+n_film:['影像','Film','영상'],
+n_about:['关于','About','소개'],
+n_contact:['联系','Contact','연락처'],
+angle:['布纹偏离','Off grain by','식서 이탈'],
+comp:['2027 汉帛奖中国女装设计大赛','2027 Hempel Award, China Womenswear Design Contest','2027 한보상(Hempel Award) 중국 여성복 디자인 대회'],
+sum:['五个造型，两组配色','Five looks, two colourways','다섯 가지 룩, 두 가지 배색'],
+h_idea:['离开布纹，衣服开始转向','Leave the grain and the garment starts to turn','식서를 벗어나면 옷이 돌기 시작한다'],
+idea1:['Off grain 是裁剪用语：裁片没有顺着布纹摆放。面料会因此扭转、下坠，不再服帖。','Off grain is a cutting term: the pattern piece is not laid along the grain of the cloth. The fabric twists and drops, and no longer sits flat.','오프 그레인은 재단 용어로, 옷본을 식서 방향에 맞추지 않고 놓는다는 뜻이다. 그러면 원단은 비틀리고 처지며 더는 반듯하게 놓이지 않는다.'],
+idea2:['这个系列把衬衫、西装和皮衣拆开，让条纹斜着走，让前襟错位，让袖子离开手臂原来的轮廓。','This collection takes apart the shirt, the suit and the leather jacket. Stripes run at a slant, fronts fall out of line, and sleeves leave the outline of the arm.','이 컬렉션은 셔츠와 수트, 가죽 재킷을 해체한다. 줄무늬는 비스듬히 흐르고, 앞판은 어긋나며, 소매는 팔의 윤곽에서 벗어난다.'],
+h_looks:['左右拖动，让每一套动起来','Drag sideways to set each look in motion','좌우로 밀면 룩이 움직인다'],
+h_detail:['五处局部','Five details','다섯 가지 디테일'],
+h_film:['十五秒，七个瞬间','Fifteen seconds, seven moments','15초, 일곱 순간'],
+play:['播放','Play','재생'],
+pause:['暂停','Pause','일시정지'],
+slow:['慢放','Slow motion','슬로 모션'],
+norm:['原速','Normal speed','원래 속도'],
+son:['打开声音','Sound on','소리 켜기'],
+soff:['关闭声音','Sound off','소리 끄기'],
+name:['李德胜','Li Desheng','리더셩'],
+name2:['Li Desheng','李德胜','Li Desheng'],
+lead:['时装设计师，数字艺术创作者','Fashion designer and digital artist','패션 디자이너, 디지털 아티스트'],
+bio:['以设计实践为核心，持续进行系列服装创作、数字时尚实验与教学研究，探索实体与虚拟之间的服装表达。','Working from design practice, I make collections, experiment with digital fashion, and teach and research, looking for what clothing can say between the physical and the virtual.','디자인 실무를 중심으로 컬렉션 제작, 디지털 패션 실험, 교육과 연구를 이어 가며 실물과 가상 사이의 의복 표현을 탐구한다.'],
+role0:['韩国釜山大学助理讲师','Assistant lecturer, Pusan National University, South Korea','부산대학교 조교 강사'],
+role1:['广州拓肯数字科技创意总监','Creative director, TOPKEN, Guangzhou','광저우 TOPKEN(拓肯) 크리에이티브 디렉터'],
+role2:['中国服装设计师协会会员','Member, China Fashion Designers Association','중국패션디자이너협회 회원'],
+role3:['北京服装设计师协会会员','Member, Beijing Fashion Designers Association','베이징패션디자이너협회 회원'],
+role4:['美图 KOOZEE 官方合作讲师','Official partner instructor, Meitu KOOZEE','메이투 KOOZEE 공식 협력 강사'],
+h_hon:['荣誉','Honours','수상 및 경력'],
+hon0:['2023 AM Company 环保时装设计大赛大奖','Grand Prize, AM Company Eco-Friendly Fashion Contest, 2023','2023 에이엠컴퍼니 친환경 패션 공모전 대상'],
+hon1:['韩国釜山 AI 设计挑战赛冠军','Winner, Busan AI Design Challenge, South Korea','부산 AI 디자인 챌린지 우승'],
+hon2:['京津冀百强新锐设计师','Top 100 Emerging Designers, Beijing-Tianjin-Hebei','징진지(베이징·톈진·허베이) 신예 디자이너 100인'],
+hon3:['中国国际时装周数字时尚单元《锐 · 深海纪元》','“锐 · 深海纪元” (Deep Sea Era), digital fashion section, China Fashion Week','중국국제패션위크 디지털 패션 부문 〈锐 · 深海纪元〉(심해기원)'],
+hon4:['汉帛奖、虎门杯、常熟杯、釜山国际设计大奖等二十余项荣誉','More than twenty honours, including the Hempel Award, Humen Cup, Changshu Cup and Busan International Design Award','한보상(Hempel Award), 후먼컵, 창수컵, 부산국제디자인어워드 등 20여 건'],
+mail:['邮箱','Email','이메일'],
+wechat:['微信','WeChat','위챗'],
+site:['个人网站','Website','웹사이트'],
+wx0:['LDSH557788，点击复制','LDSH557788, tap to copy','LDSH557788, 눌러서 복사'],
+wx1:['LDSH557788，已复制','LDSH557788, copied','LDSH557788, 복사됨'],
+wx2:['LDSH557788，请长按或选中复制','LDSH557788, select it to copy','LDSH557788, 길게 눌러 복사'],
+n_work:['作品','Work','작품'],
+n_films:['影片','Films','필름'],
+enter:['进入系列','Enter the collection','컬렉션 보기'],
+back:['返回全部作品','Back to all work','전체 작품으로'],
+k0:['未定之形 UNFIXED FORM','Unfixed Form','언픽스드 폼 UNFIXED FORM'],
+k1:['服装设计','Fashion design','패션 디자인'],
+k2:['实物秀场','Physical runway','실물 런웨이'],
+k3:['中国时装周数字艺术','CFW digital art','중국패션위크 디지털 아트'],
+k4:['AI 虚拟模特','AI virtual models','AI 가상 모델'],
+h_pub:['研究与出版','Research and publications','연구와 출판'],
+poster:['会议海报','conference poster','학회 포스터'],
+read:['阅读论文','Read the paper','논문 보기'],
+book:['《数字时尚》，合著，釜山大学出版文化院','Co-author. Pusan National University Press','공저, 부산대학교출판문화원'],
+h_ex:['展览与报道','Exhibitions and press','전시와 보도'],
+ex1:['时间的褶皱，房莹艺术展','The Folds of Time, Fang Ying art exhibition','시간의 주름, 팡잉(房莹) 예술전'],
+ex1s:['北京嘉德艺术中心。与“金顶奖”设计师房莹合作，负责数字时尚设计','Guardian Art Center, Beijing. Digital fashion design, in collaboration with Golden Top Award designer Fang Ying','베이징 가디언 아트센터. 금정상(金顶奖) 수상 디자이너 팡잉과 협업, 디지털 패션 디자인 담당'],
+ex2:['《逆流成河》','Against the Current','역류성하(逆流成河)'],
+ex2s:['入选 2019 中国国际纤维艺术展','Selected for the 2019 China International Fiber Art Exhibition','2019 중국국제섬유예술전 입선'],
+pr1:['中国时装周：李德胜个人报道','China Fashion Week: profile of Li Desheng (Weibo)','중국패션위크: 리더셩 개인 보도 (웨이보)'],
+pr2:['AM Company 环保时装设计大赛获奖报道','AM Company contest award report (in Chinese)','에이엠컴퍼니 공모전 수상 보도 (중국어)'],
+pr3:['获奖作品 Lookbook 拍摄现场（视频）','Behind the scenes of the winning lookbook (video)','수상작 룩북 촬영 현장 (영상)'],
+pr4:['第 2 届 AM Company 大赛与颁奖现场（视频）','The 2nd AM Company contest and awards (video)','제2회 에이엠컴퍼니 공모전 시상식 (영상)'],
+class:['课程','Course','강좌'],
+class1:['AI 服装设计大师课','AI fashion design masterclass (in Chinese)','AI 패션 디자인 마스터클래스 (중국어)'],
+close:['关闭','Close','닫기'],
+prev:['上一张','Previous','이전'],
+next:['下一张','Next','다음'],
+verr:['影片没有加载成功，请检查网络后再点一次。','The film did not load. Check your connection and select it again.','영상을 불러오지 못했습니다. 연결을 확인한 뒤 다시 선택하세요.'],
+title:['李德胜 Li Desheng 作品集','Li Desheng portfolio','리더셩 Li Desheng 포트폴리오'],
+a_nav:['主导航','Main navigation','주 메뉴'],
+a_home:['OFF GRAIN 回到顶部','OFF GRAIN, back to top','OFF GRAIN 맨 위로'],
+a_hero:['五个造型迎面奔跑、腾空','Five looks running towards the camera and leaping','다섯 룩이 정면으로 달려와 뛰어오르는 장면'],
+a_turn:['一人转身，其余四人从身后出现','One model turns and four more appear behind','한 모델이 돌아서자 뒤에서 네 명이 나타나는 장면'],
+a_film:['精华短片','Highlight film','하이라이트 영상'],
+a_screen:['播放或暂停短片','Play or pause the film','영상 재생 또는 일시정지'],
+a_seek:['拖动浏览短片','Scrub through the film','영상 탐색'],
+a_wide:['系列全景，可横向滑动','Full line-up, scrolls sideways','전체 라인업, 가로로 스크롤'],
+a_line:['红格配色的系列全景，六个站姿立于烟与余烬之前','The line-up in red tartan, six figures standing before smoke and embers','연기와 잔불 앞에 선 여섯 인물, 붉은 타탄 배색의 전체 라인업'],
+a_me:['李德胜','Portrait of Li Desheng','리더셩 인물 사진'],
+look:['造型','Look','룩'],
+red:['红格配色','red tartan colourway','붉은 타탄 배색'],
+l1t:['泼刷前襟，抽褶斜裙','Brushed fronts, gathered slant skirt','붓질한 앞판, 사선 셔링 스커트'],
+l1v:['跃起','Leap','도약'],
+l1p0:['短外套前襟翻折成两片，表面刷白','Cropped jacket with fronts folded into two panels and brushed white','앞판을 두 장으로 접어 흰색으로 붓질한 짧은 재킷'],
+l1p1:['肩部覆蓝白条纹布，袖子由黑皮革渐变到灰呢','Blue and white stripe over the shoulders; sleeves fade from black leather to grey wool','어깨에는 파란 줄무늬 원단, 소매는 검은 가죽에서 회색 울로 이어지는 그러데이션'],
+l1p2:['长短不对称的灰色裙，条纹布斜向抽褶','Grey skirt cut to two lengths, with striped cloth gathered across it','길이가 다른 회색 스커트 위로 비스듬히 주름 잡은 줄무늬 원단'],
+l2t:['错襟西装，及膝短裤','Crossed jacket, knee-length shorts','엇갈린 재킷, 무릎 길이 쇼츠'],
+l2v:['腾空','Airborne','공중으로'],
+l2p0:['西装前片斜向交叠，衣角冲出侧缝','Jacket fronts cross at a slant, one corner pushing past the side seam','비스듬히 겹친 재킷 앞판, 옆선 밖으로 튀어나온 모서리'],
+l2p1:['左右下摆分别接粗粒针织和蓝白条纹','One hem in nubbly knit, the other in blue and white stripe','한쪽 밑단은 굵은 니트, 다른 쪽은 파란 줄무늬'],
+l2p2:['白色滚边标出原来的口袋位置','White piping marks where the pocket used to be','흰색 파이핑으로 표시한 원래 주머니 자리'],
+l3t:['瀑布裙摆，黑色缎面','Cascading hem, black satin','폭포처럼 흐르는 밑단, 검은 새틴'],
+l3v:['奔跑','Run','질주'],
+l3p0:['戗驳领上衣只保留一侧完整的肩','Peak-lapel jacket that keeps only one full shoulder','한쪽 어깨만 온전히 남긴 피크드 라펠 재킷'],
+l3p1:['袖子外侧堆褶，内侧露出条纹衬衫布','Sleeves ruched on the outside, striped shirting showing inside','바깥쪽은 주름이 쌓이고 안쪽은 줄무늬 셔츠 원단이 드러나는 소매'],
+l3p2:['裙摆条纹竖、横交替，沿斜线层层翻落','Stripes switch between vertical and horizontal as the skirt falls in layers','세로와 가로로 바뀌는 줄무늬가 사선을 따라 겹겹이 떨어지는 스커트'],
+l4t:['半件西装，半件衬衫','Half a suit, half a shirt','반은 수트, 반은 셔츠'],
+l4v:['击掌','High five','하이파이브'],
+l4p0:['一侧西装完整，另一侧裁空，接蓝色网眼袖','One side a whole jacket, the other cut away and joined to a blue mesh sleeve','한쪽은 온전한 재킷, 다른 쪽은 잘라 내고 파란 메시 소매를 연결'],
+l4p1:['皮革袖用金属拉链分段，袖山堆高','Leather sleeves divided by metal zips, built high at the shoulder','금속 지퍼로 나눈 가죽 소매, 높게 쌓아 올린 소매산'],
+l4p2:['粗细两种条纹在裙片上互相错开','Wide and narrow stripes slip past each other across the skirt','굵고 가는 두 줄무늬가 스커트 위에서 엇갈림'],
+l5t:['环形巨袖，压褶前片','Ringed sleeves, pleated front','고리 모양 소매, 주름 앞판'],
+l5v:['转身','Turn','회전'],
+l5p0:['皮革袖做成同心环，向两侧撑开','Leather sleeves shaped into concentric rings that push outwards','동심원으로 만들어 양옆으로 부풀린 가죽 소매'],
+l5p1:['前片拉丝般的刷痕汇向中心','Fine brushed streaks on the front run towards the centre','앞판의 가는 붓 자국이 중심으로 모임'],
+l5p2:['下摆翻出条纹里布，配宽身短裤','Hem turned out to show striped lining, worn with wide shorts','밑단을 뒤집어 줄무늬 안감을 드러내고 넉넉한 쇼츠를 매치'],
+d0:['泼刷','Brushed','붓질'],
+d0s:['白色刷痕压在黑色前襟上','White strokes over black fronts','검은 앞판 위의 흰 붓 자국'],
+d1:['抽褶','Gathered','셔링'],
+d1s:['条纹布沿中线收缩，纹路随之弯折','Striped cloth drawn in along the centre, bending the lines','가운데를 따라 당겨져 휘어지는 줄무늬'],
+d2:['拉链','Zipped','지퍼'],
+d2s:['金属拉链顺着袖长打开皮革','Metal zips open the leather along the sleeve','소매 길이를 따라 가죽을 여는 금속 지퍼'],
+d3:['翻落','Falling','드레이프'],
+d3s:['同一块条纹，转向后像两种面料','One stripe, turned, reads as two fabrics','방향을 바꾸면 두 원단처럼 보이는 하나의 줄무늬'],
+d4:['拼接','Pieced','패치워크'],
+d4s:['粗粒针织、灰呢与条纹衬衫布相接','Nubbly knit, grey wool and striped shirting meet','굵은 니트, 회색 울, 줄무늬 셔츠 원단의 만남'],
+s0:['迎面奔跑','Head-on run','정면 질주'],
+s1:['俯拍交错','Crossing from above','위에서 본 교차'],
+s2:['凌空一跃','The leap','공중 도약'],
+s3:['空中击掌','Mid-air high five','공중 하이파이브'],
+s4:['人字起跳','V formation','V자 대형'],
+s5:['逼近镜头','Closing in','카메라 앞으로'],
+s6:['集体腾空','All off the ground','모두 함께 점프']};
+/* 作品：[系列, 原图, 宽高比, 中, 英, 韩]；系列 0 未定之形 1 服装设计 2 秀场 3 数字艺术 4 虚拟模特 */
+const WORKS=[
+[0,"assets/unfixed-form-2026/unfixed-form-01-red-geometry.jpg",0.667,"灰格解构 · 赤色几何","Grey Check / Crimson Geometry","회색 체크 해체 · 진홍 기하"],
+[0,"assets/unfixed-form-2026/unfixed-form-02-plaid-tailoring.jpg",0.667,"灰格解构 · 结构剪裁","Grey Check / Tailoring Study","회색 체크 해체 · 구조적 재단"],
+[0,"assets/unfixed-form-2026/unfixed-form-03-metallic-space.jpg",0.667,"灰格解构 · 金属空间","Grey Check / Metallic Space","회색 체크 해체 · 금속 공간"],
+[0,"assets/unfixed-form-2026/unfixed-form-04-navy-assemblage.jpg",0.667,"深蓝拼接 · 结构重组","Navy Assemblage / Constructed Form","네이비 아상블라주 · 구조의 재구성"],
+[0,"assets/unfixed-form-2026/unfixed-form-05-charcoal-layers.jpg",0.667,"灰调重构 · 层叠造型","Charcoal Layers / Reconstruction","차콜 레이어 · 재구성"],
+[0,"assets/unfixed-form-2026/unfixed-form-06-yellow-glass.jpg",0.667,"深蓝拼接 · 荧光玻璃","Navy Assemblage / Yellow Glass","네이비 아상블라주 · 형광 유리"],
+[0,"assets/unfixed-form-2026/unfixed-form-07-black-eclipse.jpg",0.667,"深蓝拼接 · 黑色日蚀","Navy Assemblage / Black Eclipse","네이비 아상블라주 · 검은 일식"],
+[0,"assets/unfixed-form-2026/unfixed-form-08-navy-editorial.jpg",0.667,"深蓝拼接 · 精裁造型","Navy Assemblage / Editorial Look","네이비 아상블라주 · 정교한 테일러링"],
+[0,"assets/unfixed-form-2026/unfixed-form-09-neon-installation.jpg",0.667,"深蓝拼接 · 霓虹装置","Navy Assemblage / Neon Installation","네이비 아상블라주 · 네온 설치"],
+[0,"assets/unfixed-form-2026/unfixed-form-10-ice-monolith.jpg",0.667,"冰川纪事 · 金色裂隙","Glacial Monolith / Golden Fracture","빙하의 기록 · 금빛 균열"],
+[0,"assets/unfixed-form-2026/unfixed-form-11-black-blue-stripes.jpg",0.667,"条纹解构 · 黑蓝交叠","Striped Deconstruction / Black & Blue","줄무늬 해체 · 검정과 파랑의 교차"],
+[0,"assets/unfixed-form-2026/unfixed-form-12-denim-textile.jpg",0.667,"蓝调重构 · 织物肌理","Blue Reconstruction / Textile Texture","블루 재구성 · 직물 질감"],
+[1,"assets/ink-gradient/look-01.webp",0.667,"墨色渐变 · 腾跃","Ink Gradient · In Motion","먹색 그러데이션 · 도약"],
+[1,"assets/ink-gradient/look-02.webp",0.667,"墨色渐变 · 系带短夹克","Ink Gradient · Lace-Up Jacket","먹색 그러데이션 · 레이스업 재킷"],
+[1,"assets/ink-gradient/look-03.webp",0.667,"墨色渐变 · 抽褶长外套","Ink Gradient · Ruched Coat","먹색 그러데이션 · 주름 롱코트"],
+[1,"between-forms-burgundy-20261008.jpg",1.416,"形态之间 · 酒红针织系列","Between Forms · Burgundy Knitwear","형태의 사이 · 버건디 니트"],
+[1,"between-forms-grey-20261008.jpg",1.413,"形态之间 · 灰色针织系列","Between Forms · Grey Knitwear","형태의 사이 · 그레이 니트"],
+[1,"14303.jpeg",0.667,"黑白解构 · 垂坠造型","Black & White Deconstruction · Draped","흑백 해체 · 드레이프 룩"],
+[1,"14306.jpeg",0.667,"黑白解构 · 橄榄绿变奏","Black & White Deconstruction · Olive","흑백 해체 · 올리브 변주"],
+[1,"14300.jpeg",0.8,"黑白解构 · 结构特写","Black & White Deconstruction · Detail","흑백 해체 · 구조 클로즈업"],
+[1,"work-02.jpg",0.667,"黑灰层叠 · 结构造型","Black & Grey Layers · Sculptural","검정과 회색 레이어 · 구조적 룩"],
+[1,"work-03.jpg",0.667,"黑白垂坠 · 长裙造型","Black & White Draping · Long Dress","흑백 드레이프 · 롱드레스"],
+[1,"work-04.jpg",0.667,"灰色条纹 · 解构男装 I","Grey Pinstripes · Menswear I","회색 스트라이프 · 해체 남성복 I"],
+[1,"work-05.jpg",0.667,"灰色条纹 · 解构男装 II","Grey Pinstripes · Menswear II","회색 스트라이프 · 해체 남성복 II"],
+[1,"work-06.jpg",0.667,"黑白拼接 · 层叠造型","Black & White Panels · Layered","흑백 패치워크 · 레이어드 룩"],
+[1,"work-07.jpg",1.414,"青瓷渡岁 · 系列设计","Celadon Across the Years","청자, 세월을 건너다 · 컬렉션"],
+[1,"work-10.jpg",1.414,"羽化 · 系列设计","Metamorphosis","우화(羽化) · 컬렉션"],
+[1,"work-13.jpg",1.414,"万象和鸣 · 系列设计","Resonance of All Things","만상의 화음 · 컬렉션"],
+[1,"work-15.jpg",0.707,"黑白山水 · 系列设计","Monochrome Landscapes","흑백 산수 · 컬렉션"],
+[1,"work-16.jpg",1.414,"干涉场 · 系列设计","Field of Interference","간섭장 · 컬렉션"],
+[1,"work-18.jpg",1.414,"共栖 · 系列设计","Symbiosis","공생 · 컬렉션"],
+[1,"work-19.jpg",1.553,"AFTERBEING · 系列设计","Afterbeing","AFTERBEING · 컬렉션"],
+[1,"work-20.jpg",1.416,"欣欣向荣 · 系列设计","Flourishing","무성한 생장 · 컬렉션"],
+[1,"work-21.jpg",1.336,"云锋叠境 · 系列设计","Layered Cloudscapes","겹겹의 구름 봉우리 · 컬렉션"],
+[1,"work-22.jpg",1.425,"虚空生形","Void Breeds Form","허공에서 태어난 형태"],
+[1,"work-23.jpg",0.708,"服装结构与细节研究","Garment Structure & Detail Study","의복 구조와 디테일 연구"],
+[1,"work-24.jpg",1.684,"层叠服装系列","Layered Garment Collection","레이어드 의상 컬렉션"],
+[1,"work-25.jpg",1.327,"玄素 · 系列设计","Black & White · Collection","현소(玄素) · 컬렉션"],
+[1,"work-26.jpg",1.383,"MORPHOLOGY · 形态研究","Morphology · Form Study","MORPHOLOGY · 형태 연구"],
+[1,"work-27.jpg",0.667,"几何廓形研究 I","Geometric Silhouette Study I","기하학적 실루엣 연구 I"],
+[1,"work-31.jpg",0.704,"不对称廓形 · 长款造型","Asymmetric Silhouette · Long Look","비대칭 실루엣 · 롱 룩"],
+[1,"work-32.jpg",0.704,"不对称廓形 · 高帽造型","Asymmetric Silhouette · Tall Hat","비대칭 실루엣 · 톨 햇"],
+[1,"work-33.jpg",0.667,"不对称廓形 · 黑白拼接","Asymmetric Silhouette · B&W Panels","비대칭 실루엣 · 흑백 패치워크"],
+[1,"work-34.jpg",0.667,"建筑感女装廓形","Architectural Womenswear Silhouette","건축적 여성복 실루엣"],
+[1,"fashion-silver-grey-layered.jpg",0.667,"银灰解构 · 层叠造型","Silver Grey · Layered Look","실버 그레이 해체 · 레이어드 룩"],
+[1,"silver-transit.jpg",0.667,"银灰解构 · 地铁影像","Silver Grey · Metro Editorial","실버 그레이 해체 · 지하철 화보"],
+[1,"silver-motion.jpg",0.667,"银灰解构 · 流动视线","Silver Grey · Moving Perspectives","실버 그레이 해체 · 움직이는 시선"],
+[1,"silver-landscape.jpg",0.667,"银灰解构 · 镜面旷野","Silver Grey · Chrome Landscape","실버 그레이 해체 · 거울빛 황야"],
+[1,"silver-detail.jpg",0.667,"银灰解构 · 材质特写","Silver Grey · Material Close-up","실버 그레이 해체 · 소재 클로즈업"],
+[2,"runway-phvalue-2025-01.jpg",0.667,"PH VALUE 2025 · 秀场造型 01","PH Value 2025 · Runway Look 01","PH VALUE 2025 · 런웨이 룩 01"],
+[2,"runway-phvalue-2025-02.jpg",0.667,"PH VALUE 2025 · 秀场造型 02","PH Value 2025 · Runway Look 02","PH VALUE 2025 · 런웨이 룩 02"],
+[2,"runway-phvalue-2025-03.jpg",0.667,"PH VALUE 2025 · 秀场造型 03","PH Value 2025 · Runway Look 03","PH VALUE 2025 · 런웨이 룩 03"],
+[2,"runway-phvalue-2025-04.jpg",0.667,"PH VALUE 2025 · 秀场造型 04","PH Value 2025 · Runway Look 04","PH VALUE 2025 · 런웨이 룩 04"],
+[2,"runway-keqiao-2025-01.jpg",0.667,"柯桥时尚周 2025 · 秀场造型 01","Keqiao Fashion Week 2025 · Look 01","커차오 패션위크 2025 · 런웨이 룩 01"],
+[2,"runway-keqiao-2025-02.jpg",0.667,"柯桥时尚周 2025 · 秀场造型 02","Keqiao Fashion Week 2025 · Look 02","커차오 패션위크 2025 · 런웨이 룩 02"],
+[2,"runway-keqiao-2025-03.jpg",0.667,"柯桥时尚周 2025 · 秀场造型 03","Keqiao Fashion Week 2025 · Look 03","커차오 패션위크 2025 · 런웨이 룩 03"],
+[3,"work-35.jpg",1.75,"白昼与夜色 · 建筑空间","Day & Night · Architectural Space","낮과 밤 · 건축 공간"],
+[3,"work-36.jpg",0.704,"白昼与夜色 · 红色造型","Day & Night · Red Look","낮과 밤 · 붉은 룩"],
+[3,"work-37.jpg",1.779,"白昼与夜色 · 暗场","Day & Night · Dark Scene","낮과 밤 · 어두운 장면"],
+[3,"work-38.jpg",1.77,"白昼与夜色 · 群像","Day & Night · Ensemble","낮과 밤 · 군상"],
+[3,"work-39.jpg",2.106,"白昼与夜色 · 影像变体","Day & Night · Variation","낮과 밤 · 변주"],
+[3,"work-40.jpg",1.778,"数字服装 · 荒原","Digital Fashion · Wilderness","디지털 의상 · 황야"],
+[3,"work-41.jpg",1.778,"数字服装 · 森林","Digital Fashion · Forest","디지털 의상 · 숲"],
+[3,"work-42.jpg",1.778,"数字服装 · 深海","Digital Fashion · Deep Sea","디지털 의상 · 심해"],
+[3,"work-43.jpg",1.778,"深蓝海洋 · 概念视觉","Deep Blue Ocean","짙푸른 바다 · 콘셉트 비주얼"],
+[3,"work-44.jpg",1.778,"数字服装 · 生物形态","Digital Fashion · Biological Forms","디지털 의상 · 생물 형태"],
+[3,"work-45.jpg",1.778,"数字服装 · 林间光影","Digital Fashion · Forest Light","디지털 의상 · 숲의 빛"],
+[3,"work-46.jpg",1.78,"海洋与虚拟感知","Ocean & Virtual Perception","바다와 가상 지각"],
+[3,"work-47.jpg",1.792,"云海与超现实植物","Cloudscapes & Surreal Plants","운해와 초현실 식물"],
+[3,"work-48.jpg",1.5,"屏幕中的目光","Gaze Through a Screen","화면 속의 시선"],
+[3,"work-49.jpg",1.172,"美妆概念视觉 I","Beauty Concept I","뷰티 콘셉트 비주얼 I"],
+[3,"work-50.jpg",1.172,"美妆概念视觉 II","Beauty Concept II","뷰티 콘셉트 비주얼 II"],
+[3,"work-51.jpg",1.25,"美妆概念视觉 III","Beauty Concept III","뷰티 콘셉트 비주얼 III"],
+[3,"work-52.jpg",1.25,"美妆概念视觉 IV","Beauty Concept IV","뷰티 콘셉트 비주얼 IV"],
+[4,"work-53.jpg",0.667,"人物研究 · 自然雀斑","Natural Freckles","인물 연구 · 자연스러운 주근깨"],
+[4,"work-55.jpg",0.667,"人物研究 · 透明镜片","Clear Lenses","인물 연구 · 투명 렌즈"],
+[4,"work-56.jpg",0.667,"人物研究 · 自然肌理","Natural Skin Texture","인물 연구 · 자연스러운 피부결"],
+[4,"work-57.jpg",0.667,"人物研究 · 侧面光影","Side Lighting","인물 연구 · 측면 조명"],
+[4,"work-58.jpg",0.667,"人物研究 · 黑色肖像","Black Look","인물 연구 · 검은 옷의 초상"],
+[4,"work-59.jpg",1.094,"人物研究 · 模特卡","Model Card","인물 연구 · 모델 카드"],
+[4,"work-60.jpg",0.667,"黑白人物肖像","Black & White Portrait","흑백 인물 초상"],
+[4,"work-61.jpg",0.667,"自然光人物研究 I","Natural Light Study I","자연광 인물 연구 I"],
+[4,"work-62.jpg",0.667,"自然光人物研究 II","Natural Light Study II","자연광 인물 연구 II"],
+[4,"work-63.jpg",0.753,"自然光人物研究 III","Natural Light Study III","자연광 인물 연구 III"],
+[4,"work-64.jpg",0.667,"人物研究 · 冷调肌理","Cool Tones","인물 연구 · 차가운 톤"],
+[4,"work-65.jpg",1.0,"针织造型人物研究 I","Knitwear Portrait I","니트 인물 연구 I"],
+[4,"work-66.jpg",0.75,"针织造型人物研究 II","Knitwear Portrait II","니트 인물 연구 II"],
+[4,"work-67.jpg",0.753,"户外人物 · 黑色外套","Outdoor · Black Coat","야외 인물 · 검은 코트"],
+[4,"work-68.jpg",0.753,"户外人物 · 白色造型","Outdoor · White Look","야외 인물 · 흰색 룩"],
+[4,"work-70.jpg",0.753,"户外人物 · 粉色造型","Outdoor · Pink Look","야외 인물 · 분홍색 룩"]];
+/* 影片：[文件名, 时长, 中, 英, 韩] */
+const FILMS=[
+["film-04","00:07","生物形态 · 时尚影像","Biological Forms","생물 형태 · 패션 영상"],
+["film-off-balance-20261014","00:15","失衡瞬间","Off Balance","균형을 잃는 순간"],
+["film-silver-transit-20261005","00:51","银灰解构 · 未来时尚","Silver Grey Deconstruction","실버 그레이 해체 · 미래 패션"],
+["film-01","01:13","荒原叙事 · 概念短片","Wilderness Narrative","황야의 서사 · 콘셉트 필름"],
+["film-02","00:25","暗场人物 · 叙事影像","Figures in the Dark","어둠 속의 인물 · 서사 영상"],
+["film-03","00:10","深海共生 · 数字时装","Deep Sea Symbiosis","심해 공생 · 디지털 패션"],
+["film-05","00:10","展柜中的时装","Fashion in a Display Case","진열장 속의 옷"],
+["film-06","02:50","釜山大学服装学科宣传片","Pusan National University Promo","부산대학교 의류학과 홍보 영상"],
+["film-07","00:25","时装秀场 · 动态呈现","Runway · Moving Image","런웨이 · 움직이는 장면"],
+["film-08","00:10","建筑空间 · 服装影像","Architectural Space","건축 공간 · 의상 영상"],
+["film-10","00:07","羽翼形态 · 时尚短片","Wing Forms","날개의 형태 · 패션 필름"]];
+const BASE='';
+const LANG=['zh-CN','en','ko'];let L=0;const tr=k=>T[k][L];
+const say=(e,k)=>{e.dataset.t=k;e.textContent=tr(k)};
+const speak=(n,keep)=>{L=n;document.documentElement.lang=LANG[n];document.title=tr('title');
+ document.querySelectorAll('[data-t]').forEach(e=>e.textContent=tr(e.dataset.t));
+ document.querySelectorAll('[data-a]').forEach(e=>{const[a,k]=e.dataset.a.split(':');e.setAttribute(a,tr(k))});
+ document.querySelectorAll('[data-look]').forEach(e=>e.alt=tr('look')+' '+e.dataset.look+', '+tr(e.dataset.k));
+ document.querySelectorAll('[data-w]').forEach(e=>e.textContent=WORKS[e.dataset.w][3+n]);document.querySelectorAll('[data-f]').forEach(e=>e.textContent=FILMS[e.dataset.f][2+n]);
+ document.querySelectorAll('#lang button').forEach((b,i)=>b.setAttribute('aria-pressed',i==n));
+ if(keep)try{localStorage.setItem('offgrain-lang',LANG[n])}catch{}};
 
-const FASHION=[["assets/ink-gradient/look-01.webp","墨色渐变 · 腾跃","Ink Gradient · In Motion"],["assets/ink-gradient/look-02.webp","墨色渐变 · 系带短夹克","Ink Gradient · Lace-Up Jacket"],["assets/ink-gradient/look-03.webp","墨色渐变 · 抽褶长外套","Ink Gradient · Ruched Coat"],['between-forms-burgundy-20261008.jpg','形态之间 · 酒红针织系列','Between Forms · Burgundy Knitwear'],['between-forms-grey-20261008.jpg','形态之间 · 灰色针织系列','Between Forms · Grey Knitwear'],['14303.jpeg','黑白解构 · 垂坠造型','Black & White Deconstruction · Draped'],['14306.jpeg','黑白解构 · 橄榄绿变奏','Black & White Deconstruction · Olive'],['14300.jpeg','黑白解构 · 结构特写','Black & White Deconstruction · Detail'],['work-02.jpg','黑灰层叠 · 结构造型','Black & Grey Layers · Sculptural'],['work-03.jpg','黑白垂坠 · 长裙造型','Black & White Draping · Long Dress'],['work-04.jpg','灰色条纹 · 解构男装 I','Grey Pinstripes · Menswear I'],['work-05.jpg','灰色条纹 · 解构男装 II','Grey Pinstripes · Menswear II'],['work-06.jpg','黑白拼接 · 层叠造型','Black & White Panels · Layered'],['work-07.jpg','青瓷渡岁 · 系列设计','Celadon Across the Years'],['work-10.jpg','羽化 · 系列设计','Metamorphosis'],['work-13.jpg','万象和鸣 · 系列设计','Resonance of All Things'],['work-15.jpg','黑白山水 · 系列设计','Monochrome Landscapes'],['work-16.jpg','干涉场 · 系列设计','Field of Interference'],['work-18.jpg','共栖 · 系列设计','Symbiosis'],['work-19.jpg','AFTERBEING · 系列设计','Afterbeing'],['work-20.jpg','欣欣向荣 · 系列设计','Flourishing'],['work-21.jpg','云锋叠境 · 系列设计','Layered Cloudscapes'],['work-22.jpg','虚空生形','Void Breeds Form'],['work-23.jpg','服装结构与细节研究','Garment Structure & Detail Study'],['work-24.jpg','层叠服装系列','Layered Garment Collection'],['work-25.jpg','玄素 · 系列设计','Black & White · Collection'],['work-26.jpg','MORPHOLOGY · 形态研究','Morphology · Form Study'],['work-27.jpg','几何廓形研究 I','Geometric Silhouette Study I'],['work-31.jpg','不对称廓形 · 长款造型','Asymmetric Silhouette · Long Look'],['work-32.jpg','不对称廓形 · 高帽造型','Asymmetric Silhouette · Tall Hat'],['work-33.jpg','不对称廓形 · 黑白拼接','Asymmetric Silhouette · B&W Panels'],['work-34.jpg','建筑感女装廓形','Architectural Womenswear Silhouette'],['fashion-silver-grey-layered.jpg','银灰解构 · 层叠造型','Silver Grey · Layered Look'],['silver-transit.jpg','银灰解构 · 地铁影像','Silver Grey · Metro Editorial'],['silver-motion.jpg','银灰解构 · 流动视线','Silver Grey · Moving Perspectives'],['silver-landscape.jpg','银灰解构 · 镜面旷野','Silver Grey · Chrome Landscape'],['silver-detail.jpg','银灰解构 · 材质特写','Silver Grey · Material Close-up']];
-const RUNWAY=[1,2,3,4].map(i=>[`runway-phvalue-2025-0${i}.jpg`,`PH VALUE 2025 · 秀场造型 0${i}`,`PH Value 2025 · Runway Look 0${i}`]).concat([1,2,3].map(i=>[`runway-keqiao-2025-0${i}.jpg`,`柯桥时尚周 2025 · 秀场造型 0${i}`,`Keqiao Fashion Week 2025 · Look 0${i}`]));
-const PORTRAIT=[['work-53.jpg','人物研究 · 自然雀斑','Natural Freckles'],['work-55.jpg','人物研究 · 透明镜片','Clear Lenses'],['work-56.jpg','人物研究 · 自然肌理','Natural Skin Texture'],['work-57.jpg','人物研究 · 侧面光影','Side Lighting'],['work-58.jpg','人物研究 · 黑色肖像','Black Look'],['work-59.jpg','人物研究 · 模特卡','Model Card'],['work-60.jpg','黑白人物肖像','Black & White Portrait'],['work-61.jpg','自然光人物研究 I','Natural Light Study I'],['work-62.jpg','自然光人物研究 II','Natural Light Study II'],['work-63.jpg','自然光人物研究 III','Natural Light Study III'],['work-64.jpg','人物研究 · 冷调肌理','Cool Tones'],['work-65.jpg','针织造型人物研究 I','Knitwear Portrait I'],['work-66.jpg','针织造型人物研究 II','Knitwear Portrait II'],['work-67.jpg','户外人物 · 黑色外套','Outdoor · Black Coat'],['work-68.jpg','户外人物 · 白色造型','Outdoor · White Look'],['work-70.jpg','户外人物 · 粉色造型','Outdoor · Pink Look']];
-const DIGITAL=[['work-35.jpg','白昼与夜色 · 建筑空间','Day & Night · Architectural Space'],['work-36.jpg','白昼与夜色 · 红色造型','Day & Night · Red Look'],['work-37.jpg','白昼与夜色 · 暗场','Day & Night · Dark Scene'],['work-38.jpg','白昼与夜色 · 群像','Day & Night · Ensemble'],['work-39.jpg','白昼与夜色 · 影像变体','Day & Night · Variation'],['work-40.jpg','数字服装 · 荒原','Digital Fashion · Wilderness'],['work-41.jpg','数字服装 · 森林','Digital Fashion · Forest'],['work-42.jpg','数字服装 · 深海','Digital Fashion · Deep Sea'],['work-43.jpg','深蓝海洋 · 概念视觉','Deep Blue Ocean'],['work-44.jpg','数字服装 · 生物形态','Digital Fashion · Biological Forms'],['work-45.jpg','数字服装 · 林间光影','Digital Fashion · Forest Light'],['work-46.jpg','海洋与虚拟感知','Ocean & Virtual Perception'],['work-47.jpg','云海与超现实植物','Cloudscapes & Surreal Plants'],['work-48.jpg','屏幕中的目光','Gaze Through a Screen'],['work-49.jpg','美妆概念视觉 I','Beauty Concept I'],['work-50.jpg','美妆概念视觉 II','Beauty Concept II'],['work-51.jpg','美妆概念视觉 III','Beauty Concept III'],['work-52.jpg','美妆概念视觉 IV','Beauty Concept IV']];
-const CATS=[['fashion','服装设计','Fashion Design',FASHION],['runway','实物秀场','Physical Runway',RUNWAY],['portrait','AI 虚拟模特','AI Virtual Models',PORTRAIT],['digital','中国时装周数字艺术','CFW Digital Art',DIGITAL]];
-const WORKS=CATS.flatMap(([k,cn,en,arr])=>arr.map(([src,c,e])=>({src,c,e,k,cat:cn})));
+const looks=['a','','b','a','c'],cuts=[0,2.417,3.625,6,8.958,11.375,12.75],END=15.1;
 
-const FILMS=[['film-off-balance-20261014','失衡瞬间','Off Balance','00:15'],['film-silver-transit-20261005','银灰解构 · 未来时尚','Silver Grey Deconstruction','00:51'],['film-01','荒原叙事 · 概念短片','Wilderness Narrative','01:13'],['film-02','暗场人物 · 叙事影像','Figures in the Dark','00:25'],['film-03','深海共生 · 数字时装','Deep Sea Symbiosis','00:10'],['film-04','生物形态 · 时尚影像','Biological Forms','00:07'],['film-05','展柜中的时装','Fashion in a Display Case','00:10'],['film-06','釜山大学服装学科宣传片','Pusan National University Promo','02:50'],['film-07','时装秀场 · 动态呈现','Runway · Moving Image','00:25'],['film-08','建筑空间 · 服装影像','Architectural Space','00:10'],['film-10','羽翼形态 · 时尚短片','Wing Forms','00:07']]
- .map(([b,c,e,d,v])=>({img:b+'.jpg',vid:v||b+'.mp4',c,e,d}));
+/* 布纹角度：同时转动字标与页面上的条纹 */
+const tilt=a=>{document.documentElement.style.setProperty('--g',a+'deg');$('p').setAttribute('patternTransform',`rotate(${a})`);$('deg').textContent=$('deg0').textContent=Math.abs(a)+'°';$('angle').value=$('angle0').value=a};
+$('angle').oninput=$('angle0').oninput=e=>tilt(+e.target.value);tilt(12);
+$('top').onpointermove=$('home').onpointermove=e=>{if(e.pointerType!='mouse'||e.target.type=='range')return;const a=Math.round((e.clientX/innerWidth-.5)*70);tilt(a)};
 
+const go=v=>v.play().catch(()=>{});
+/* 逐帧拖动：等上一帧解码完再跳下一帧 */
+const scrub=v=>{let want=null;const step=()=>{if(want==null||v.seeking||!v.duration)return;const t=want;want=null;if(Math.abs(v.currentTime-t)>.01)v.currentTime=t};
+ v.addEventListener('seeked',step);v.addEventListener('loadeddata',step);
+ return f=>{want=Math.min(.999,Math.max(0,f))*((v.duration||1)-.04);step()}};
 
-{const i=FILMS.findIndex(f=>f.img==='film-04.jpg');if(i>0)FILMS.unshift(...FILMS.splice(i,1))}
-const ALL=[...UF.map(w=>({...w,k:'unfixed',cat:'UNFIXED FORM'})),...WORKS];
-const FILTERS=[['unfixed','UNFIXED FORM',UF.length],...CATS.map(([k,cn,en,a])=>[k,cn,a.length])];
-/* 首页布料上的作品（可换） */
-const HERO=['assets/unfixed-form-2026/unfixed-form-10-ice-monolith.jpg','assets/unfixed-form-2026/unfixed-form-01-red-geometry.jpg','assets/unfixed-form-2026/unfixed-form-04-navy-assemblage.jpg','silver-transit.jpg','work-42.jpg'].map(s=>ALL.find(w=>w.src===s)).filter(Boolean);
-/* 首页精选：想换作品，改这里的文件名即可 */
-const PICK=['assets/unfixed-form-2026/unfixed-form-06-yellow-glass.jpg','assets/ink-gradient/look-01.webp','assets/unfixed-form-2026/unfixed-form-10-ice-monolith.jpg','work-07.jpg','runway-phvalue-2025-01.jpg','work-44.jpg','work-22.jpg',
- 'runway-keqiao-2025-01.jpg','assets/unfixed-form-2026/unfixed-form-09-neon-installation.jpg','work-19.jpg','work-36.jpg','fashion-silver-grey-layered.jpg','work-26.jpg','work-15.jpg'];
-const FEAT=PICK.map(s=>ALL.find(w=>w.src===s)).filter(Boolean);
+/* 滚动转身 */
+const turn=scrub($('turn')),idea=$('idea');
+const roll=()=>{const r=idea.getBoundingClientRect();turn(-r.top/(r.height-innerHeight))};
+addEventListener('scroll',()=>requestAnimationFrame(roll),{passive:true});$('turn').addEventListener('loadedmetadata',roll);
 
-/* ================= 数字面料引擎：Verlet 布料 + WebGL（首页与放映银幕共用） ================= */
-const CAM=4.2,FOV=32*Math.PI/180,FF_=1/Math.tan(FOV/2),VIS_H=2*Math.tan(FOV/2)*CAM;
-const VS=`attribute vec3 p;attribute vec3 n;attribute vec2 uv;uniform vec2 uA;varying vec3 vn;varying vec3 vp;varying vec2 vuv;
-void main(){vn=n;vp=p;vuv=uv;float dz=${CAM.toFixed(2)}-p.z;gl_Position=vec4(p.x*uA.x/dz,p.y*uA.y/dz,(dz-1.)/10.,1.);}`;
-const FSs=`precision mediump float;uniform sampler2D tex;uniform float uHas;uniform float uLo;uniform vec3 uBack;varying vec3 vn;varying vec3 vp;varying vec2 vuv;
-void main(){vec3 N=normalize(vn);bool back=!gl_FrontFacing;if(back)N=-N;
- vec3 L=normalize(vec3(-.45,.65,.85));vec3 V=normalize(vec3(0.,0.,${CAM.toFixed(2)})-vp);
- float wrap=clamp((dot(N,L)+.4)/1.4,0.,1.);
- vec3 base=mix(vec3(.86,.85,.82),texture2D(tex,vuv).rgb,uHas);
- if(back)base=mix(base,uBack,.75);
- float sheen=pow(1.-max(dot(N,V),0.),2.6)*.16;
- float weave=.975+.025*sin(vuv.x*1100.)*sin(vuv.y*1400.);
- vec3 col=base*(uLo+(1.12-uLo)*wrap)*weave+sheen;
- gl_FragColor=vec4(col,1.);}`;
-function Cloth(o){
-  const NX=o.nx||24,NY=o.ny||32,NP=NX*NY,ITER=o.iter||4;
-  const SX=new Float32Array(NP),SY=new Float32Array(NP);let frameNo=0;
-  const pos=new Float32Array(NP*3),prv=new Float32Array(NP*3),nor=new Float32Array(NP*3),pin=new Uint8Array(NP);
-  const S={w:1,h:1,top:0,rodY:0,rodT:0,rodV:0,falling:false,grab:-1,gx:0,gy:0,gz:0,g0:[0,0],gsx:0,gsy:0,t:Math.random()*20,active:true,texReady:false,W:1,H:1,DPR:1};
-  let cons,rest,stiff,gl=null,U_={},bufP,bufN,nIdx=0,tex,acc=0,mx=-999,my=-999,pmx=0,pmy=0;
-  const cv=o.cv,box=o.box,sctx=o.sh?o.sh.getContext('2d'):null,fctx=o.fx.getContext('2d');
-  try{
-    gl=cv.getContext('webgl',{antialias:(devicePixelRatio||1)<1.5,alpha:true,premultipliedAlpha:true,powerPreference:'high-performance'});if(!gl)throw 0;
-    const mk=(t,s)=>{const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(x);return x};
-    const pr=gl.createProgram();gl.attachShader(pr,mk(gl.VERTEX_SHADER,VS));gl.attachShader(pr,mk(gl.FRAGMENT_SHADER,FSs));gl.linkProgram(pr);
-    if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw gl.getProgramInfoLog(pr);gl.useProgram(pr);
-    ['uA','tex','uHas','uLo','uBack'].forEach(k=>U_[k]=gl.getUniformLocation(pr,k));
-    const uv=new Float32Array(NP*2);for(let j=0;j<NY;j++)for(let i=0;i<NX;i++){uv[(j*NX+i)*2]=i/(NX-1);uv[(j*NX+i)*2+1]=j/(NY-1)}
-    const idx=[];for(let j=0;j<NY-1;j++)for(let i=0;i<NX-1;i++){const a=j*NX+i,b=a+1,c=a+NX,d=c+1;idx.push(a,c,b,b,c,d)}nIdx=idx.length;
-    const attr=(name,size)=>{const b=gl.createBuffer(),l=gl.getAttribLocation(pr,name);gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,size,gl.FLOAT,false,0,0);return b};
-    bufP=attr('p',3);bufN=attr('n',3);const bufUV=attr('uv',2);gl.bindBuffer(gl.ARRAY_BUFFER,bufUV);gl.bufferData(gl.ARRAY_BUFFER,uv,gl.STATIC_DRAW);
-    const bi=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,bi);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(idx),gl.STATIC_DRAW);
-    tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);
-    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
-    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([220,218,212,255]));
-    gl.enable(gl.DEPTH_TEST);gl.uniform1f(U_.uLo,o.lo||.42);gl.uniform3f(U_.uBack,...(o.back||[.8,.79,.76]));
-  }catch(e){console.warn('WebGL off',e);gl=null}
-  const proj=(x,y,z)=>{const dz=CAM-z;return [(x*FF_/(S.W/S.H)/dz+1)/2*S.W,(1-y*FF_/dz)/2*S.H]};
-  const size=()=>{S.DPR=Math.min(devicePixelRatio||1,1.5);S.W=box.clientWidth||1;S.H=box.clientHeight||1;
-    cv.width=Math.round(S.W*S.DPR);cv.height=Math.round(S.H*S.DPR);o.fx.width=cv.width;o.fx.height=cv.height;fctx.setTransform(S.DPR,0,0,S.DPR,0,0);
-    if(o.sh){o.sh.width=Math.round(S.W/5);o.sh.height=Math.round(S.H/5);sctx.setTransform(.2,0,0,.2,0,0)}
-    if(gl)gl.viewport(0,0,cv.width,cv.height)};
-  const layout=ar=>{const asp=S.W/S.H,r=o.fit(asp,VIS_H,VIS_H*asp,ar);S.w=r.w;S.h=r.h;S.top=r.top};
-  const buildCons=()=>{const L=[],R=[],Sf=[],bend=o.bend||.22,add=(a,b,s=1)=>{L.push(a,b);Sf.push(s);R.push(Math.hypot(pos[a*3]-pos[b*3],pos[a*3+1]-pos[b*3+1],pos[a*3+2]-pos[b*3+2]))};
-    for(let j=0;j<NY;j++)for(let i=0;i<NX;i++){const a=j*NX+i;if(i<NX-1)add(a,a+1);if(j<NY-1)add(a,a+NX);if(i<NX-1&&j<NY-1){add(a,a+NX+1,.6);add(a+1,a+NX,.6)}if(i<NX-2)add(a,a+2,bend);if(j<NY-2)add(a,a+2*NX,bend)}
-    cons=new Int32Array(L);rest=new Float32Array(R);stiff=new Float32Array(Sf)};
-  const reset=dropFrom=>{for(let j=0;j<NY;j++)for(let i=0;i<NX;i++){const k=(j*NX+i)*3;pos[k]=-S.w/2+i/(NX-1)*S.w;pos[k+1]=S.top-j/(NY-1)*S.h;pos[k+2]=(Math.random()-.5)*.002;pin[j*NX+i]=j===0?1:0}
-    buildCons();if(dropFrom){for(let n=0;n<NP;n++)pos[n*3+1]+=dropFrom;S.rodY=dropFrom}else S.rodY=0;prv.set(pos);S.rodT=0;S.rodV=0;S.falling=false};
-  const step=dt=>{S.t+=dt;const g=-3.4,dt2=dt*dt,t=S.t,wk=(reduce?0:1)*(o.wind||1);
-    S.rodV+=((S.rodT-S.rodY)*60-S.rodV*11)*dt;S.rodY+=S.rodV*dt;
-    for(let n=0;n<NP;n++){const k=n*3;
-      if(pin[n]&&!S.falling){const i=n%NX;pos[k]=prv[k]=-S.w/2+i/(NX-1)*S.w;pos[k+1]=prv[k+1]=S.top+S.rodY;pos[k+2]=prv[k+2]=0;continue}
-      const x=pos[k],y=pos[k+1],z=pos[k+2];
-      const wind=(.55*Math.sin(t*.9+y*2.1+x*.7)+.35*Math.sin(t*1.7+x*3.1)+.2*Math.sin(t*.37))*.42*wk;
-      const vx=(x-prv[k])*.985,vy=(y-prv[k+1])*.985,vz=(z-prv[k+2])*.985;prv[k]=x;prv[k+1]=y;prv[k+2]=z;
-      pos[k]=x+vx+wind*.18*dt2;pos[k+1]=y+vy+g*dt2;pos[k+2]=z+vz+wind*dt2}
-    const hold=()=>{if(S.grab>=0){const k=S.grab*3;pos[k]=S.gx;pos[k+1]=S.gy;pos[k+2]=S.gz}};hold();
-    for(let it=0;it<ITER;it++){for(let c=0,m=rest.length;c<m;c++){const a=cons[c*2],b=cons[c*2+1],ka=a*3,kb=b*3;
-        const dx=pos[kb]-pos[ka],dy=pos[kb+1]-pos[ka+1],dz=pos[kb+2]-pos[ka+2],d=Math.sqrt(dx*dx+dy*dy+dz*dz)||1e-6;
-        let f=(d-rest[c])/d*.5*stiff[c];const pa=(pin[a]&&!S.falling)||a===S.grab,pb=(pin[b]&&!S.falling)||b===S.grab;
-        if(pa&&pb)continue;if(pa||pb)f*=2;
-        if(!pa){pos[ka]+=dx*f;pos[ka+1]+=dy*f;pos[ka+2]+=dz*f}if(!pb){pos[kb]-=dx*f;pos[kb+1]-=dy*f;pos[kb+2]-=dz*f}}hold()}
-    for(let n=0;n<NP;n++){const k=n*3+2;if(pos[k]<-.55)pos[k]=-.55}};
-  const normals=()=>{for(let j=0;j<NY;j++)for(let i=0;i<NX;i++){const k=(j*NX+i)*3,l=(j*NX+Math.max(i-1,0))*3,r=(j*NX+Math.min(i+1,NX-1))*3,u=(Math.max(j-1,0)*NX+i)*3,d=(Math.min(j+1,NY-1)*NX+i)*3;
-    const ux=pos[r]-pos[l],uy=pos[r+1]-pos[l+1],uz=pos[r+2]-pos[l+2],vx=pos[u]-pos[d],vy=pos[u+1]-pos[d+1],vz=pos[u+2]-pos[d+2];
-    const nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx,L=Math.hypot(nx,ny,nz)||1;nor[k]=nx/L;nor[k+1]=ny/L;nor[k+2]=nz/L}};
-  const brush=()=>{if(S.grab>=0||mx<-900)return;const vx=mx-pmx,vy=my-pmy,sp=Math.hypot(vx,vy);pmx=mx;pmy=my;if(sp<1)return;
-    for(let n=0;n<NP;n++){if(pin[n])continue;const k=n*3,d2=(SX[n]-mx)**2+(SY[n]-my)**2;if(d2>12100)continue;
-      const f=(1-Math.sqrt(d2)/110)*Math.min(sp,40);prv[k+2]+=f*.00045*(o.brush||1);prv[k]-=vx*f*.000012}};
-  const pick=(x,y)=>{let best=-1,bd=4900;for(let n=0;n<NP;n++){const d=(SX[n]-x)**2+(SY[n]-y)**2;if(d<bd){bd=d;best=n}}return best};
-  const cacheProj=()=>{const a=FF_/(S.W/S.H);for(let n=0;n<NP;n++){const k=n*3,dz=CAM-pos[k+2];SX[n]=(pos[k]*a/dz+1)/2*S.W;SY[n]=(1-pos[k+1]*FF_/dz)/2*S.H}};
-  const loc=e=>{const r=box.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]};
-  const heroTouch = cv.id === 'cloth';
-  let finger = null;
-  function moveGrab(x,y){
-    const scale=2*Math.tan(FOV/2)*(CAM-S.gz)/S.H;
-    S.gx=S.g0[0]+(x-S.gsx)*scale;
-    S.gy=S.g0[1]-(y-S.gsy)*scale;
-  }
-  if(heroTouch){
-    cv.addEventListener('touchstart',e=>{
-      if(finger!==null||!gl||S.falling||!e.cancelable)return;
-      const t=e.changedTouches[0],[x,y]=loc(t),n=pick(x,y);
-      if(n<0||Math.hypot(SX[n]-x,SY[n]-y)>24)return;
-      e.preventDefault();
-      finger=t.identifier;
-      const k=n*3;
-      S.grab=n;S.gsx=x;S.gsy=y;S.g0=[pos[k],pos[k+1]];
-      S.gx=pos[k];S.gy=pos[k+1];S.gz=pos[k+2]+.18;
-    },{passive:false});
-    cv.addEventListener('touchmove',e=>{
-      const t=Array.from(e.changedTouches).find(t=>t.identifier===finger);
-      if(!t)return;
-      if(e.cancelable)e.preventDefault();
-      if(S.grab>=0){
-        moveGrab(...loc(t));
-        if(S.g0[1]-S.gy>S.h*.42)heroTick(performance.now());
-      }
-    },{passive:false});
-    const releaseFinger=e=>{
-      if(Array.from(e.changedTouches).some(t=>t.identifier===finger)){finger=null;S.grab=-1;}
-    };
-    cv.addEventListener('touchend',releaseFinger);
-    cv.addEventListener('touchcancel',releaseFinger);
-  }
-  cv.addEventListener('pointerdown',e=>{if(!gl||S.falling||(heroTouch&&e.pointerType==='touch'))return;const [x,y]=loc(e),n=pick(x,y);if(n<0)return;
-    if(e.pointerType==='touch'){const k=n*3;prv[k+2]-=.05;prv[k]-=(Math.random()-.5)*.03;return}
-    e.preventDefault();cv.setPointerCapture(e.pointerId);S.grab=n;const k=n*3;S.gx=pos[k];S.gy=pos[k+1];S.gz=pos[k+2]+.18;S.gsx=x;S.gsy=y;S.g0=[pos[k],pos[k+1]]});
-  cv.addEventListener('pointermove',e=>{const [x,y]=loc(e);mx=x;my=y;if(S.grab>=0){const wpp=2*Math.tan(FOV/2)*(CAM-S.gz)/S.H;S.gx=S.g0[0]+(x-S.gsx)*wpp;S.gy=S.g0[1]-(y-S.gsy)*wpp}});
-  const rel=e=>{if(!heroTouch||e.pointerType!=='touch')S.grab=-1};cv.addEventListener('pointerup',rel);cv.addEventListener('pointercancel',rel);cv.addEventListener('pointerleave',()=>{mx=my=-999});
-  const draw=()=>{normals();gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
-    gl.bindBuffer(gl.ARRAY_BUFFER,bufP);gl.bufferData(gl.ARRAY_BUFFER,pos,gl.DYNAMIC_DRAW);gl.bindBuffer(gl.ARRAY_BUFFER,bufN);gl.bufferData(gl.ARRAY_BUFFER,nor,gl.DYNAMIC_DRAW);
-    gl.uniform2f(U_.uA,FF_/(S.W/S.H),FF_);gl.uniform1f(U_.uHas,S.texReady?1:0);gl.uniform1i(U_.tex,0);gl.bindTexture(gl.TEXTURE_2D,tex);
-    gl.drawElements(gl.TRIANGLES,nIdx,gl.UNSIGNED_SHORT,0);
-    if(sctx&&(frameNo&1)){sctx.clearRect(0,0,S.W*5,S.H*5);sctx.fillStyle='rgba(40,38,32,.22)';sctx.beginPath();
-      const edge=[];for(let i=0;i<NX;i++)edge.push(i);for(let j=1;j<NY;j++)edge.push(j*NX+NX-1);for(let i=NX-2;i>=0;i--)edge.push((NY-1)*NX+i);for(let j=NY-2;j>0;j--)edge.push(j*NX);
-      edge.forEach((n,q)=>{const k=n*3,z=pos[k+2],[sx,sy]=proj(pos[k]+.1+z*.35,pos[k+1]-.08-z*.25,-.6);q?sctx.lineTo(sx,sy):sctx.moveTo(sx,sy)});sctx.closePath();sctx.fill()}
-    fctx.clearRect(0,0,S.W,S.H);if(S.falling)return;
-    const y=S.top+S.rodY,[x1,clothTop]=proj(-S.w/2-.09,y,0),[x2]=proj(S.w/2+.09,y,0),[cx]=proj(0,y,0);
-    // Align the underside of the eight-pixel hero rod with the pinned cloth edge.
-    const y1=heroTouch ? clothTop-4 : clothTop;
-    fctx.strokeStyle=o.line||'rgba(21,21,20,.55)';fctx.lineWidth=1;fctx.beginPath();fctx.moveTo(cx,0);fctx.lineTo(cx,y1-4);fctx.stroke();
-    const gr=fctx.createLinearGradient(0,y1-5,0,y1+5);gr.addColorStop(0,'#fdfdfc');gr.addColorStop(.5,'#a9a8a3');gr.addColorStop(1,'#5c5b57');
-    fctx.fillStyle=gr;fctx.beginPath();fctx.roundRect?fctx.roundRect(x1,y1-4,x2-x1,8,4):fctx.rect(x1,y1-4,x2-x1,8);fctx.fill();
-    fctx.fillStyle='#3d3c39';[x1,x2].forEach(x=>{fctx.beginPath();fctx.arc(x,y1,6,0,7);fctx.fill()})};
-  const setTex=src=>{if(!gl)return false;gl.bindTexture(gl.TEXTURE_2D,tex);
-    try{if(!src)throw 0;gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,src);S.texReady=true;return true}
-    catch(e){S.texReady=false;return false}};
-  const frame=dt=>{if(!gl||!S.active)return;frameNo++;if(o.onFrame)o.onFrame(frameNo);brush();step(1/60);cacheProj();draw()};
-  return {S,size,layout,reset,setTex,frame,drop(){S.falling=true;S.grab=-1},get gl(){return gl}};
+/* 造型 */
+$('list').innerHTML=looks.map((c,i)=>{const n=i+1;return `<section class="look" id="look-${n}">
+<div class="stage"><img src="assets/look${n}.jpg" data-look="${n}" data-k="l${n}t"><video src="assets/m${n}.mp4" muted playsinline preload="none"></video>
+<label for="s${n}"><span data-t="l${n}v"></span><input id="s${n}" type="range" min="0" max="100" value="0"></label></div>
+<div class="red"><img src="assets/r${n}.jpg" data-look="${n}" data-k="red"></div>
+<div class="info ${c}"><h3>${n}<span data-t="l${n}t"></span></h3><ul>${[0,1,2].map(j=>`<li data-t="l${n}p${j}"></li>`).join('')}</ul></div></section>`}).join('');
+for(const st of document.querySelectorAll('.stage')){
+ const v=st.querySelector('video'),r=st.querySelector('input'),to=scrub(v);
+ const set=x=>{r.value=x;st.classList.toggle('on',x>1);if(x>1)to((x-1)/99)};
+ const at=e=>{const b=st.getBoundingClientRect();set((e.clientX-b.left)/b.width*100)};
+ r.oninput=()=>set(+r.value);
+ st.onpointermove=e=>{if(e.target!=r&&(e.pointerType=='mouse'||e.buttons))at(e)};
+ st.onpointerleave=e=>{if(e.pointerType=='mouse')set(0)};
 }
 
-/* ---------------- 首页布料 ---------------- */
-const fitHero=(asp,visH,visW,ar)=>{if(asp<.8){let h=visH*.5,w=h*ar;if(w>visW*.78){w=visW*.78;h=w/ar}return{w,h,top:visH*.34}}let h=visH*.65,w=h*ar;if(w>visW*.86){w=visW*.86;h=w/ar}return{w,h,top:h/2+.02}};
-const stick=$('#stick');
-const hc=Cloth({box:stick,cv:$('#cloth'),sh:$('#shadow'),fx:$('#fx'),fit:fitHero,lo:.42,iter:5});
-let heroIdx=0,curAR=3/4;const texCache={};
-const loadImg=(src,cb)=>{const im=new Image();im.crossOrigin='anonymous';im.onload=()=>cb(im);im.onerror=()=>cb(null);im.src=src};
-const loadTex=(i,cb)=>{if(texCache[i]){cb(texCache[i]);return}loadImg(U(HERO[i].src),im=>{if(im)texCache[i]=im;cb(im)})};
-let swapTok=0;
-const showCloth=(i,first)=>{const tok=++swapTok;heroIdx=i;
-  $('#nowK').textContent=pad2(i+1)+' / '+pad2(HERO.length);$('#nowT').textContent=HERO[i].c;$$('#dots button').forEach((b,k)=>{b.classList.toggle('on',k===i);b.classList.toggle('done',k<i)});autoT0=performance.now();
-  const dropStart=performance.now();if(!first)hc.drop();
-  loadTex(i,im=>{if(tok!==swapTok)return;
-    const go=()=>{if(tok!==swapTok)return;curAR=im?im.naturalWidth/im.naturalHeight:3/4;hc.layout(curAR);hc.setTex(im);hc.reset(first?0:2.4);if(first)bump(100)};
-    if(first){go();return}setTimeout(go,reduce?0:Math.max(0,650-(performance.now()-dropStart)))})};
-$('#dots').innerHTML=HERO.map((w,i)=>`<button aria-label="第 ${i+1} 块面料：${esc(w.c)}" data-d="${i}"><i></i></button>`).join('');
-$('#dots').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;const i=+b.dataset.d;if(i!==heroIdx)showCloth(i,false)});
-/* 切换方式：用力往下拽让布掉落，或无人操作时自动换下一件（滚轮只负责滚动页面） */
-let autoT0=performance.now(),lastTouch=-Infinity;
-stick.addEventListener('pointerdown',()=>{lastTouch=performance.now()});
-const heroTick=now=>{const S=hc.S,n=HERO.length;
-  if(S.grab>=0){lastTouch=now;if(S.g0[1]-S.gy>S.h*.42){S.grab=-1;showCloth((heroIdx+1)%n,false);return}}
-  if(!hc.S.active||document.hidden||S.falling){autoT0+=16;return}
-  if(heroIdx===0 && !document.body.classList.contains('ready')){autoT0=now;return}
-  const duration=6000;
-  if(now-lastTouch<2500){autoT0=Math.max(autoT0,now-duration*.5)}
-  const k=Math.min(1,(now-autoT0)/duration);const on=$('#dots button.on');if(on)on.style.setProperty('--p',k.toFixed(3));
-  if(k>=1&&!reduce)showCloth((heroIdx+1)%n,false)};
+/* 局部 */
+$('strip').innerHTML=[0,1,2,3,4].map(i=>`<button aria-expanded="${!i}"><img src="assets/d${i+1}.jpg" alt=""><span><b data-t="d${i}"></b><small data-t="d${i}s"></small></span></button>`).join('');
+const open=b=>b&&[...$('strip').children].forEach(x=>x.setAttribute('aria-expanded',x==b));
+$('strip').onclick=e=>open(e.target.closest('button'));
+$('strip').onpointerover=e=>{if(e.pointerType=='mouse')open(e.target.closest('button'))};
 
-/* ---------------- loader ---------------- */
-let p=0,target=20;const lnum=$('#lnum'),needle=$('#needle');
-const bump=v=>{target=Math.max(target,v)};setTimeout(()=>bump(100),3500);
-const tick=()=>{p+=(target-p)*.07;if(target-p<.6)p=target;lnum.textContent=Math.round(p)+'%';needle.style.transform=`translateX(${p*4}px)`;
-  if(p>=100){setTimeout(()=>{$('#loader').classList.add('out');setTimeout(()=>$('#loader').remove(),1200);document.body.classList.remove('loading');document.body.classList.add('ready')},250);return}requestAnimationFrame(tick)};
-requestAnimationFrame(tick);
-hc.size();hc.layout(curAR);hc.reset(0);showCloth(0,true);
-addEventListener('resize',()=>{hc.size();hc.layout(curAR);hc.reset(0);if(window.__sc){__sc.size();__sc.layout(__sc.ar||16/9);__sc.reset(0)}});
-if(!hc.gl)bump(100);
+/* 短片 */
+const R=$('reel'),cut=scrub(R),len=i=>(cuts[i+1]??END)-cuts[i];
+$('shots').innerHTML=cuts.map((s,i)=>`<li><button data-i="${i}" data-t="s${i}"></button></li>`).join('');
+$('head').insertAdjacentHTML('beforebegin',cuts.map((s,i)=>`<i style="flex:${len(i)}"><img src="assets/t${i+1}.jpg" alt="" style="width:100%;height:100%;object-fit:cover;object-position:50% 38%"></i>`).join(''));
+const rows=[...$('shots').querySelectorAll('button')],cells=[...$('time').querySelectorAll('i')];
+let hold=false,stopped=calm;
+const mark=t=>{$('head').style.left=t/END*100+'%';let k=0;cuts.forEach((s,i)=>{if(t>=s-.03)k=i});rows.forEach((b,i)=>{b.classList.toggle('now',i==k);b.toggleAttribute('aria-current',i==k)});cells.forEach((c,i)=>c.classList.toggle('now',i==k))};
+const tick=()=>{if(!hold){mark(R.currentTime);$('seek').value=R.currentTime}if(!R.paused)requestAnimationFrame(tick)};
+R.onplay=()=>{say($('play'),'pause');tick()};R.onpause=()=>say($('play'),'play');R.onseeked=()=>{if(!hold&&R.paused)tick()};
+const flip=()=>{stopped=!R.paused;stopped?R.pause():go(R)};
+$('play').onclick=$('screen').onclick=flip;
+$('slow').onclick=e=>{const s=R.playbackRate==1;R.playbackRate=s?.4:1;say(e.target,s?'norm':'slow');e.target.setAttribute('aria-pressed',s)};
+$('snd').onclick=e=>{R.muted=!R.muted;say(e.target,R.muted?'son':'soff');e.target.setAttribute('aria-pressed',!R.muted);if(!R.muted){stopped=false;go(R)}};
+$('shots').onclick=e=>{const b=e.target.closest('button');if(b){R.currentTime=cuts[b.dataset.i]+.02;stopped=false;go(R)}};
+$('seek').oninput=e=>{hold=true;R.pause();const t=+e.target.value;mark(t);cut(t/END)};
+$('seek').onchange=()=>{hold=false;if(!stopped)go(R)};
+mark(0);
 
-/* ---------------- 衣架：精选 ---------------- */
-const rows=[FEAT];
-const HOOK='<svg class="hook" viewBox="0 0 30 30"><path d="M15 26 V14 C15 9 22 9 22 4.5 C22 1 18 -1 15 1 C13 2 12.5 4 13.5 5.5"/></svg>';
-$('#rails').innerHTML=rows.map((r,ri)=>`<div class="rail"><div class="rack">${r.map((w,k)=>{const i=k;return `<div class="hang${(i%3===0)?' w':''}" data-h="${i}">${HOOK}<button class="pic" data-g="feat" data-i="${i}" data-cur="查看" aria-label="${esc(w.c)}"><img loading="lazy" src="${U(w.src)}" alt="${esc(w.c)}"></button><div class="tag"><i>${pad2(i+1)}</i><span><b>${esc(w.c)}</b><span class="en">${esc(w.cat)}</span></span></div></div>`}).join('')}</div></div>`).join('');
-$('#allCount').textContent=`精选 ${FEAT.length} 件 · 共 ${ALL.length} 件`;
-{const rk=$('.rack');let d=null;
-  rk.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;d={x:e.clientX,s:rk.scrollLeft,m:false}});
-  addEventListener('pointermove',e=>{if(!d)return;const dx=e.clientX-d.x;if(Math.abs(dx)>5){d.m=true;rk.classList.add('dragging')}if(d.m)rk.scrollLeft=d.s-dx});
-  addEventListener('pointerup',()=>{if(d){rk.classList.remove('dragging');const m=d.m;setTimeout(()=>{d=null},0);if(m)rk.addEventListener('click',ev=>{ev.stopPropagation();ev.preventDefault()},{capture:true,once:true})}});}
-const swing=$$('.hang').map(el=>({el,a:0,w:0}));swing.push({el:$('#tagcard'),a:0,w:0,soft:true});
-let lastX=0;
-document.addEventListener('pointermove',e=>{const vx=e.clientX-lastX;lastX=e.clientX;if(reduce)return;
-  const t=e.target.closest('.hang,#tagcard');if(!t)return;const s=swing.find(o=>o.el===t);if(s)s.w+=Math.max(-40,Math.min(40,vx))*(s.soft?.04:.32)});
+/* ===== 首页：作品、看图、影片 ===== */
+const thumb=p=>'thumbs/'+p.split('/').pop().replace(/\.\w+$/,'')+'.webp',idx=n=>WORKS.findIndex(w=>w[1].includes(n));
+const shot=(i,lazy=1)=>`<img src="${thumb(WORKS[i][1])}" alt=""${lazy?' loading="lazy"':''}>`;
+$('slats').innerHTML=['work-33','unfixed-form-01','unfixed-form-06','look-01','silver-transit','unfixed-form-07','runway-keqiao-2025-02','unfixed-form-09','14306','unfixed-form-12','work-34'].map(k=>{const i=idx(k);return `<button data-open="${i}">${shot(i,0)}<span data-w="${i}" style="position:absolute;clip-path:inset(50%)"></span></button>`}).join('');
+document.querySelectorAll('[data-set]').forEach(box=>{const wall=box.classList.contains('wall');let first=true;
+ box.innerHTML=WORKS.map((w,i)=>{if(w[0]!=box.dataset.set)return'';const f=first;first=false;return `<button data-open="${i}" ${wall?`style="--r:${w[2]}"`:`aria-expanded="${f}"`}>${shot(i)}<span data-w="${i}"></span></button>`}).join('');
+ if(!wall){const grow=b=>b&&[...box.children].forEach(x=>x.setAttribute('aria-expanded',x==b));box.onpointerover=e=>{if(e.pointerType=='mouse')grow(e.target.closest('button'))};box.onfocusin=e=>grow(e.target.closest('button'))}});
+const V=$('view');let cur=0;
+const show=i=>{cur=i;const w=WORKS[i],g=WORKS.filter(x=>x[0]==w[0]);$('vt').textContent=w[3+L];$('vs').textContent=`${tr('k'+w[0])}, ${g.indexOf(w)+1} / ${g.length}`;
+ const el=$('vi');el.alt=w[3+L];el.src=thumb(w[1]);const big=new Image();big.onload=()=>{if(cur==i)el.src=big.src};big.src=BASE+w[1]};
+const move=k=>{const g=WORKS.map((w,i)=>i).filter(i=>WORKS[i][0]==WORKS[cur][0]);show(g[(g.indexOf(cur)+k+g.length)%g.length])};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b){show(+b.dataset.open);V.showModal()}});
+$('vp').onclick=()=>move(-1);$('vn').onclick=()=>move(1);$('vx').onclick=()=>V.close();
+V.onkeydown=e=>{if(e.key=='ArrowLeft')move(-1);if(e.key=='ArrowRight')move(1)};
+let x0=null;V.querySelector('.pic').onpointerdown=e=>x0=e.clientX;V.querySelector('.pic').onpointerup=e=>{if(x0==null)return;const d=e.clientX-x0;x0=null;if(Math.abs(d)>50)move(d<0?1:-1);else if(e.target.className=='pic')V.close()};
+$('vi').draggable=false;
+$('clist').innerHTML=FILMS.map((f,i)=>`<li><button data-film="${i}"><span data-f="${i}"></span><i>${f[1]}</i></button></li>`).join('');
+const cv=$('cv'),film=(i,play)=>{$('cerr').hidden=true;cv.poster='thumbs/'+FILMS[i][0]+'.webp';cv.src=BASE+FILMS[i][0]+'.mp4';$('clist').querySelectorAll('button').forEach((b,j)=>{b.classList.toggle('now',i==j);b.toggleAttribute('aria-current',i==j)});if(play)go(cv)};
+cv.onerror=()=>{$('cerr').hidden=false;say($('cerr'),'verr')};
+$('clist').onclick=e=>{const b=e.target.closest('button');if(b)film(+b.dataset.film,true)};film(1,false);
 
-/* ---------------- 全部作品 ---------------- */
-const fl=$('#filters'),gr=$('#grid'),allP=$('#all');let curK='all',built=false;
-$('#allN').textContent=ALL.length+' 件';
-const cio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');cio.unobserve(e.target)}}),{root:allP});
-const buildAll=()=>{if(built)return;built=true;
-  fl.innerHTML=`<button class="chip on" data-k="all">全部<sup>${ALL.length}</sup></button>`+FILTERS.map(([k,n,c])=>`<button class="chip" data-k="${k}">${esc(n)}<sup>${c}</sup></button>`).join('');
-  gr.innerHTML=ALL.map((w,i)=>`<figure class="card" data-k="${w.k}"><button data-g="all" data-i="${i}" data-cur="查看" aria-label="${esc(w.c)}"><img loading="lazy" src="${U(w.src)}" alt="${esc(w.c)}"></button><figcaption>${esc(w.c)}</figcaption></figure>`).join('');
-  $$('.card').forEach(c=>cio.observe(c))};
-const openAll=()=>{buildAll();allP.classList.add('on');document.body.classList.add('lock');setTimeout(()=>$('#allX').focus(),300)};
-const closeAll=()=>{allP.classList.remove('on');document.body.classList.remove('lock')};
-$('#allX').onclick=closeAll;
-fl.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;curK=b.dataset.k;$$('.chip').forEach(c=>c.classList.toggle('on',c===b));
-  $$('.card').forEach(c=>{c.classList.toggle('hide',!(curK==='all'||c.dataset.k===curK));c.classList.add('in')});allP.scrollTo({top:0,behavior:'smooth'})});
-const visible=()=>ALL.map((w,i)=>({...w,i})).filter(w=>curK==='all'||w.k===curK);
+/* 两个视图：首页与 OFF GRAIN，由网址 # 决定 */
+let ogReady=false;
+const route=()=>{const id=location.hash.slice(1);if(/^(zh|en|ko)$/.test(id))return;const el=id&&$(id),v=el?el.closest('.view'):id?null:$('v-home');
+ if(v&&v.hidden){document.querySelectorAll('.view').forEach(x=>x.hidden=x!=v);cv.pause();if(v.id=='v-og'&&!ogReady){ogReady=true;v.querySelectorAll('video').forEach(x=>{x.preload='auto';x.load()})}
+  (el||document.body).scrollIntoView({behavior:'instant'})}};
+addEventListener('hashchange',route);route();
 
-/* ---------------- 放映间：影片投在布银幕上 ---------------- */
-const fitScr=(asp,visH,visW,ar)=>{let w=visW*.9,h=w/ar;if(h>visH*.8){h=visH*.8;w=h*ar}return{w,h,top:h/2+.05}};
-const scr=$('#scr'),sv=$('#scrV');let corsOK=true,fIdx=-1,filmsOn=false;
-let lastVT=-1;
-const sc=Cloth({box:scr,cv:$('#scrC'),sh:null,fx:$('#scrF'),fit:fitScr,lo:.8,wind:.3,bend:.55,brush:1.4,nx:26,ny:16,iter:3,line:'rgba(239,238,234,.3)',back:[.18,.18,.17],
-  onFrame:fn=>{if(!(fn&1)||!corsOK||sv.readyState<2||sv.paused||sv.currentTime===lastVT)return;lastVT=sv.currentTime;if(!sc.setTex(sv)){corsOK=false;scr.classList.add('flat')}}});
-window.__sc=sc;if(!sc.gl)scr.classList.add('flat');
-sc.size();sc.ar=16/9;sc.layout(sc.ar);sc.reset(0);
-/* 若跨域读取失败，改为普通播放（银幕变平面）；若只是该影片文件缺失，下次换片恢复布银幕 */
-let retry=false;
-sv.addEventListener('error',()=>{const f=FILMS[fIdx];if(!f)return;
-  if(!retry&&sv.crossOrigin){retry=true;sv.removeAttribute('crossorigin');sv.src=U(f.vid);if(filmsOn)sv.play().catch(()=>{});return}
-  retry=false;sv.setAttribute('crossorigin','anonymous')});
-sv.addEventListener('loadeddata',()=>{if(retry){retry=false;corsOK=false;scr.classList.add('flat')}});
-sv.addEventListener('loadedmetadata',()=>{if(sv.videoWidth){sc.ar=sv.videoWidth/sv.videoHeight;sc.layout(sc.ar);sc.reset(.5)}});
-$('#fstrip').innerHTML=FILMS.map((f,i)=>`<button data-sf="${i}" data-cur="换片" aria-label="${esc(f.c)}"><div class="im"><img loading="lazy" src="${U(f.img)}" alt=""></div><div class="t"><span><i>${pad2(i+1)}</i>${esc(f.c)}</span><time>${f.d}</time></div></button>`).join('');
-$('#stripN').textContent=`共 ${FILMS.length} 部影片`;
-const selectFilm=i=>{if(i===fIdx)return;fIdx=i;const f=FILMS[i];if(corsOK){retry=false;sv.setAttribute('crossorigin','anonymous')}
-  $$('#fstrip button').forEach((b,k)=>b.classList.toggle('on',k===i));
-  $('#sK').textContent=pad2(i+1);$('#sT').textContent=f.c;$('#sE').textContent=f.e+' · '+f.d;
-  loadImg(U(f.img),im=>{if(fIdx===i&&im&&(sv.readyState<2||sv.paused))sc.setTex(im)});
-  sv.poster=U(f.img);sv.src=U(f.vid);if(filmsOn)sv.play().catch(()=>{})};
-let hovT=0,drag=null;const fs=$('#fstrip');
-fs.addEventListener('mouseover',e=>{const b=e.target.closest('[data-sf]');if(!b)return;clearTimeout(hovT);hovT=setTimeout(()=>selectFilm(+b.dataset.sf),220)});
-fs.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;drag={x:e.clientX,s:fs.scrollLeft,moved:false}});
-addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x;if(Math.abs(dx)>5)drag.moved=true;fs.scrollLeft=drag.s-dx});
-addEventListener('pointerup',()=>{setTimeout(()=>drag=null,0)});
-fs.addEventListener('click',e=>{if(drag&&drag.moved){e.preventDefault();return}const b=e.target.closest('[data-sf]');if(b)selectFilm(+b.dataset.sf)});
-$('#sPlay').onclick=()=>{if(fIdx>=0)openVid(FILMS[fIdx])};
-new IntersectionObserver(es=>{filmsOn=es[0].isIntersecting;sc.S.active=filmsOn;if(filmsOn){if(fIdx<0)selectFilm(0);else sv.play().catch(()=>{})}else sv.pause()},{rootMargin:'100px 0px'}).observe($('#films'));
-$$('img[data-src]').forEach(i=>{i.src=U(i.dataset.src);i.loading='lazy'});
+/* 语言：网址末尾 #en / #ko / #zh 优先，其次上次选择，再次浏览器语言 */
+$('lang').onclick=e=>{const b=e.target.closest('button');if(b)speak(+b.dataset.l,true)};
+const pick=x=>/^zh/i.test(x)?0:/^ko/i.test(x)?2:/^en/i.test(x)?1:-1;
+let saved='';try{saved=localStorage.getItem('offgrain-lang')||''}catch{}
+const first=[location.hash.slice(1),saved,...(navigator.languages||[])].map(x=>/^(zh|en|ko)(-|$)/i.test(x)?pick(x):-1).find(x=>x>=0);
+speak(first??1);
+addEventListener('hashchange',()=>{if(/^#(zh|en|ko)$/.test(location.hash))speak(pick(location.hash.slice(1)),true)});
 
-/* ---------------- lightbox ---------------- */
-const lb=$('#lb'),lbi=$('#lbi'),lbv=$('#lbv');let set=[],idx=0,lastFocus=null;
-const show=n=>{idx=(n+set.length)%set.length;const w=set[idx];lbi.classList.add('sw');
-  const im=new Image();im.onload=im.onerror=()=>{lbi.src=im.src;lbi.alt=w.c;requestAnimationFrame(()=>lbi.classList.remove('sw'))};im.src=U(w.src);
-  $('#lbt').textContent=w.c;$('#lbe').textContent=w.e;$('#lbg').textContent=w.cat||'';$('#lbc').textContent=pad2(idx+1)+' / '+pad2(set.length)};
-const openLB=(s,n)=>{lastFocus=document.activeElement;set=s;lb.classList.remove('vid');lbv.hidden=true;lbi.hidden=false;show(Math.max(0,n));lb.classList.add('on');document.body.classList.add('lock');$('#lbx').focus()};
-const openVid=f=>{lastFocus=document.activeElement;sv.pause();lb.classList.add('vid','on');lbi.hidden=true;lbv.hidden=false;lbv.poster=U(f.img);lbv.src=U(f.vid);
-  $('#lbt').textContent=f.c;$('#lbe').textContent=f.e+' · '+f.d;$('#lbg').textContent='';document.body.classList.add('lock');if(!bgm.paused)toggleSound();lbv.play().catch(()=>{});$('#lbx').focus()};
-const openYT=(id,t)=>{lastFocus=document.activeElement;sv.pause();lb.classList.add('vid','on');lbi.hidden=true;lbv.hidden=true;
-  const f=document.createElement('iframe');f.id='lbyt';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.title=t;f.src=`https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0&playsinline=1`;
-  $('#lbs').insertBefore(f,$('#lbn'));$('#lbt').textContent=t;$('#lbe').textContent='官方视频 · YouTube';$('#lbg').textContent='';const o=$('#lbo');o.href=`https://www.youtube.com/watch?v=${encodeURIComponent(id)}`;o.hidden=false;
-  document.body.classList.add('lock');if(!bgm.paused)toggleSound();$('#lbx').focus()};
-const closeLB=()=>{const y=$('#lbyt');if(y)y.remove();$('#lbo').hidden=true;lb.classList.remove('on');lbv.pause();if(filmsOn)sv.play().catch(()=>{});lbv.removeAttribute('src');lbv.load();if(!allP.classList.contains('on'))document.body.classList.remove('lock');lastFocus&&lastFocus.focus()};
-document.addEventListener('click',e=>{
-  const g=e.target.closest('[data-g]');
-  if(g){const i=+g.dataset.i;if(g.dataset.g==='feat')openLB(FEAT,i);else{const v=visible();openLB(v,v.findIndex(w=>w.i===i))}return}
-  const yt=e.target.closest('[data-yt]');if(yt){openYT(yt.dataset.yt,yt.dataset.ytt);return}
-  const f=e.target.closest('[data-f]');if(f){openVid(FILMS[+f.dataset.f]);return}
-  if(e.target.closest('[data-open="all"]')){openAll();return}
-  const a=e.target.closest('a[href^="#"]');if(a){const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();if(allP.classList.contains('on'))closeAll();scrollTo({top:a.getAttribute('href')==='#top'?0:t.offsetTop,behavior:'smooth'})}}});
-$('#lbx').onclick=closeLB;$('#lbp').onclick=()=>show(idx-1);$('#lbn').onclick=()=>show(idx+1);
-$('#lbs').addEventListener('click',e=>{if(e.target.id==='lbs')closeLB()});
-addEventListener('keydown',e=>{
-  if(lb.classList.contains('on')){if(e.key==='Escape')closeLB();if(lb.classList.contains('vid'))return;if(e.key==='ArrowRight')show(idx+1);if(e.key==='ArrowLeft')show(idx-1);return}
-  if(allP.classList.contains('on')&&e.key==='Escape')closeAll()});
-let sx=null;$('#lbs').addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
-$('#lbs').addEventListener('touchend',e=>{if(sx===null||lb.classList.contains('vid'))return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)show(idx+(dx<0?1:-1));sx=null});
+$('wx').onclick=e=>{const b=e.target;Promise.resolve().then(()=>navigator.clipboard.writeText('LDSH557788')).then(()=>say(b,'wx1'),()=>say(b,'wx2'))};
 
-/* ---------------- 音乐 / 微信 ---------------- */
-const bgm=$('#bgm'),sb=$('#sound');
-function toggleSound(){if(bgm.paused){if(!bgm.src)bgm.src=U('sculptural-cool.mp3');bgm.volume=.55;bgm.play().then(()=>{sb.classList.add('on');sb.setAttribute('aria-pressed','true')}).catch(()=>{})}
-  else{bgm.pause();sb.classList.remove('on');sb.setAttribute('aria-pressed','false')}}
-sb.addEventListener('click',toggleSound);
-$('#wx').addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText('LDSH557788');b.textContent='已复制 ✓'}catch(_){b.textContent='LDSH557788（请手动复制）'}setTimeout(()=>b.textContent='LDSH557788',2200)});
+/* 手机：下滚收起导航，上滚出现 */
+let lastY=scrollY;addEventListener('scroll',()=>{const y=scrollY;if(Math.abs(y-lastY)<6)return;document.querySelector('nav').classList.toggle('up',y>lastY&&y>120);lastY=y},{passive:true});
 
-/* ---------------- 光标 ---------------- */
-const cur=$('#cur'),curt=$('#curt');let cx=-100,cy=-100,kx=-100,ky=-100;
-if(fine){document.documentElement.classList.add('has-cursor');
-  addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){cx=e.clientX;cy=e.clientY}},{passive:true});
-  document.addEventListener('mouseover',e=>{const t=e.target.closest('[data-cur]');const onCloth=(e.target.id==='cloth'&&hc.gl)||(e.target.id==='scrC'&&sc.gl&&corsOK);cur.classList.toggle('big',!!t||onCloth);curt.textContent=t?t.dataset.cur:onCloth?'拉扯':''})}
-else cur.remove();
-
-const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{rootMargin:'0px 0px -8% 0px'});
-$$('.rv').forEach(el=>io.observe(el));
-const heroIO=new IntersectionObserver(es=>{hc.S.active=es[0].isIntersecting},{});heroIO.observe($('#top'));
-const navA=$$('nav a'),navS=navA.map(a=>document.querySelector(a.getAttribute('href'))),hdr=$('#hdr'),hero=$('#top');
-
-/* ---------------- 主循环 ---------------- */
-let prevT=performance.now(),acc=0;
-const frame=(now=performance.now())=>{
-  const dt=Math.min(.05,(now-prevT)/1000);prevT=now;
-  hc.frame(dt);sc.frame(dt);
-  /* 滚动换布 */
-  heroTick(now);
-  /* 衣架摆动 */
-  swing.forEach(s=>{s.w+=(-s.a*(s.soft?22:38)-s.w*(s.soft?4:3.2))*dt;s.a+=s.w*dt;s.el.style.transform=Math.abs(s.a)>.01?`rotate(${s.a.toFixed(2)}deg)`:''});
-  if(fine){kx+=(cx-kx)*.22;ky+=(cy-ky)*.22;cur.style.transform=`translate(${kx}px,${ky}px)`}
-  hdr.classList.toggle('solid',scrollY>innerHeight*.9);
-  let a=-1;navS.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<innerHeight*.5)a=i});navA.forEach((l,i)=>l.classList.toggle('on',i===a));
-  requestAnimationFrame(frame)};
-requestAnimationFrame(frame);
+/* 只播放看得见的视频 */
+const eye=new IntersectionObserver(es=>es.forEach(({target:v,isIntersecting:s})=>{if(!s)v.pause();else if(v==R?!stopped:!calm)go(v)}),{threshold:.15});
+eye.observe(R);eye.observe($('hero'));
+/* iOS 需要先播放一下才肯逐帧跳转 */
+addEventListener('touchstart',()=>[$('turn'),...document.querySelectorAll('.stage video')].forEach(v=>v.play().then(()=>v.pause()).catch(()=>{})),{once:true,passive:true});
 }
 </script>
 </body>
