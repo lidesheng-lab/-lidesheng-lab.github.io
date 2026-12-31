@@ -264,7 +264,7 @@ footer a{display:inline-block;padding:8px 0}
 <section class="space" id="unfixed" data-ch="1" style="--bg:#dfe7f7" hidden><header><h2 data-t="k0">未定之形 UNFIXED FORM</h2><p>12</p></header><div class="wall" data-set="0"></div><a class="next" href="#fashion"><img decoding="async" src="thumbs/deck-look-01.webp" alt="" loading="lazy"><span><small data-t="more">继续上滑，进入</small><b data-t="k1">服装设计</b><i></i></span></a></section>
 <section class="space lt" id="fashion" data-ch="2" style="--bg:#29282d" hidden><header><h2 data-t="k1">服装设计</h2><p>37</p></header><div class="wall" data-set="1"></div><a class="next" href="#runway"><img decoding="async" src="thumbs/deck-runway-keqiao-2025-02.webp" alt="" loading="lazy"><span><small data-t="more">继续上滑，进入</small><b data-t="k2">实物秀场</b><i></i></span></a></section>
 <section class="space lt" id="runway" data-ch="3" style="--bg:#121216" hidden><header><h2 data-t="k2">实物秀场</h2><p>7</p></header><div class="wall" data-set="2"></div><a class="next" href="#digital"><img decoding="async" src="thumbs/deck-film-04.webp" alt="" loading="lazy"><span><small data-t="more">继续上滑，进入</small><b data-t="n_dig">数字影像艺术</b><i></i></span></a></section>
-<section class="space lt" id="digital" data-ch="4" style="--bg:#070a14" hidden><header><h2 data-t="n_dig">数字影像艺术</h2><p>14</p></header><div class="cine"><div class="big"><video id="cv" controls playsinline preload="none"></video><button type="button" id="quality" hidden style="font-size:14px;padding:10px 0;color:inherit;text-decoration:underline;text-underline-offset:4px"></button><p class="err" id="cerr" role="status" hidden></p></div><div class="list"><ul id="clist"></ul></div></div><a class="next" href="#portrait"><img decoding="async" src="thumbs/deck-work-64.webp" alt="" loading="lazy"><span><small data-t="more">继续上滑，进入</small><b data-t="k4">AI 虚拟模特</b><i></i></span></a></section>
+<section class="space lt" id="digital" data-ch="4" style="--bg:#070a14" hidden><header><h2 data-t="n_dig">数字影像艺术</h2><p>14</p></header><div class="cine"><div class="big"><video id="cv" controls playsinline preload="none"></video><p class="err" id="cerr" role="status" hidden></p></div><div class="list"><ul id="clist"></ul></div></div><a class="next" href="#portrait"><img decoding="async" src="thumbs/deck-work-64.webp" alt="" loading="lazy"><span><small data-t="more">继续上滑，进入</small><b data-t="k4">AI 虚拟模特</b><i></i></span></a></section>
 <section class="space lt" id="portrait" data-ch="5" style="--bg:#8d1418" hidden><header><h2 data-t="k4">AI 虚拟模特</h2><p>16</p></header><div class="wall" data-set="4"></div><a class="next" href="#about"><img decoding="async" src="assets/avatar.jpg" alt="" loading="lazy"><span><small data-t="more">继续上滑，进入</small><b data-t="n_about">关于</b><i></i></span></a></section>
 <section class="space lt" id="about" data-ch="6" hidden>
  <section class="me">
@@ -572,9 +572,8 @@ const speak=(n,keep)=>{L=n;document.documentElement.lang=LANG[n];document.title=
  all('[data-look]').forEach(e=>e.alt=tr('look')+' '+e.dataset.look+', '+tr(e.dataset.k));
  all('[data-w]').forEach(e=>e.textContent=WORKS[e.dataset.w][3+n]);all('[data-f]').forEach(e=>e.textContent=FILMS[e.dataset.f][2+n]);all('[data-fs]').forEach(e=>e.textContent=FILMS[e.dataset.fs][6+n]);all('[data-at]').forEach(e=>e.textContent=CHAP[e.dataset.at][1+n]);
  all('#lang button').forEach((b,i)=>b.setAttribute('aria-pressed',i==n));
- qualityLabel();if(keep)try{localStorage.setItem('offgrain-lang',LANG[n])}catch{}};
+ if(keep)try{localStorage.setItem('offgrain-lang',LANG[n])}catch{}};
 const go=v=>v.play().catch(()=>{});
-const liteVideo=matchMedia('(max-width: 900px), (pointer: coarse)').matches||navigator.connection?.saveData||/^(slow-2g|2g|3g)$/.test(navigator.connection?.effectiveType);
 const mediaEdge='https://media.lidesheng.art/';
 let edgeActive=location.hostname==='lidesheng.art' && ['Asia/Shanghai','Asia/Chongqing','Asia/Urumqi'].includes(Intl.DateTimeFormat().resolvedOptions().timeZone);
 if(edgeActive){
@@ -585,25 +584,20 @@ const pendingVideo=new WeakMap();
 function clearVideoTimer(v){clearTimeout(pendingVideo.get(v));pendingVideo.delete(v)}
 function retryVideo(v){
  const src=v.getAttribute('src')||'',remote=src.startsWith(mediaEdge);
- if(!remote&&!src.startsWith('lite/'))return false;
+ if(!remote)return false;
  clearVideoTimer(v);
- if(remote)edgeActive=false;
- else if(v===cv)$('quality').hidden=true;
+ edgeActive=false;
  const resume=!v.paused||v===heroVideo||v===clip||(v===cv&&v.readyState===0)||(v===R&&!stopped);
  const at=v.currentTime||Number(src.split('#t=')[1])||0;
- const backup=remote?src.slice(mediaEdge.length):v.dataset.original;
+ const backup=src.slice(mediaEdge.length);
  v.src=at>0?backup.split('#')[0]+'#t='+at:backup;
  if(resume&&!document.hidden&&(!v.closest('.space')?!open:v.closest('.space')===open))go(v);
  return true
 }
 function media(v,path=v.dataset.src){
  v.setAttribute('webkit-playsinline','');
- v.dataset.original=path;
- const diary=path==='film-pnu-diary.mp4';
- const small=diary?(v.canPlayType('application/vnd.apple.mpegurl')?'lite/diary/index.m3u8':path):'lite/'+path;
- const useLite=liteVideo&&(v!==cv||!originalQuality);
  clearVideoTimer(v);
- const file=useLite?small:path;
+ const file=path;
  if(edgeActive){
   v.crossOrigin='anonymous';
   v.src=mediaEdge+file;
@@ -612,7 +606,6 @@ function media(v,path=v.dataset.src){
    if(v.getAttribute('src')===mediaEdge+file&&!v.readyState&&!document.hidden&&(!v.paused||v.preload==='auto'))retryVideo(v)
   },4500))
  }else v.src=file;
- if(v===cv){$('quality').hidden=!liteVideo||small===path;qualityLabel()}
 }
 function warm(v){
  if(v.hasAttribute('src'))return;
@@ -676,16 +669,6 @@ $('vp').onclick=()=>move(-1);$('vn').onclick=()=>move(1);$('vx').onclick=()=>V.c
 V.onkeydown=e=>{if(e.key=='ArrowLeft')move(-1);if(e.key=='ArrowRight')move(1)};
 let x0=null;V.querySelector('.pic').onpointerdown=e=>x0=e.clientX;V.querySelector('.pic').onpointerup=e=>{if(x0==null)return;const d=e.clientX-x0;x0=null;if(Math.abs(d)>50)move(d<0?1:-1);else if(e.target.className=='pic')V.close()};
 $('vi').draggable=false;
-let originalQuality=false;
-const qualityLabel=()=>{$('quality').textContent=(originalQuality?['切换流畅版','Use less data','저용량으로 전환']:['切换原画','Original quality','원본 화질로 전환'])[L]};
-$('quality').onclick=()=>{
- if(fnow<0)return;
- const t=cv.currentTime,playing=!cv.paused;
- originalQuality=!originalQuality;
- media(cv,cv.dataset.original.split('#')[0]);
- cv.currentTime=t;
- if(playing)go(cv);else cv.preload='metadata'
-};
 const cv=$('cv');let fnow=-1;const film=(i,play,at=0)=>{$('cerr').hidden=true;if(fnow!=i){fnow=i;cv.poster='thumbs/'+FILMS[i][0]+'.webp';media(cv,BASE+FILMS[i][0]+'.mp4'+(at?'#t='+at:''))}else cv.currentTime=at;$('clist').querySelectorAll('[data-film]').forEach(b=>{const o=b.dataset.film==i;b.classList.toggle('now',o);b.toggleAttribute('aria-current',o)});if(play)go(cv)};
 cv.ontimeupdate=()=>{const k=fnow?-1:CHAP.findLastIndex?.(c=>c[0]<=cv.currentTime+.3);$('clist').querySelectorAll('[data-at]').forEach((b,j)=>b.toggleAttribute('aria-current',j==k))};
 cv.onerror=()=>{$('cerr').hidden=false;say($('cerr'),'verr')};
@@ -738,7 +721,6 @@ const HOLD=3600;
 const jump=(c,j)=>{if(trans)settle();c.bars.forEach((b,i)=>b.style.setProperty('--f',i<j?1:0));if(j!=c.k){trans={c,a:c.k,b:j,d:j>c.k?1:-1,q:0,run:true};need(c.pics[j])}since=performance.now();dirty=true};
 C.forEach(c=>c.bars.forEach((b,j)=>b.onclick=()=>jump(c,j)));
 /* 开场：视频左半是画面，右半是人物轮廓；合成后字标落在模特身后 */
-if(liteVideo){$('cut').width=624;$('cut').height=834}
 const compose=(()=>{const c=$('cut'),v=$('hero'),g=c.getContext('webgl',{premultipliedAlpha:true,antialias:false});if(!g)return()=>{};let ok=false,last=-1;
  const init=()=>{g.viewport(0,0,c.width,c.height);const p=g.createProgram();for(const[t,x]of[[g.VERTEX_SHADER,'attribute vec2 q;varying vec2 u;void main(){u=vec2(q.x+1.,1.-q.y)*.5;gl_Position=vec4(q,0.,1.);}'],[g.FRAGMENT_SHADER,'precision highp float;varying vec2 u;uniform sampler2D t;void main(){float x=clamp(u.x,.003,.997)*.5;vec3 c=texture2D(t,vec2(x,u.y)).rgb;float a=smoothstep(.03,.97,texture2D(t,vec2(x+.5,u.y)).g),l=mix(1.,dot(c,vec3(.3333))*1.012,smoothstep(0.,.2,u.x)*smoothstep(1.,.8,u.x));gl_FragColor=vec4(max(c-(1.-a),0.),1.-(1.-a)*min(l,1.));}']]){const s=g.createShader(t);g.shaderSource(s,x);g.compileShader(s);g.attachShader(p,s)}
   g.bindAttribLocation(p,0,'q');g.linkProgram(p);g.useProgram(p);g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),g.STATIC_DRAW);g.enableVertexAttribArray(0);g.vertexAttribPointer(0,2,g.FLOAT,false,0,0);g.bindTexture(g.TEXTURE_2D,g.createTexture());for(const[a,b]of[[g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE],[g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE],[g.TEXTURE_MIN_FILTER,g.LINEAR]])g.texParameteri(g.TEXTURE_2D,a,b)};init();
