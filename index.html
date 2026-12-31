@@ -714,14 +714,14 @@ const HOLD=3600;
 const jump=(c,j)=>{if(trans)settle();c.bars.forEach((b,i)=>b.style.setProperty('--f',i<j?1:0));if(j!=c.k){trans={c,a:c.k,b:j,d:j>c.k?1:-1,q:0,run:true};need(c.pics[j])}since=performance.now();dirty=true};
 C.forEach(c=>c.bars.forEach((b,j)=>b.onclick=()=>jump(c,j)));
 /* 开场：视频左半是画面，右半是人物轮廓；合成后字标落在模特身后 */
+if(liteVideo){$('cut').width=624;$('cut').height=834}
 const compose=(()=>{const c=$('cut'),v=$('hero'),g=c.getContext('webgl',{premultipliedAlpha:true,antialias:false});if(!g)return()=>{};let ok=false,last=-1;
- const init=()=>{const p=g.createProgram();for(const[t,x]of[[g.VERTEX_SHADER,'attribute vec2 q;varying vec2 u;void main(){u=vec2(q.x+1.,1.-q.y)*.5;gl_Position=vec4(q,0.,1.);}'],[g.FRAGMENT_SHADER,'precision highp float;varying vec2 u;uniform sampler2D t;void main(){float x=clamp(u.x,.003,.997)*.5;vec3 c=texture2D(t,vec2(x,u.y)).rgb;float a=smoothstep(.03,.97,texture2D(t,vec2(x+.5,u.y)).g),l=mix(1.,dot(c,vec3(.3333))*1.012,smoothstep(0.,.2,u.x)*smoothstep(1.,.8,u.x));gl_FragColor=vec4(max(c-(1.-a),0.),1.-(1.-a)*min(l,1.));}']]){const s=g.createShader(t);g.shaderSource(s,x);g.compileShader(s);g.attachShader(p,s)}
+ const init=()=>{g.viewport(0,0,c.width,c.height);const p=g.createProgram();for(const[t,x]of[[g.VERTEX_SHADER,'attribute vec2 q;varying vec2 u;void main(){u=vec2(q.x+1.,1.-q.y)*.5;gl_Position=vec4(q,0.,1.);}'],[g.FRAGMENT_SHADER,'precision highp float;varying vec2 u;uniform sampler2D t;void main(){float x=clamp(u.x,.003,.997)*.5;vec3 c=texture2D(t,vec2(x,u.y)).rgb;float a=smoothstep(.03,.97,texture2D(t,vec2(x+.5,u.y)).g),l=mix(1.,dot(c,vec3(.3333))*1.012,smoothstep(0.,.2,u.x)*smoothstep(1.,.8,u.x));gl_FragColor=vec4(max(c-(1.-a),0.),1.-(1.-a)*min(l,1.));}']]){const s=g.createShader(t);g.shaderSource(s,x);g.compileShader(s);g.attachShader(p,s)}
   g.bindAttribLocation(p,0,'q');g.linkProgram(p);g.useProgram(p);g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),g.STATIC_DRAW);g.enableVertexAttribArray(0);g.vertexAttribPointer(0,2,g.FLOAT,false,0,0);g.bindTexture(g.TEXTURE_2D,g.createTexture());for(const[a,b]of[[g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE],[g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE],[g.TEXTURE_MIN_FILTER,g.LINEAR]])g.texParameteri(g.TEXTURE_2D,a,b)};init();
  c.addEventListener('webglcontextlost',e=>{e.preventDefault();c.style.opacity=0;$('still').style.opacity=1;ok=false;last=1/0});c.addEventListener('webglcontextrestored',()=>{init();last=-1});
  return()=>{if(v.readyState<2||v.currentTime==last||last==1/0||v.currentTime==0&&v.paused)return;last=v.currentTime;try{g.texImage2D(g.TEXTURE_2D,0,g.RGB,g.RGB,g.UNSIGNED_BYTE,v)}catch{return}g.drawArrays(g.TRIANGLE_STRIP,0,4);if(!ok){ok=true;c.style.opacity=1;$('still').style.opacity=0}}})();
 /* 封面与动画并行请求，首帧合成后再隐藏封面。 */
 const heroVideo=$('hero');
-if(liteVideo){$('cut').width=624;$('cut').height=834}
 const startHero=()=>{if(calm||navigator.connection?.saveData||open||document.hidden||front.f>=.9)return;
  warm(heroVideo);go(heroVideo)
 };
